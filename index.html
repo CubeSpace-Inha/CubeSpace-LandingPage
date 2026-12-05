@@ -109,11 +109,12 @@
     .cube { position: absolute; left: 0; top: 0; width: 12%; aspect-ratio: 1; border-radius: 18%; background: #16181c; padding: 6%; z-index: 2;
       box-shadow: inset 0 1px 0 rgba(255,255,255,.1), 0 0 0 2px var(--k), 0 4px 0 #050608, 0 14px 20px -8px rgba(0,0,0,.9);
       transition: transform .8s var(--ease), width .4s, height .4s, opacity .4s, box-shadow .3s; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-    .cube img { width: 100%; height: 100%; display: block; pointer-events: none; transition: opacity .3s; }
+    .face8 { position: absolute; inset: 7%; display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); gap: 4%; pointer-events: none; transition: opacity .3s; }
+    .face8 i { border-radius: 22%; background: #2a2d33; }
     .cube .lb { position: absolute; left: 50%; top: 100%; transform: translate(-50%, 4px); font-size: 10px; font-weight: 700; color: var(--k); white-space: nowrap; pointer-events: none; }
     .hero .cube .lb { display: none; }
     .cube.up { box-shadow: inset 0 1px 0 rgba(255,255,255,.1), 0 0 0 2px var(--k), 0 36px 28px -12px rgba(0,0,0,.95); }
-    .cube.up img { opacity: .5; }
+    .cube.up .face8 { opacity: .5; }
     .cube.gone { opacity: 0; pointer-events: none; }
     .cube.drag { transition: none; z-index: 5; }
 
@@ -128,7 +129,7 @@
     .answer p { margin: 0; font-size: 16px; }
     .answer b { color: #c9bcff; }
     .final { padding: 36px 22px; text-align: center; background: linear-gradient(160deg, rgba(68,136,254,.16), rgba(124,92,255,.10)); border-color: rgba(68,136,254,.35); }
-    .final img { width: 64px; border-radius: 14px; display: block; margin: 0 auto 18px; }
+    .final img { width: 64px; border-radius: 6px; display: block; margin: 0 auto 18px; }
     .final h2 { margin: 0 0 8px; font-size: 24px; }
     .final p { margin: 0 0 24px; color: var(--muted); }
     .final .cta { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
@@ -603,6 +604,43 @@
     };
     const IDS = Object.keys(APPS);
 
+    // 큐브 윗면 8×8 LED. 펌웨어 cube_fw/eyes.h의 Ready(파란 눈이 4.2초마다 깜빡임)를 그린다
+    const EYE = { ".": "#2a2d33", W: "#ffffff", B: "#4589ff" };
+    const eyes = (...rows) => ["........", "........", "........", ...rows, "........", "........", "........"].slice(0, 8).join("");
+    const READY = [
+      [3860, eyes(".WB..WB.", ".BB..BB.", ".BB..BB.")],
+      [80, eyes("........", ".WB..WB.", "..B..B..")],
+      [150, eyes("........", "........", ".BB..BB.")],
+      [110, eyes("........", ".WB..WB.", "..B..B..")],
+    ];
+    function cubeFace(host) {
+      const cells = Array.from({ length: 64 }, () => host.appendChild(document.createElement("i")));
+      const paint = (px) => cells.forEach((c, i) => (c.style.background = EYE[px[i]]));
+      paint(READY[0][1]);
+      if (REDUCED) return;
+      // 첫 깜빡임을 큐브마다 다른 때에 시작해 함께 깜빡이지 않게 한다
+      let f = 1;
+      const next = () => {
+        const [ms, px] = READY[f];
+        paint(px);
+        f = (f + 1) % READY.length;
+        setTimeout(next, ms);
+      };
+      setTimeout(next, 800 + Math.random() * 3000);
+    }
+
+    // 해보기 큐브에는 실제 앱 아이콘을 8×8 LED로 줄여 올린다
+    const ICON = {
+      A: { px: ["......BB", ".L...BBB", "LLL.BB.B", ".LLBB..B", ".LLBB..B", "LLL.BB.B", ".L...BBB", "......BB"], c: { L: "#0065a9", B: "#23a8f2" } },
+      B: { px: ["..RRRR..", ".RRRRRR.", "RRWWWWRY", "GGWBBWYY", "GGWBBWYY", "GGGWWYYY", ".GGGYYY.", "..GGYY.."], c: { R: "#ea4335", Y: "#fbbc05", G: "#34a853", B: "#4285f4", W: "#ffffff" } },
+      C: { px: [".CC.....", ".CCEEEEE", ".CCEEEEE", ".CC..YY.", ".CC..YY.", "PPPPPYY.", "PPPPPYY.", ".....YY."], c: { C: "#36c5f0", E: "#2eb67d", Y: "#ecb22e", P: "#e01e5a" } },
+      D: { px: ["..GGGG..", ".GGGGGG.", "GKKKKKKG", "GGGGGGGG", "GGKKKKGG", "GGGGGGGG", ".GGKKGG.", "..GGGG.."], c: { G: "#1ed760", K: "#121212" } },
+    };
+    function appIcon(host, id) {
+      const { px, c } = ICON[id];
+      for (const ch of px.join("")) host.appendChild(document.createElement("i")).style.background = c[ch] || "#2a2d33";
+    }
+
     function makeDesk(root, opts = {}) {
       root.innerHTML = `
         <div class="monitor"><div class="screen"><div class="wins"></div><div class="taskbar"></div></div><div class="stand"></div></div>
@@ -620,7 +658,9 @@
         const t = document.createElement("span"); t.style.setProperty("--k", a.k); bar.appendChild(t);
         const c = document.createElement("div");
         c.className = "cube"; c.style.setProperty("--k", a.k);
-        c.innerHTML = `<img src="assets/cube-face.gif" alt="" draggable="false" /><span class="lb">${id} · ${a.name}</span>`;
+        c.innerHTML = `<div class="face8"></div><span class="lb">${id} · ${a.name}</span>`;
+        if (opts.tray) appIcon(c.firstChild, id);
+        else cubeFace(c.firstChild);
         board.appendChild(c);
         el[id] = { w, t, c };
       }
