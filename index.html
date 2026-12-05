@@ -244,6 +244,18 @@
     .gest p { margin-top: 4px; color: var(--muted); font-size: 15px; line-height: 1.55; }
     .gest p span { display: block; white-space: nowrap; }
 
+    /* 하드웨어 3D 영상: 한 화면에서 패드 · 큐브 · 도크가 차례로 돈다(assets/3d/showcase.js) */
+    .show { position: relative; aspect-ratio: 4 / 3; margin-bottom: 20px; overflow: hidden; border-radius: 20px; background: var(--tile); }
+    .show canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .scap { position: absolute; left: 22px; bottom: 20px; }
+    .scap b { display: block; font-size: 20px; line-height: 1.2; }
+    .scap span { display: block; margin-top: 4px; color: var(--muted); font-size: 13px; }
+    .sdots { position: absolute; right: 22px; bottom: 24px; display: flex; gap: 6px; }
+    .sdots i { width: 7px; height: 7px; border-radius: 4px; background: var(--muted); opacity: .3; transition: width .3s var(--ease), opacity .3s; }
+    .sdots i.on { width: 20px; opacity: 1; }
+    .sload { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: var(--faint); font-size: 14px; }
+    .show.ready .sload { display: none; }
+    @media (min-width: 768px) { .show { aspect-ratio: 16 / 8; } .scap { left: 28px; bottom: 26px; } .scap b { font-size: 24px; } .sdots { right: 28px; bottom: 30px; } }
     /* 구성: 큐브 → 패드 → PC를 선으로 잇고, 선 위에 오가는 것을 적는다 */
     .arch { display: grid; gap: 4px; }
     .node { padding: 22px 22px 16px; border-radius: 20px; background: var(--tile); }
@@ -415,6 +427,22 @@
         <div class="answer">
           <span class="cubie" data-face="happy" data-c="G" aria-hidden="true"></span>
           <p><b>CUBE SPACE에서는 창 하나가 큐브 하나예요.</b><span>책상 위 물건을 옮기듯 큐브를 놓으면, 화면이 그 모양대로 정리돼요.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 실물: 패드 · 큐브 · 도크 3D -->
+    <section id="look" class="band">
+      <div class="wrap">
+        <div class="head">
+          <h2>이렇게 생겼어요</h2>
+          <p class="lead">패드 하나, 큐브 여섯 개, 충전 도크 하나. 큐브를 도크에 넣으면 눈을 감고 쉬고, 패드에 올리면 깨어나요.</p>
+        </div>
+        <div class="show" id="show">
+          <canvas role="img" aria-label="패드, 큐브, 도크가 차례로 돌고, 큐브를 도크에 넣으면 눈을 감고 패드에 올리면 초록 눈으로 깨어나는 3D 영상"></canvas>
+          <p class="sload">3D 불러오는 중…</p>
+          <div class="scap"><b></b><span></span></div>
+          <div class="sdots" aria-hidden="true"></div>
         </div>
       </div>
     </section>
@@ -1230,5 +1258,6 @@
       addEventListener("pointermove", (e) => { px = e.clientX; py = e.clientY; if (!raf) raf = requestAnimationFrame(look); }, { passive: true });
     }
   </script>
+  <script src="assets/3d/showcase.js" defer></script>
 </body>
 </html>
