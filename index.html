@@ -106,7 +106,7 @@
     .leds { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(24, 1fr); grid-template-rows: repeat(16, 1fr); }
     .leds i { border-radius: 50%; margin: 22%; background: rgba(255,255,255,.06); transition: background .5s, box-shadow .5s; }
     .leds i.on { background: var(--glow); box-shadow: 0 0 5px var(--glow); }
-    .cube { position: absolute; left: 0; top: 0; border-radius: 18%; background: #16181c; padding: 6%; z-index: 2;
+    .cube { position: absolute; left: 0; top: 0; width: 12%; aspect-ratio: 1; border-radius: 18%; background: #16181c; padding: 6%; z-index: 2;
       box-shadow: inset 0 1px 0 rgba(255,255,255,.1), 0 0 0 2px var(--k), 0 4px 0 #050608, 0 14px 20px -8px rgba(0,0,0,.9);
       transition: transform .8s var(--ease), width .4s, height .4s, opacity .4s, box-shadow .3s; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
     .cube img { width: 100%; height: 100%; display: block; pointer-events: none; transition: opacity .3s; }
@@ -127,6 +127,11 @@
     .answer img { width: 48px; flex: none; }
     .answer p { margin: 0; font-size: 16px; }
     .answer b { color: #c9bcff; }
+    .final { padding: 36px 22px; text-align: center; background: linear-gradient(160deg, rgba(68,136,254,.16), rgba(124,92,255,.10)); border-color: rgba(68,136,254,.35); }
+    .final img { width: 64px; border-radius: 14px; display: block; margin: 0 auto 18px; }
+    .final h2 { margin: 0 0 8px; font-size: 24px; }
+    .final p { margin: 0 0 24px; color: var(--muted); }
+    .final .cta { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
 
     /* 영상: 휴대폰에서는 화면 끝까지 */
     .video { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--card); margin: 0 calc(-1 * var(--gut)); }
@@ -228,6 +233,9 @@
       .play .board { width: 80%; }
       .answer { padding: 28px 32px; }
       .answer p { font-size: 18px; }
+      .final { padding: 56px 32px; }
+      .final h2 { font-size: 32px; }
+      .final p { font-size: 18px; }
       .repo:hover, .btn:hover { transform: translateY(-2px); }
       footer .wrap { flex-direction: row; justify-content: space-between; align-items: center; }
     }
@@ -484,11 +492,12 @@
 
     <div class="wrap" style="padding-bottom: 96px">
       <div class="card final">
-        <h2>책상 위에서 정리하는 화면</h2>
-        <p>큐브를 올리고, 옮기고, 들기만 하면 돼요.</p>
+        <img src="assets/cube-face.gif" alt="" />
+        <h2>창 정리는 이제 책상 위에서</h2>
+        <p>큐브를 옮기면 창이 따라오고, 들면 창이 내려가요.</p>
         <div class="cta">
           <a class="btn primary" href="#demo">▶ 시연 영상 보기</a>
-          <a class="btn ghost" href="https://github.com/CubeSpace-Inha" target="_blank" rel="noopener">GitHub 보기</a>
+          <a class="btn ghost" href="#try">직접 해보기</a>
         </div>
       </div>
     </div>
