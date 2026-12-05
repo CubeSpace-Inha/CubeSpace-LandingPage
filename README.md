@@ -43,7 +43,7 @@
 | 해보기(`#try`)의 창 나누기 | [CubeSpace-LayoutSimulator](https://github.com/CubeSpace-Inha/CubeSpace-LayoutSimulator) `PadForm.cs` `ComputeGrid` |
 | 큐브 표정 · 색            | [CubeSpace-Firmware](https://github.com/CubeSpace-Inha/CubeSpace-Firmware) `host_test/look_expected.h` · `test_look.cpp` |
 | 색 · 글꼴                 | Application `tokens.css`, [Pretendard](https://github.com/orioncactus/pretendard)(CDN)                      |
-| `assets/app-home.jpg`     | Application `docs/pad-home.html` 화면 캡처                                                                  |
+| `assets/app/*.jpg`         | 앱 화면 캡처(지금 · 프리셋 · AI 창 · 설정, 밝은 판 · 어두운 판)                                       |
 
 ## 📦 구조
 
