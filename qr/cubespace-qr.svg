@@ -13,8 +13,9 @@
     <rect x="2" y="2" width="3" height="3" rx="0.9" fill="url(#eye)"/></g><g transform="translate(0 30)">
     <rect x="0.5" y="0.5" width="6" height="6" rx="1.7999999999999998" fill="none" stroke="url(#eye)" stroke-width="1"/>
     <rect x="2" y="2" width="3" height="3" rx="0.9" fill="url(#eye)"/></g>
-    <rect x="13.4" y="13.4" width="10.2" height="10.2" rx="2.5200000000000005" fill="#fff"/>
-    <svg x="14" y="14" width="9" height="9" viewBox="0 0 260 260">
+    <rect x="13.4" y="13.4" width="10.2" height="10.2" rx="2.2199999999999998" fill="#fff"/>
+    <clipPath id="logoClip"><rect x="14" y="14" width="9" height="9" rx="1.6199999999999999"/></clipPath>
+    <g clip-path="url(#logoClip)"><svg x="14" y="14" width="9" height="9" viewBox="0 0 260 260">
   <!-- 큐브 윗면 8×8 LED 표정: 파란 2×3 눈 두 개, 왼쪽 위 칸은 흰 반짝임 -->
   <rect width="260" height="260" fill="#141414"/>
   <rect x="13" y="13" width="24" height="24" fill="#2b2b2b"/>
@@ -81,5 +82,5 @@
   <rect x="163" y="223" width="24" height="24" fill="#2b2b2b"/>
   <rect x="193" y="223" width="24" height="24" fill="#2b2b2b"/>
   <rect x="223" y="223" width="24" height="24" fill="#2b2b2b"/>
-</svg>
+</svg></g>
   </g></svg>

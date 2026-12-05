@@ -104,12 +104,16 @@
       box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 6px 0 #07090c, 0 30px 40px -20px rgba(0,0,0,.85); }
     .area { position: relative; aspect-ratio: 3 / 2; }
     .leds { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(24, 1fr); grid-template-rows: repeat(16, 1fr); }
+    /* 해보기는 실제 치수: 패드 222 × 147 mm, 창 199 × 132 mm, LED 8 mm 간격 24 × 16 = 192 × 128 mm */
+    .real .pad { padding: calc(7.5 / 222 * 100%) calc(11.5 / 222 * 100%); }
+    .real .area { aspect-ratio: 199 / 132; }
+    .real .leds { inset: calc(2 / 132 * 100%) calc(3.5 / 199 * 100%); }
     .leds i { border-radius: 50%; margin: 22%; background: rgba(255,255,255,.06); transition: background .5s, box-shadow .5s; }
     .leds i.on { background: var(--glow); box-shadow: 0 0 5px var(--glow); }
     .cube { position: absolute; left: 0; top: 0; width: 12%; aspect-ratio: 1; border-radius: 18%; background: #16181c; padding: 6%; z-index: 2;
       box-shadow: inset 0 1px 0 rgba(255,255,255,.1), 0 0 0 2px var(--k), 0 4px 0 #050608, 0 14px 20px -8px rgba(0,0,0,.9);
       transition: transform .8s var(--ease), width .4s, height .4s, opacity .4s, box-shadow .3s; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-    .face8 { position: absolute; inset: 7%; display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); gap: 4%; pointer-events: none; transition: opacity .3s; }
+    .face8 { position: absolute; inset: calc((35.8 - 29) / 2 / 35.8 * 100%); display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); gap: 4%; pointer-events: none; transition: opacity .3s; }
     .face8 i { border-radius: 22%; background: #2a2d33; }
     .cube .lb { position: absolute; left: 50%; top: 100%; transform: translate(-50%, 4px); font-size: 10px; font-weight: 700; color: var(--k); white-space: nowrap; pointer-events: none; }
     .hero .cube .lb { display: none; }
@@ -142,8 +146,8 @@
 
     /* 직접 해보기 */
     .play { display: grid; gap: 18px; }
-    .play .board { width: 100%; padding-bottom: 84px; }
-    .tray { position: absolute; left: 0; right: 0; bottom: 0; height: 70px; border: 1.5px dashed #3a4250; border-radius: 14px; }
+    .play .board { width: 100%; padding-bottom: 118px; }
+    .tray { position: absolute; left: 0; right: 0; bottom: 0; height: 104px; border: 1.5px dashed #3a4250; border-radius: 14px; }
     .tray span { position: absolute; left: 12px; top: 5px; color: var(--faint); font-size: 11px; }
     .ctrl { padding: 20px; }
     .ctrl h3 { margin: 0 0 10px; font-size: 17px; }
@@ -564,8 +568,8 @@
     // ── 창 나누기: CubeSpace-LayoutSimulator PadForm.cs의 ComputeGrid를 그대로 옮김 ──
     // 열 먼저 · 줄 먼저 두 가지로 나눠 보고, 큐브 중심과 창 칸 중심 거리의 합이 작은 쪽(같으면 열 먼저)
     const GAP = 0.15;
-    function layoutSim(list) {
-      const pts = list.map((c, i) => ({ i, x: clamp(c.xy[0] / PAD_W, 0, 1), y: clamp(c.xy[1] / PAD_H, 0, 1) }));
+    function layoutSim(list, pw = PAD_W, ph = PAD_H) {
+      const pts = list.map((c, i) => ({ i, x: clamp(c.xy[0] / pw, 0, 1), y: clamp(c.xy[1] / ph, 0, 1) }));
       const bounds = (cs) => [0, ...cs.slice(1).map((v, i) => (cs[i] + v) / 2), 1];
       const split = (o, n, cols) => {
         const groups = []; let prev = null;
@@ -642,6 +646,9 @@
     }
 
     function makeDesk(root, opts = {}) {
+      // 패드 좌표 영역(mm)과 LED 자리. 기본은 Application split.ts 좌표, 해보기는 실제 창 · LED 간격
+      const P = opts.pad || { w: PAD_W, h: PAD_H, lx: 0, ly: 0, pitch: [PAD_W / 24, PAD_H / 16] };
+      if (opts.pad) root.classList.add("real");
       root.innerHTML = `
         <div class="monitor"><div class="screen"><div class="wins"></div><div class="taskbar"></div></div><div class="stand"></div></div>
         <div class="board"><div class="pad"><div class="area"><div class="leds"></div></div></div>${opts.tray ? '<div class="tray"><span>패드 밖</span></div>' : ""}</div>`;
@@ -670,10 +677,10 @@
       // 패드 좌표(mm) ↔ board 안 px
       function geom() {
         const b = board.getBoundingClientRect(), r = area.getBoundingClientRect();
-        return { s: r.width / PAD_W, ox: r.left - b.left, oy: r.top - b.top, b, r };
+        return { s: r.width / P.w, ox: r.left - b.left, oy: r.top - b.top, b, r };
       }
       function trayPos(id, g) {
-        const tr = board.querySelector(".tray").getBoundingClientRect(), size = Math.min(CUBE * g.s * 0.7, tr.height - 28);
+        const tr = board.querySelector(".tray").getBoundingClientRect(), size = CUBE * g.s;
         const step = tr.width / (IDS.length + 1);
         return { x: tr.left - g.b.left + step * (IDS.indexOf(id) + 1) - size / 2, y: tr.top - g.b.top + (tr.height - size) / 2 - 7, size };
       }
@@ -682,7 +689,7 @@
         const placed = IDS.filter((id) => state[id]?.xy && !state[id].up).slice(0, 4);
         const list = placed.map((id) => ({ xy: state[id].xy }));
         let rects;
-        if (opts.layout) { const r = opts.layout(list); rects = r.rects; opts.onMode?.(r.mode); }
+        if (opts.layout) { const r = opts.layout(list, P.w, P.h); rects = r.rects; opts.onMode?.(r.mode); }
         else rects = splitRects(list, rules);
         for (const id of IDS) {
           const s = state[id] || {}, { w, t, c } = el[id], k = placed.indexOf(id);
@@ -708,7 +715,9 @@
         const col = new Array(24 * 16).fill(null);
         placed.forEach((id, k) => {
           const [x, y, ww, hh] = rects[k];
-          const x0 = Math.round(x * 23), x1 = Math.round((x + ww) * 23), y0 = Math.round(y * 15), y1 = Math.round((y + hh) * 15);
+          // 화면 칸 경계(mm)에 가장 가까운 LED
+          const lx = (v) => clamp(Math.round((v * P.w - P.lx) / P.pitch[0] - 0.5), 0, 23), ly = (v) => clamp(Math.round((v * P.h - P.ly) / P.pitch[1] - 0.5), 0, 15);
+          const x0 = lx(x), x1 = lx(x + ww), y0 = ly(y), y1 = ly(y + hh);
           for (let yy = y0; yy <= y1; yy++) for (let xx = x0; xx <= x1; xx++)
             if (xx === x0 || xx === x1 || yy === y0 || yy === y1) col[yy * 24 + xx] = APPS[id].k;
         });
@@ -742,10 +751,10 @@
               return render();
             }
             const cx = (ev.clientX - g.r.left) / g.s, cy = (ev.clientY - g.r.top) / g.s;
-            const inside = cx > -CUBE / 3 && cx < PAD_W + CUBE / 3 && cy > -CUBE / 3 && cy < PAD_H + CUBE / 3;
+            const inside = cx > -CUBE / 3 && cx < P.w + CUBE / 3 && cy > -CUBE / 3 && cy < P.h + CUBE / 3;
             if (!inside) state[id] = {};
             else {
-              const xy = [clamp(cx, CUBE / 2, PAD_W - CUBE / 2), clamp(cy, CUBE / 2, PAD_H - CUBE / 2)];
+              const xy = [clamp(cx, CUBE / 2, P.w - CUBE / 2), clamp(cy, CUBE / 2, P.h - CUBE / 2)];
               if (!overlaps(id, xy)) state[id] = { xy, up: false };
             }
             render();
@@ -779,6 +788,7 @@
     const modeCol = document.getElementById("modeCol"), modeRow = document.getElementById("modeRow");
     const play = makeDesk(document.getElementById("playDesk"), {
       tray: true,
+      pad: { w: 199, h: 132, lx: 3.5, ly: 2, pitch: [8, 8] },
       layout: layoutSim,
       onMode: (m) => { modeCol.classList.toggle("on", m === "col"); modeRow.classList.toggle("on", m === "row"); },
     });
