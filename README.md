@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/logo.svg" width="120" alt="CUBE SPACE 로고" />
+<img src="assets/cube-face.svg" width="120" alt="CUBE SPACE 큐브 표정" />
 
 # CubeSpace-LandingPage
 
@@ -50,7 +50,7 @@
 ```text
 CubeSpace-LandingPage/
 ├── index.html   페이지 전체(HTML · CSS · JS)
-├── assets/      로고 · 큐브 얼굴 · 앱 화면 캡처
+├── assets/      큐브 얼굴(로고) · 앱 화면 캡처
 └── qr/          페이지 주소 QR(카드형 · QR만, PNG · SVG)
 ```
 
