@@ -11,7 +11,7 @@
 
 ### 👉 [cubespace-landing.vercel.app](https://cubespace-landing.vercel.app)
 
-<img src="qr/cubespace-qr.png" width="200" alt="소개 페이지로 가는 QR" />
+<img src="qr/cubespace-qr-round.png" width="200" alt="소개 페이지로 가는 QR" />
 
 </div>
 
@@ -51,7 +51,7 @@
 CubeSpace-LandingPage/
 ├── index.html   페이지 전체(HTML · CSS · JS)
 ├── assets/      큐브 얼굴(로고 GIF · SVG) · 앱 화면 캡처
-└── qr/          페이지 주소 QR(카드형 · QR만, PNG · SVG)
+└── qr/          페이지 주소 QR(카드형 · 둥근 흰 판 · 투명 배경, PNG · SVG)
 ```
 
 ## 🚀 로컬에서 보기
