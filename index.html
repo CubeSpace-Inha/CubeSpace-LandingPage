@@ -245,17 +245,29 @@
     .gest p span { display: block; white-space: nowrap; }
 
     /* 하드웨어 3D 영상: 한 화면에서 패드 · 큐브 · 도크가 차례로 돈다(assets/3d/showcase.js) */
-    .show { position: relative; aspect-ratio: 4 / 3; margin-bottom: 20px; overflow: hidden; border-radius: 20px; background: var(--tile); }
+    .show { position: relative; aspect-ratio: 4 / 3; margin-top: 8px; overflow: hidden; border-radius: 20px; background: var(--tile); }
+    /* 어두운 판에서는 가운데를 밝게 깔아 검은 장치가 떠 보이게 */
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .show { background: radial-gradient(ellipse 60% 70% at 50% 48%, #4a4d55, #2a2b30 60%, #1c1c1e); } }
+    :root[data-theme="dark"] .show { background: radial-gradient(ellipse 60% 70% at 50% 48%, #4a4d55, #2a2b30 60%, #1c1c1e); }
     .show canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
     .scap { position: absolute; left: 22px; bottom: 20px; }
     .scap b { display: block; font-size: 20px; line-height: 1.2; }
     .scap span { display: block; margin-top: 4px; color: var(--muted); font-size: 13px; }
-    .sdots { position: absolute; right: 22px; bottom: 24px; display: flex; gap: 6px; }
+    .sdots { position: absolute; right: 12px; bottom: 10px; display: flex; }
+    .sdots button { display: grid; place-items: center; width: 24px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
     .sdots i { width: 7px; height: 7px; border-radius: 4px; background: var(--muted); opacity: .3; transition: width .3s var(--ease), opacity .3s; }
-    .sdots i.on { width: 20px; opacity: 1; }
+    .sdots button.on { width: 34px; } .sdots .on i { width: 20px; opacity: 1; }
+    .sdots button:hover i { opacity: .7; } .sdots .on:hover i { opacity: 1; }
+    .snav { position: absolute; top: 50%; width: 44px; height: 44px; margin-top: -22px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%;
+      background: var(--mat); color: var(--ink); box-shadow: 0 0 0 1px var(--line); cursor: pointer; opacity: .75; transition: opacity .2s; backdrop-filter: blur(10px); }
+    .snav:hover, .snav:focus-visible { opacity: 1; }
+    .snav svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .sprev { left: 14px; } .snext { right: 14px; }
+    .show button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .sload { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: var(--faint); font-size: 14px; }
     .show.ready .sload { display: none; }
-    @media (min-width: 768px) { .show { aspect-ratio: 16 / 8; } .scap { left: 28px; bottom: 26px; } .scap b { font-size: 24px; } .sdots { right: 28px; bottom: 30px; } }
+    .show:not(.ready) .snav, .show:not(.ready) .sdots { display: none; }
+    @media (min-width: 768px) { .show { aspect-ratio: 16 / 9; } .scap { left: 28px; bottom: 26px; } .scap b { font-size: 24px; } .sdots { right: 18px; bottom: 16px; } .sprev { left: 22px; } .snext { right: 22px; } }
     /* 구성: 큐브 → 패드 → PC를 선으로 잇고, 선 위에 오가는 것을 적는다 */
     .arch { display: grid; gap: 4px; }
     .node { padding: 22px 22px 16px; border-radius: 20px; background: var(--tile); }
@@ -442,7 +454,9 @@
           <canvas role="img" aria-label="패드, 큐브, 도크가 차례로 돌고, 큐브를 도크에 넣으면 눈을 감고 패드에 올리면 초록 눈으로 깨어나는 3D 영상"></canvas>
           <p class="sload">3D 불러오는 중…</p>
           <div class="scap"><b></b><span></span></div>
-          <div class="sdots" aria-hidden="true"></div>
+          <div class="sdots"></div>
+          <button type="button" class="snav sprev" aria-label="이전 장면"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" /></svg></button>
+          <button type="button" class="snav snext" aria-label="다음 장면"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" /></svg></button>
         </div>
       </div>
     </section>

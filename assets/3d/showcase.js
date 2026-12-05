@@ -180,9 +180,12 @@ function build(id, renderer) {
 }
 function build0(id, renderer) {
   const scene = new THREE.Scene(); scene.environment = envFor(renderer);
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x6b7584, 0.7));
+  const hemi = new THREE.HemisphereLight(0xffffff, 0x6b7584, 0.7); scene.add(hemi);
   const key = new THREE.DirectionalLight(0xffffff, 0.9); key.position.set(-220, -320, 480); scene.add(key);
   const rim = new THREE.DirectionalLight(0xbfd4ff, 0.5); rim.position.set(300, 300, 200); scene.add(rim);
+  // 어두운 판: 검은 물체가 배경에 묻히지 않게 전체를 밝히고 뒤에서 윤곽 빛을 세게 준다
+  const back = new THREE.DirectionalLight(0xdfe8ff, 0); back.position.set(0, 400, 120); scene.add(back);
+  scene.userData.theme = dark => { hemi.intensity = dark ? 1.0 : 0.7; key.intensity = dark ? 1.05 : 0.9; rim.intensity = dark ? 1.2 : 0.5; back.intensity = dark ? 1.0 : 0; };
   const camera = new THREE.PerspectiveCamera(26, 4 / 3, 1, 5000); camera.up.set(0, 0, 1);
   const turn = new THREE.Group(); scene.add(turn);
   const look = (x, y, z, tz) => { camera.position.set(x, y, z); camera.lookAt(0, 0, tz); };
@@ -240,7 +243,7 @@ function build0(id, renderer) {
 
 
 const canvas = box.querySelector("canvas"), cap = box.querySelector(".scap"), dots = box.querySelector(".sdots");
-dots.innerHTML = SHOTS.map(() => "<i></i>").join("");
+dots.innerHTML = SHOTS.map(sh => `<button type="button" aria-label="${sh.title} 보기"><i></i></button>`).join("");
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches, FADE = 0.45;
 // 장면 끝에서 빨라지고 다음 장면 시작에서 다시 느려지게: 속도 1 + A·(e^(-p/W) + e^(-(1-p)/W))를 적분한 시간
 const A = 12, W = 0.05, E = Math.exp(-1 / W);
@@ -248,18 +251,30 @@ const F = p => p + A * W * (1 - Math.exp(-p / W)) + A * W * (Math.exp(-(1 - p) /
 const warp = p => F(p) / F(1);
 const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); r.setClearColor(0, 0); r.setPixelRatio(Math.min(devicePixelRatio, 2));
 const scenes = SHOTS.map(sh => build(sh.id, r));
+const root = document.documentElement, mq = matchMedia("(prefers-color-scheme: dark)");
+const theme = () => { const d = root.dataset.theme ? root.dataset.theme === "dark" : mq.matches; for (const s of scenes) s.scene.userData.theme(d); if (still && cur >= 0) draw(cur, 1.2); };
+theme(); mq.addEventListener("change", theme); new MutationObserver(theme).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
 const total = SHOTS.reduce((a, sh) => a + sh.dur, 0);
-const fit = () => { const w = box.clientWidth, h = box.clientHeight; r.setSize(w, h, false); for (const s of scenes) { s.camera.aspect = w / h; s.camera.updateProjectionMatrix(); } if (still) draw(0, 1.2); };
+// 물체 둘레에 여백을 두려고 조금 멀리서 본다
+const ZOOM = 0.78;
+const fit = () => { const w = box.clientWidth, h = box.clientHeight; r.setSize(w, h, false); for (const s of scenes) { s.camera.aspect = w / h; s.camera.zoom = ZOOM; s.camera.updateProjectionMatrix(); } if (still) draw(cur < 0 ? 0 : cur, 1.2); };
 let cur = -1, seen = true, clock = 0, last = performance.now();
+const starts = SHOTS.map((_, i) => SHOTS.slice(0, i).reduce((a, sh) => a + sh.dur, 0));
 function draw(i, tt) {
   const sh = SHOTS[i], s = scenes[i];
-  if (i !== cur) { cur = i; cap.querySelector("b").textContent = sh.title; cap.querySelector("span").textContent = sh.sub; [...dots.children].forEach((d, k) => d.classList.toggle("on", k === i)); }
+  if (i !== cur) { cur = i; cap.querySelector("b").textContent = sh.title; cap.querySelector("span").textContent = sh.sub; [...dots.children].forEach((d, k) => { d.classList.toggle("on", k === i); d.setAttribute("aria-current", k === i); }); }
   const fade = still ? 1 : Math.min(1, tt / FADE, (sh.dur - tt) / FADE);
   canvas.style.opacity = cap.style.opacity = fade.toFixed(3);
   s.update(still ? 0.2 : warp(tt / sh.dur)); r.render(s.scene, s.camera);
 }
 new ResizeObserver(fit).observe(box); fit();
 box.classList.add("ready");
+// 직접 넘기기: 이전 · 다음 버튼, 점, 좌우 화살표 키. 넘긴 장면의 처음부터 이어서 돈다
+const go = i => { i = (i + SHOTS.length) % SHOTS.length; clock = starts[i]; if (still) draw(i, 1.2); };
+box.querySelector(".sprev").addEventListener("click", () => go(cur - 1));
+box.querySelector(".snext").addEventListener("click", () => go(cur + 1));
+[...dots.children].forEach((d, k) => d.addEventListener("click", () => go(k)));
+box.addEventListener("keydown", e => { if (e.key === "ArrowLeft") { go(cur - 1); e.preventDefault(); } if (e.key === "ArrowRight") { go(cur + 1); e.preventDefault(); } });
 if (still) return;
 // 화면 밖이거나 탭이 가려지면 멈춘다(시간도 멈춰서 돌아오면 이어서)
 new IntersectionObserver(es => { seen = es.some(e => e.isIntersecting); }).observe(box);
