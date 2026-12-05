@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1320" width="1000" height="1320"><defs>
   <linearGradient id="dot" x1="0" y1="0" x2="37" y2="37" gradientUnits="userSpaceOnUse">
-    <stop offset="0" stop-color="#4a2fd4"/><stop offset="1" stop-color="#0a6c84"/></linearGradient>
+    <stop offset="0" stop-color="#1b3a9e"/><stop offset="1" stop-color="#2d66dc"/></linearGradient>
   <linearGradient id="eye" x1="0" y1="0" x2="7" y2="7" gradientUnits="userSpaceOnUse">
-    <stop offset="0" stop-color="#12151a"/><stop offset="1" stop-color="#3a1fb8"/></linearGradient>
+    <stop offset="0" stop-color="#0f1730"/><stop offset="1" stop-color="#1f4fc8"/></linearGradient>
 </defs>
   <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
     <stop offset="0" stop-color="#1b1f27"/><stop offset="1" stop-color="#12151a"/></linearGradient>
-  <linearGradient id="bar" x1="0" x2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset=".5" stop-color="#12b5d6"/><stop offset="1" stop-color="#f0457a"/></linearGradient></defs>
+  <linearGradient id="bar" x1="0" x2="1"><stop offset="0" stop-color="#2d66dc"/><stop offset="1" stop-color="#4488fe"/></linearGradient></defs>
   <rect width="1000" height="1320" rx="56" fill="url(#bg)"/>
   <text x="500" y="150" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="68" font-weight="800" letter-spacing="6" fill="#eef0f5">CUBE SPACE</text>
   <text x="500" y="205" text-anchor="middle" font-family="Pretendard, 'Malgun Gothic', sans-serif" font-size="30" font-weight="500" fill="#a0a7b4">큐브를 올리면 창이 따라온다</text>
