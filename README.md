@@ -62,6 +62,15 @@ python3 -m http.server 8000
 
 브라우저에서 http://localhost:8000 을 연다. `index.html`을 바로 열어도 되지만, YouTube 영상은 `file://`에서 막힐 수 있다.
 
+## 데스크톱 앱 다운로드 연결
+
+macOS와 Windows 설치본을 검증한 뒤 `index.html` 헤더에서 파일명이 일치하는 항목의 `data-release-url`에 로그인 없이 내려받을 수 있는 HTTPS 주소를 넣는다.
+
+- Apple Silicon Mac은 `CubeSpace-mac-arm64.dmg`를 사용한다.
+- Windows x64는 `CubeSpace-windows-x64.exe`를 사용한다.
+
+두 주소를 모두 설정하면 다운로드 메뉴의 두 링크가 활성화된다. 주소가 비어 있거나 HTTPS 형식이 잘못되면 메뉴에 ‘설치 파일 공개 준비 중’이 표시된다.
+
 ## 🎬 시연 영상 바꾸기
 
 `index.html`의 `YOUTUBE_ID`를 영상 ID로 바꾼다. 영상 주소 `https://youtu.be/XXXXXXXXXXX`에서 `XXXXXXXXXXX` 부분이다.

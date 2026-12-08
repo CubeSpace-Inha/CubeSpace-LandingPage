@@ -73,6 +73,21 @@
     .brand img { width: 26px; height: 26px; }
     nav { display: none; }
     .gh { margin-left: auto; display: inline-flex; align-items: center; gap: 7px; min-height: 34px; padding: 0 14px; border-radius: 999px; background: var(--sunk); text-decoration: none; font-size: 14px; font-weight: 600; }
+    .download { position: relative; margin-left: 8px; }
+    .download summary { display: flex; align-items: center; gap: 8px; min-height: 34px; padding: 0 14px; border-radius: 999px; background: var(--accent); color: white; font-size: 14px; font-weight: 600; cursor: pointer; list-style: none; }
+    .download summary::-webkit-details-marker { display: none; }
+    .download summary::after { content: ""; width: 6px; height: 6px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); }
+    .download[open] summary::after { transform: translateY(2px) rotate(225deg); }
+    .download-list { position: absolute; right: 0; top: calc(100% + 8px); width: max-content; max-width: calc(100vw - 24px); padding: 6px; border: 1px solid var(--line); border-radius: 14px; background: var(--tile); box-shadow: var(--deep); }
+    .download-list a { display: block; padding: 10px 12px; border-radius: 8px; font-size: 14px; font-weight: 600; text-decoration: none; }
+    .download-list a[href]:is(:hover, :focus-visible) { background: var(--sunk); }
+    .download-list p { padding: 6px 12px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+    @media (max-width: 380px) {
+      header .wrap { padding-inline: 12px; }
+      .brand { gap: 5px; font-size: 13px; }
+      .gh, .download summary { padding-inline: 9px; gap: 5px; }
+      .download { margin-left: 5px; }
+    }
 
     /* 단추: 앱과 같은 알약 모양, 주된 단추만 파랑 */
     .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 22px; border-radius: 999px; font-size: 16px; font-weight: 600; text-decoration: none; border: 0; cursor: pointer; transition: transform .2s var(--ease), background .2s; }
@@ -418,6 +433,14 @@
         <a href="#team">팀</a>
       </nav>
       <a class="gh" href="https://github.com/CubeSpace-Inha" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="currentColor"><use href="#ghp"/></svg>GitHub</a>
+      <details class="download">
+        <summary>다운로드</summary>
+        <div class="download-list">
+          <a data-release-url="" download="CubeSpace-mac-arm64.dmg">macOS용 다운로드 (Apple Silicon)</a>
+          <a data-release-url="" download="CubeSpace-windows-x64.exe">Windows용 다운로드 (x64)</a>
+          <p>설치 파일 공개 준비 중</p>
+        </div>
+      </details>
     </div>
   </header>
 
@@ -693,6 +716,34 @@
     </div>
   </footer>
   <script>
+    const downloads = document.querySelector("header .download");
+    const installers = [...downloads.querySelectorAll("[data-release-url]")];
+    // 두 설치본의 공개 HTTPS 주소를 모두 설정한 뒤에만 다운로드를 연다.
+    const published = installers.every(link => {
+      try {
+        const url = new URL(link.dataset.releaseUrl);
+        return url.protocol === "https:" && !url.username && !url.password;
+      } catch {
+        return false;
+      }
+    });
+    if (published) {
+      installers.forEach(link => { link.href = link.dataset.releaseUrl; });
+      downloads.querySelector("p").hidden = true;
+    }
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && downloads.open) {
+        downloads.open = false;
+        downloads.querySelector("summary").focus();
+      }
+    });
+    document.addEventListener("click", event => {
+      if (downloads.open && !downloads.contains(event.target)) downloads.open = false;
+    });
+    downloads.addEventListener("focusout", event => {
+      if (event.relatedTarget && !downloads.contains(event.relatedTarget)) downloads.open = false;
+    });
+
     // 시연 영상: 유튜브에 올린 뒤 영상 ID만 넣으면 된다.
     // 예) https://www.youtube.com/watch?v=AbCdEf12345 → "AbCdEf12345"
     const YOUTUBE_ID = "XFkzRNyygfk"; // 임시: 화면 확인용 노래. 시연 영상이 올라오면 바꾼다
