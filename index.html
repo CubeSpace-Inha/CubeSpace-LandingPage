@@ -444,7 +444,7 @@
           <p class="lead">AI 도구를 여러 개 함께 쓰면서 창은 폭발적으로 늘었지만, 창을 다루는 방식은 그대로입니다.</p>
         </div>
         <ul class="pains">
-          <li><b>끝없이 쌓이는 AI 창</b><p>Claude, Codex, 터미널, 브라우저. 작업마다 창과 세션이 늘어나 원하는 화면 하나를 찾으려고 Alt+Tab을 몇 번씩 넘깁니다.</p></li>
+          <li><b>끝없이 쌓이는 AI 창</b><p>Claude, Codex, 터미널, 브라우저가 쌓여 화면 하나를 찾으려고 Alt+Tab을 몇 번씩 넘깁니다.</p></li>
           <li><b>매번 반복되는 크기 조절</b><p>창 두세 개를 나란히 두려면 일일이 끌고 테두리를 맞춰야 합니다.</p></li>
           <li><b>작업마다 처음부터 다시</b><p>코딩에서 회의로, 회의에서 문서 작업으로 넘어갈 때마다 배치를 새로 잡아야 합니다.</p></li>
         </ul>
@@ -693,19 +693,6 @@
     </div>
   </footer>
   <script>
-    // 시연 영상: 유튜브에 올린 뒤 영상 ID만 넣으면 된다.
-    // 예) https://www.youtube.com/watch?v=AbCdEf12345 → "AbCdEf12345"
-    const YOUTUBE_ID = "XFkzRNyygfk"; // 임시: 화면 확인용 노래. 시연 영상이 올라오면 바꾼다
-
-    if (YOUTUBE_ID) {
-      const f = document.createElement("iframe");
-      f.src = `https://www.youtube-nocookie.com/embed/${YOUTUBE_ID}?rel=0`;
-      f.title = "CUBE SPACE 시연 영상";
-      f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
-      f.allowFullscreen = true;
-      document.getElementById("video").replaceChildren(f);
-    }
-
     const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     // ── 창 나누기: CubeSpace-Application packages/protocol/src/split.ts를 그대로 옮김 ──
