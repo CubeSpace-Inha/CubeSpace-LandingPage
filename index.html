@@ -585,9 +585,7 @@
       .person img { width: clamp(72px, 21vw, 92px); height: auto; aspect-ratio: 1; }
     }
     @media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
-      .work-scroll { --work-stage-height: min(100svh, calc(min(94vw, 135svh) * 2 / 3 + 126px)); }
-      .work-scroll-ready { height: calc(var(--work-stage-height) + 128svh); }
-      .work-stage { top: 52px; min-height: var(--work-stage-height); }
+      .work-scroll-ready { height: 228svh; }
     }
 
     .assembly { display: flow-root; text-align: center; }
@@ -686,21 +684,18 @@
     .assembly-scroll.feature-open + .assembly-more { margin-top: 12px; }
     @media (max-width: 767px) {
       .assembly-heading { padding-block: 18px 8px; }
-      .assembly-scroll { --assembly-intro-height: min(calc(100svh - 52px), calc(var(--assembly-setup-width) * 2 / 3 + 24px)); }
-      .assembly-scroll:not(.feature-open, .failed) .assembly-stage { height: var(--assembly-intro-height); }
       .assembly-more { margin-bottom: 24px; }
       .assembly-scroll.ready.feature-open { height: auto; }
-      .assembly-scroll.feature-open .assembly-stage { --card-bottom: 76px; --feature-copy-height: auto;
-        height: min(calc(100svh - 52px), calc(var(--card-width) * .6 + 226px)); }
+      .assembly-scroll.feature-open .assembly-stage { --card-bottom: 76px; --feature-copy-height: auto; }
       .assembly-scroll.feature-open .assembly-slide, .assembly-scroll.feature-open .assembly-preview:not([hidden]) { padding-block: 16px; }
     }
     @media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
-      .assembly-scroll.ready:not(.feature-open) { height: calc(125svh + var(--assembly-intro-height)); }
+      .assembly-scroll.ready:not(.feature-open) { height: calc(225svh - 52px); }
     }
     @media (max-width: 720px) {
       .assembly-scroll.feature-open .assembly-stage { --card-width: 82vw; --card-gap: 8px; }
     }
-    @media (min-width: 768px) and (prefers-reduced-motion: reduce) {
+    @media (prefers-reduced-motion: reduce) {
       .assembly-scroll.feature-open .assembly-stage { height: calc(100svh - 52px); }
     }
     .assembly-scroll.failed .assembly-setup { display: none; }
