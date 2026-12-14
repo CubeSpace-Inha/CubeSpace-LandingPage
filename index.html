@@ -47,12 +47,13 @@
     }
 
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 60px; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 60px; scrollbar-width: none; }
+    html::-webkit-scrollbar { display: none; }
     body {
       margin: 0; color: var(--ink); background: var(--page); overflow-x: clip;
       font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
       font-size: 16px; line-height: 1.6; letter-spacing: -0.01em; word-break: keep-all; overflow-wrap: anywhere; -webkit-font-smoothing: antialiased;
-      padding-bottom: calc(76px + env(safe-area-inset-bottom)); -webkit-tap-highlight-color: transparent;
+      -webkit-tap-highlight-color: transparent;
     }
     a { color: inherit; }
     button { font: inherit; color: inherit; }
@@ -63,11 +64,12 @@
     /* 작은 주석 · 답 상자는 줄 길이를 고르게. 설명 문단(.lead)은 뜻 단위로 끊기게 두고, 끝줄이 짧던 곳은 마지막 구절을 .nw로 묶었다 */
     .note, .answer p { text-wrap: balance; }
     .wrap { max-width: 1080px; margin: 0 auto; padding: 0 var(--gut); }
-    .hero > *, .play > *, .arch > *, .gest > *, .pains > *, .repos > *, .faces > * { min-width: 0; }
+    .hero > *, .play > *, .arch > *, .pains > *, .repos > *, .faces > * { min-width: 0; }
     :focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 55%, transparent); outline-offset: 2px; border-radius: 8px; }
 
     /* 위 막대: 뒤가 비치는 재질 */
     header { position: sticky; top: 0; z-index: 20; background: var(--mat); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid var(--line); }
+    header { --mat: rgba(10, 11, 16, .90); --line: #ffffff16; --ink: #f4f5fa; --muted: #c0c4d1; --sunk: #ffffff13; color: var(--ink); }
     header .wrap { display: flex; align-items: center; height: 52px; }
     .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .04em; text-decoration: none; font-size: 15px; }
     .brand img { width: 26px; height: 26px; }
@@ -81,9 +83,8 @@
     .btn.ghost { background: var(--sunk); }
     .btn svg { width: 14px; height: 14px; }
 
-    /* 구역: 바탕과 흰 면을 번갈아 깐다. 흰 면 위의 묶음 목록은 한 단계 짙은 면 */
+    /* 구역 */
     .band { padding: 64px 0; }
-    .band.alt { background: var(--bg); --tile: var(--tile2); }
     .head { max-width: 640px; margin-bottom: 32px; }
     h2 { font-size: 30px; line-height: 1.2; letter-spacing: -0.025em; font-weight: 700; }
     .lead { margin-top: 12px; color: var(--muted); font-size: 17px; }
@@ -99,7 +100,7 @@
     .it .tx { flex: 1; min-width: 0; }
 
     /* 첫 화면: 글은 가운데, 그 아래 움직이는 책상 그림이 크게 */
-    .hero { padding: 48px 0 56px; text-align: center; }
+    .hero { padding: 48px 0 56px; text-align: center; --ink: #f4f5fa; --muted: #c5c9d6; --faint: #a7adbd; color: var(--ink); }
     h1 { font-size: 40px; line-height: 1.1; letter-spacing: -0.035em; font-weight: 700; }
     .hero .lead { max-width: 620px; margin: 16px auto 0; text-wrap: balance; }
     .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 26px; }
@@ -193,6 +194,10 @@
     .answer p span { display: block; margin-top: 2px; }
 
     /* 영상 */
+    #demo, #faces { --muted: #c5c9d6; }
+    #faces { padding-top: clamp(24px, 3.8vw, 48px); }
+    #demo .head, #faces .head { max-width: 760px; margin-inline: auto; text-align: center; }
+    #faces .head { margin-bottom: clamp(48px, 5vw, 72px); }
     .video { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 18px; background: var(--hw); box-shadow: 0 0 0 1px var(--hw-rim), var(--deep); }
     .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
     .video .soon { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; gap: 10px; color: rgba(255,255,255,.7); }
@@ -232,56 +237,53 @@
     .led8 { width: 62%; margin: 0 auto 14px; aspect-ratio: 1; border-radius: 18%; background: #16181c; padding: 8%; display: grid; grid-template-columns: repeat(8, 1fr); gap: 5%;
       box-shadow: inset 0 1px 0 rgba(255,255,255,.1), 0 0 0 1px var(--hw-rim), 0 5px 0 #050608, 0 16px 22px -10px rgba(0,0,0,.55); }
     .led8 i { border-radius: 22%; background: #2a2d33; }
+    .led8-gif { display: block; padding: 0; overflow: hidden; }
+    .led8-gif img { display: block; width: 100%; height: auto; }
     .face h3 { font-size: 15px; }
     .face p { margin-top: 2px; color: var(--muted); font-size: 13px; }
 
     /* 앱: 앱의 위 막대와 같은 알약 고르기, 그 아래 화면과 설명 */
-    .seg { display: flex; width: max-content; max-width: 100%; padding: 3px; border-radius: 999px; background: var(--sunk); margin-bottom: 20px; }
-    .seg button { min-height: 36px; padding: 0 16px; border: 0; border-radius: 999px; background: none; font-size: 15px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: background .2s, box-shadow .2s; }
+    #app { background: #1d1d1f; color: var(--ink); --ink: #f5f5f7; --muted: #c5c9d6;
+      --sunk: #2c2c2e; --thumb: #55555a; }
+    #app .head, #inside .head { max-width: none; }
+    #app .head h2 { font-size: clamp(34px, 4.4vw, 58px); line-height: 1.12; letter-spacing: -.045em; }
+    #app .head .lead, #inside .head .lead { white-space: nowrap; overflow-x: auto; }
+    .seg { display: flex; flex-wrap: wrap; width: max-content; max-width: 100%; padding: 3px; border-radius: 999px; background: var(--sunk); margin-bottom: 20px; }
+    .seg button { min-height: 36px; padding: 0 clamp(6px, 2vw, 16px); border: 0; border-radius: 999px; background: none; font-size: 15px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: background .2s, box-shadow .2s; }
     .seg button[aria-selected="true"] { background: var(--thumb); box-shadow: 0 1px 3px rgba(0,0,0,.14), 0 0 0 .5px rgba(0,0,0,.05); }
-    /* 앱 화면 그림(2866 px 폭)은 오른쪽 16 px이 시안 바깥이고 높이도 화면마다 달라서, 창 크기(2850 × 1590)로 틀을 잡고 넘치는 곳을 자른다 */
-    .shot { border-radius: 10px; overflow: hidden; box-shadow: var(--deep); aspect-ratio: 2850 / 1590; background: var(--bg); }
-    .shot img { width: calc(100% * 2866 / 2850); max-width: none; display: block; }
+    .shot { border-radius: 10px; overflow: hidden; box-shadow: var(--deep); aspect-ratio: 18 / 10; background: var(--bg); }
+    .shot img { width: 100%; height: auto; display: block; }
     .cap { max-width: 640px; margin-top: 18px; color: var(--muted); font-size: 16px; min-height: 3.2em; }
     .cap b { color: var(--ink); }
 
-    /* 사용법: 동작마다 칸 하나, 큐브가 그 동작의 표정을 짓는다 */
-    .gest { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-    .gest li { display: flex; align-items: flex-start; gap: 16px; padding: 18px; border-radius: 18px; background: var(--tile); }
-    .gest .cubie { --s: 52px; }
-    .gest b { display: block; font-size: 17px; }
-    .gest p { margin-top: 4px; color: var(--muted); font-size: 15px; line-height: 1.55; }
-    .gest p span { display: block; white-space: nowrap; }
-
     /* 하드웨어 3D 영상: 한 화면에서 패드 · 큐브 · 도크가 차례로 돈다(assets/3d/showcase.js) */
-    .show { position: relative; aspect-ratio: 4 / 3; margin-top: 8px; overflow: hidden; border-radius: 20px; background: var(--tile); }
-    /* 어두운 판에서는 가운데를 밝게 깔아 검은 장치가 떠 보이게 */
-    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .show { background: radial-gradient(ellipse 60% 70% at 50% 48%, #4a4d55, #2a2b30 60%, #1c1c1e); } }
-    :root[data-theme="dark"] .show { background: radial-gradient(ellipse 60% 70% at 50% 48%, #4a4d55, #2a2b30 60%, #1c1c1e); }
+    #look { background: #1d1d1f; --muted: #c5c9d6; --faint: #a7adbd; }
+    #look .product-kicker { margin-bottom: .55em; color: var(--muted); font-size: clamp(13px, 1.4vw, 16px); font-weight: 650; }
+    .product-viewer { display: grid; gap: 12px; padding: clamp(14px, 3vw, 38px); border-radius: 24px; background: #000; }
+    .product-nav { display: flex; flex-wrap: wrap; gap: 8px; align-content: center; align-items: flex-start; }
+    .product-nav button { display: inline-flex; align-items: center; max-width: 100%; min-height: 46px;
+      padding: 9px 16px; text-align: left; color: #f4f4f6; font: inherit; font-size: 15px; font-weight: 650;
+      cursor: pointer; background: #202022; border: 1px solid #ffffff14; border-radius: 999px; }
+    .product-nav button[aria-pressed="true"] { background-color: #303034; border-color: #ffffff36;
+      background-image: linear-gradient(#626267, #626267); background-repeat: no-repeat;
+      background-size: var(--product-progress, 0%) 100%; }
+    .product-nav button:focus-visible { outline: 2px solid #b7c8ff; outline-offset: 2px; }
+    .product-nav button:hover { border-color: #ffffff56; }
+    .show { position: relative; min-width: 0; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 20px; background: #000; }
     .show canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-    .scap { position: absolute; left: 22px; bottom: 20px; }
-    .scap b { display: block; font-size: 20px; line-height: 1.2; }
-    .scap span { display: block; margin-top: 4px; color: var(--muted); font-size: 13px; }
-    .sdots { position: absolute; right: 12px; bottom: 10px; display: flex; }
-    .sdots button { display: grid; place-items: center; width: 24px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
-    .sdots i { width: 7px; height: 7px; border-radius: 4px; background: var(--muted); opacity: .3; transition: width .3s var(--ease), opacity .3s; }
-    .sdots button.on { width: 34px; } .sdots .on i { width: 20px; opacity: 1; }
-    .sdots button:hover i { opacity: .7; } .sdots .on:hover i { opacity: 1; }
-    .snav { position: absolute; top: 50%; width: 44px; height: 44px; margin-top: -22px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%;
-      background: var(--mat); color: var(--ink); box-shadow: 0 0 0 1px var(--line); cursor: pointer; opacity: .75; transition: opacity .2s; backdrop-filter: blur(10px); }
-    .snav:hover, .snav:focus-visible { opacity: 1; }
-    .snav svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .sprev { left: 14px; } .snext { right: 14px; }
-    .show button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .sload { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: var(--faint); font-size: 14px; }
     .show.ready .sload { display: none; }
-    .show:not(.ready) .snav, .show:not(.ready) .sdots { display: none; }
-    @media (min-width: 768px) { .show { aspect-ratio: 16 / 9; } .scap { left: 28px; bottom: 26px; } .scap b { font-size: 24px; } .sdots { right: 18px; bottom: 16px; } .sprev { left: 22px; } .snext { right: 22px; } }
+    @media (min-width: 768px) {
+      .product-viewer { grid-template-columns: minmax(185px, 225px) minmax(0, 1fr); gap: 22px; }
+      .product-nav { flex-direction: column; justify-content: center; }
+      .show { aspect-ratio: 16 / 10; }
+    }
     /* 구성: 큐브 → 패드 → PC를 선으로 잇고, 선 위에 오가는 것을 적는다 */
     .arch { display: grid; gap: 4px; }
     .node { padding: 22px 22px 16px; border-radius: 20px; background: var(--tile); }
     .node .pic { height: 96px; display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 14px; }
     .node .pic .cubie { --s: 46px; }
+    .node .app-icon { width: auto; height: 100%; aspect-ratio: 1; object-fit: contain; border-radius: 20%; background: #000; }
     .node .pic .cubie:nth-child(1) { --r: -8deg; } .node .pic .cubie:nth-child(3) { --r: 7deg; }
     .node h3 { font-size: 19px; }
     .node h3 small { margin-left: 4px; color: var(--faint); font-size: 13px; font-weight: 600; }
@@ -289,14 +291,10 @@
     .spec li { display: flex; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); }
     .spec li span { flex: none; width: 52px; color: var(--faint); font-size: 13px; line-height: 1.75; }
     .spec b { color: var(--ink); font-weight: 600; }
-    /* 패드 · 모니터 작은 그림: 장치는 검정 실물, 칸 테두리는 패드 LED처럼 점선 빛 */
+    /* 패드 그림: 칸 테두리는 패드 LED처럼 점선 빛 */
     .mpad { display: flex; gap: 4px; width: 132px; height: 88px; padding: 9px; border-radius: 14px; background: var(--padbg);
       background-image: radial-gradient(circle, rgba(255,255,255,.1) 1.1px, transparent 1.5px); background-size: 7px 7px; box-shadow: 0 0 0 1px var(--hw-rim), 0 4px 0 #050608, 0 14px 22px -10px rgba(0,0,0,.45); }
-    .mpad i, .mscr i { flex: 1; border-radius: 5px; border: 2px dotted var(--z); box-shadow: 0 0 6px -1px var(--z); }
-    .mpc { display: grid; justify-items: center; }
-    .mpc::after { content: ""; width: 34px; height: 8px; background: var(--hw2); clip-path: polygon(20% 0, 80% 0, 100% 100%, 0 100%); }
-    .mscr { display: flex; gap: 4px; width: 138px; height: 82px; padding: 6px; border-radius: 9px; border: 5px solid var(--hw2); background: var(--scr); box-shadow: 0 0 0 1px var(--hw-rim); }
-    .mscr i { border-style: solid; border-width: 2px; background: var(--wbg); box-shadow: none; }
+    .mpad i { flex: 1; border-radius: 5px; border: 2px dotted var(--z); box-shadow: 0 0 6px -1px var(--z); }
     /* 잇는 선: 휴대폰에서는 세로, 넓은 화면에서는 가로 */
     .link { display: grid; justify-items: center; gap: 2px; padding: 6px 0 10px; font-size: 13px; color: var(--muted); }
     .link .bus { position: relative; width: 2px; height: 34px; background: var(--line2); }
@@ -318,10 +316,13 @@
     footer { border-top: 1px solid var(--line); padding: 24px 0; color: var(--faint); font-size: 13px; }
     footer .wrap { display: flex; flex-direction: column; gap: 6px; }
     footer a { color: var(--muted); text-decoration: none; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; }
+    @media (max-width: 767px) {
+      footer { padding-bottom: calc(100px + env(safe-area-inset-bottom)); }
+    }
 
     /* 휴대폰 아래 고정 단추 */
     .dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: flex; gap: 10px; padding: 10px var(--gut) calc(10px + env(safe-area-inset-bottom));
-      background: var(--mat); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-top: 1px solid var(--line); }
+      background: rgba(8, 9, 12, .88); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-top: 1px solid #303037; }
     .dock a { flex: 1; }
     .dock a.ghost { flex: 0 0 auto; }
 
@@ -329,6 +330,7 @@
     .cubie { --s: 56px; display: inline-grid; flex: none; grid-template-columns: repeat(8, 1fr); gap: calc(var(--s) * .035); width: var(--s); height: var(--s); padding: calc(var(--s) * .12); border-radius: 24%; background: #16181c; vertical-align: middle;
       box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 0 0 1px var(--hw-rim), 0 calc(var(--s) * .07) 0 #050608, 0 calc(var(--s) * .22) calc(var(--s) * .3) calc(var(--s) * -.12) rgba(0,0,0,.45);
       transform: rotate(var(--r, 0deg)); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .cubie.cubie-gif { display: block; padding: 0; object-fit: cover; }
     .cubie i { border-radius: 30%; background: #23262c; transition: background .12s; }
     .cubie.hop { animation: hop .6s var(--ease); }
     @keyframes hop { 0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); } 35% { transform: translateY(-28%) rotate(calc(var(--r, 0deg) * -1)); } }
@@ -351,7 +353,7 @@
 
     @media (min-width: 768px) {
       :root { --gut: 32px; }
-      body { font-size: 17px; padding-bottom: 0; }
+      body { font-size: 17px; }
       .dock { display: none; }
       .band { padding: 96px 0; }
       h2 { font-size: 40px; }
@@ -359,8 +361,6 @@
       .hero { padding: 56px 0 88px; }
       h1 { font-size: 64px; }
       .faces { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px 20px; }
-      .gest { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .gest li:last-child { grid-column: 1 / -1; }
       .pains { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .tb { height: 20px; font-size: 11px; }
       footer .wrap { flex-direction: row; justify-content: space-between; align-items: center; }
@@ -384,10 +384,6 @@
       .keys li + li { border-top: 0; border-left: 1px solid var(--line); }
       .keys b { display: block; margin-bottom: 6px; font-size: 17px; }
       .keys span, .keys small { display: block; }
-      .gest { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
-      .gest li { flex-direction: column; gap: 14px; padding: 22px 20px; }
-      .gest li:last-child { grid-column: auto; }
-      .gest .cubie { --s: 64px; }
       .arch { grid-template-columns: minmax(0, 1fr) 112px minmax(0, 1fr) 112px minmax(0, 1fr); align-items: stretch; gap: 0; }
       .link { align-self: center; }
       .link { padding: 0 8px; }
@@ -402,6 +398,282 @@
       .cube, .win, .leds i, .btn, .seg button, .mode { transition: none !important; }
       .family .cubie, .cubie.hop { animation: none !important; }
     }
+    .work-scroll { background: #08090c; color: #f4f5fa; }
+    .work-scroll-ready { height: 320svh; }
+    .work-stage { position: sticky; top: 0; display: grid; place-items: center; min-height: 100svh; overflow: hidden; isolation: isolate;
+      background: radial-gradient(ellipse at 50% 43%, #151a29 0%, #0b0d14 36%, #08090c 72%); }
+    .work-space { position: relative; display: grid; place-items: center; width: min(94vw, 1040px, 135svh); aspect-ratio: 3/2; perspective: 1000px; container-type: inline-size; }
+    .work-monitor { position: absolute; inset: 0; transform-origin: 50% 30.015%; }
+    .work-desk, .work-monitor-photo { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    /* 두 레이어는 같은 사진을 사용한다. 책상이 어두워져도 모니터 위치와 재질이 이어진다. */
+    .work-desk { clip-path: polygon(9.24% 55.47%, 12.63% 48.14%, 13.48% 47.17%, 14.52% 47.17%, 14.52% 46.09%, 15.17% 45.51%,
+      16.73% 45.02%, 16.73% 22.56%, 16.15% 21.58%, 16.41% 20.51%, 22.46% 14.75%, 22.46% 13.57%,
+      22.85% 12.40%, 24.54% 11.23%, 25.39% 11.72%, 26.24% 14.75%, 27.60% 16.50%, 29.23% 21.88%,
+      29.49% 23.14%, 28.65% 24.12%, 26.30% 25.49%, 23.76% 25.88%, 22.85% 25.49%, 22.59% 23.93%,
+      22.40% 21.29%, 22.40% 18.55%, 22.72% 16.50%, 17.58% 21.88%, 17.77% 45.12%, 21.16% 45.41%,
+      22.27% 45.80%, 22.85% 46.58%, 22.85% 47.07%, 73.96% 47.07%, 74.02% 43.36%, 74.67% 42.77%,
+      76.37% 42.48%, 78.12% 42.58%, 79.30% 43.26%, 79.36% 44.34%, 80.21% 44.14%, 80.86% 44.63%,
+      81.32% 46.00%, 81.18% 47.27%, 86.33% 47.27%, 87.24% 48.05%, 90.89% 55.47%, 90.76% 56.93%,
+      90.17% 57.62%, 9.96% 57.62%, 9.31% 56.93%); }
+    .work-monitor-photo { clip-path: polygon(31.8% 11.5%, 32.35% 10.66%, 67.65% 10.66%, 68.3% 11.5%,
+      68.3% 41.92%, 67.8% 42.85%, 52.54% 42.85%, 53.06% 46.17%, 55.74% 46.17%,
+      56.52% 48.12%, 56.43% 49.04%, 55.89% 49.37%, 44.16% 49.37%, 43.57% 49.02%,
+      43.55% 48.22%, 44.22% 46.17%, 46.91% 46.17%, 47.36% 42.85%, 32.35% 42.85%, 31.8% 41.92%); }
+    .work-screen { position: absolute; inset: 11.72% 32.42% 58.4% 32.48%; overflow: hidden;
+      border-radius: .2cqw; font-size: clamp(6px, .9cqw, 11px); }
+    .work-scroll-ready .work-window { opacity: 0; }
+    .work-window { position: absolute; left: var(--x); top: var(--y); width: var(--w); height: var(--h, 44%);
+      overflow: hidden; border: 1px solid #ffffff47; border-radius: .5em; background: #171b24;
+      box-shadow: 0 .65em 1.5em #000a; }
+    .work-window:not(.is-first) { z-index: 1; }
+    .work-window.is-compact { z-index: 2; }
+    .work-window.is-first { inset: 0; width: 100%; height: 100%; border: 0; border-radius: 0; box-shadow: none; }
+    .work-window { display: flex; flex-direction: column; background: var(--app-surface, #191d28); }
+    .work-caption { display: flex; align-items: center; gap: .5em; padding: .45em .65em;
+      background: var(--app-bar, #292f3e); color: var(--app-ink, #f2f3fa); font-size: .78em; line-height: 1; }
+    .work-caption::before { content: ""; width: .55em; height: .55em; border-radius: 50%; background: var(--app-accent); }
+    .work-content { display: flex; flex: 1; min-height: 0; }
+    .work-rail { width: 23%; flex: none; background: var(--app-side, #252b38); }
+    .work-content-body { display: flex; flex-direction: column; gap: .48em; flex: 1; min-width: 0; padding: .7em; }
+    .work-content-body i { display: block; width: 77%; height: .33em; border-radius: .35em;
+      background: color-mix(in srgb, var(--app-accent) 45%, var(--app-surface, #191d28)); }
+    .work-content-body i:nth-child(2n) { width: 55%; }
+    .work-content-body i:nth-child(3n) { width: 88%; }
+    .work-notion { --app-accent: #343742; --app-surface: #f9f9f7; --app-bar: #ededeb; --app-ink: #27282b; --app-side: #e6e6e2; }
+    .work-code { --app-accent: #66baff; --app-surface: #171e29; --app-side: #212b3a; }
+    .work-code .work-content-body { padding: 1.2em; gap: .7em; }
+    .work-code .work-content-body i { width: 58%; }
+    .work-code .work-content-body i:nth-child(3n) { width: 42%; background: #577b69; }
+    .work-code .work-content-body i:nth-child(4n) { width: 34%; margin-left: 1.4em; background: #786a9d; }
+    .work-chrome { --app-accent: #6999fc; --app-surface: #f7f9fd; --app-bar: #e1e9fb; --app-ink: #283455; }
+    .work-slack { --app-accent: #d792d5; --app-surface: #302039; --app-bar: #4d2856; --app-side: #512f59; }
+    .work-chatgpt { --app-accent: #63d4b0; --app-surface: #202628; --app-side: #151b1d; }
+    .work-claude { --app-accent: #c76d4b; --app-surface: #f5e9dd; --app-bar: #e9d4c1; --app-ink: #482c24; }
+    .work-chatgpt .work-content-body i:first-child, .work-claude .work-content-body i:first-child {
+      align-self: end; height: .9em; width: 63%; }
+    .work-figma { --app-accent: #b69af9; --app-surface: #353441; --app-side: #24232e; }
+    .work-spotify { --app-accent: #55df88; --app-surface: #18241e; --app-bar: #202f27; }
+    .work-figma .work-content-body, .work-spotify .work-content-body { flex-direction: row; }
+    .work-figma .work-content-body i, .work-spotify .work-content-body i { flex: 1; height: 82%; }
+    .work-figma .work-content-body i:nth-child(2) { background: #c77d88; }
+    .work-spotify .work-content-body i:nth-child(2) { background: #8b579f; }
+    .work-spotify .work-content-body i:nth-child(3) { background: #af754c; }
+    .work-terminal { --app-accent: #85e8a8; --app-surface: #111a16; --app-bar: #26332b; }
+    .work-terminal-output { margin: 0; padding: .45em .6em; overflow: hidden; white-space: pre;
+      color: #b7f6ce; font: .75em/1.4 ui-monospace, monospace; }
+    .work-window.work-chat-preview { z-index: 3; }
+    .work-logo.is-app span { width: 4.9cqw; }
+
+    .work-logo { --travel: 0; position: absolute; z-index: 2;
+      left: calc(var(--x) + (50% - var(--x)) * var(--travel));
+      top: calc(var(--y) + (50% - var(--y)) * var(--travel));
+      transform: translate(-50%, -50%) scale(calc(1 - .82 * var(--travel)));
+      display: grid; place-items: center; }
+    .work-logo span { display: grid; place-items: center; width: 6.1cqw; aspect-ratio: 1;
+      font-size: clamp(29px, 6vw, 62px); line-height: 1; color: var(--light);
+      filter: drop-shadow(0 -7px 11px color-mix(in srgb, var(--light) 40%, transparent)); }
+    .work-logo svg { width: 88%; height: 88%; }
+    .work-question, .work-ending { position: absolute; z-index: 3; width: min(92%, 760px); text-align: center;
+      text-shadow: 0 2px 25px #000; pointer-events: none; }
+    .work-question { top: max(9%, 64px); font-size: clamp(18px, 3.15vw, 38px); font-weight: 650; line-height: 1.28; letter-spacing: -.035em; }
+    .work-ending { bottom: 5%; }
+    #workTitle { font-size: clamp(25px, 4.5vw, 56px); line-height: 1.08; letter-spacing: -.045em; text-wrap: balance; }
+    .work-ending p { margin: .65em 0 0; color: #e5e7f0; font-size: clamp(13px, 1.7vw, 20px); text-wrap: balance; }
+    .work-scroll-ready .work-ending { opacity: 0; }
+    .work-story, .closing-section { background: #08090c; }
+    .work-story { color: #f4f5fa; }
+    .closing-section { --page: #08090c; --ink: #f4f5fa; --muted: #c5c9d6; --faint: #a7adbd;
+      --tile: #1d1d1f; --sunk: #27272b; --line: #303037; --line2: #50515a; --accent-ink: #81b4ff; color: var(--ink); }
+    footer.closing-section { color: var(--faint); }
+    #inside, #team { padding-top: clamp(24px, 3.5vw, 44px); }
+    #ai-work { padding-top: 0; }
+    #ai-work .wrap { padding-top: clamp(32px, 5vw, 64px); }
+    #ai-work .head { max-width: 800px; margin-bottom: clamp(48px, 5vw, 72px); }
+    #ai-work h2 { font-size: clamp(32px, 4.4vw, 54px); line-height: 1.12; }
+    .ai-workflow { margin: 0; }
+    .ai-work-stage { position: relative; display: grid; place-items: center; aspect-ratio: 18 / 11; overflow: hidden;
+      max-width: max(1px, calc((100svh - var(--ai-work-reserved, 54px)) * 18 / 11)); margin-inline: auto;
+      border-radius: 16px; background: radial-gradient(ellipse at 50% 48%, #172032, #08090c 74%); }
+    .ai-work-stage .assembly-setup { position: absolute; width: min(112%, 1160px); transform-origin: 0 0; }
+    .ai-work-stage .work-monitor-photo { mask-image: linear-gradient(to bottom, #000 var(--monitor-crop, 49.5%), transparent var(--monitor-crop, 49.5%)); }
+    .ai-work-fallback { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); gap: 2px;
+      width: 94%; aspect-ratio: 18 / 10; overflow: hidden; border-radius: 8px; }
+    .ai-work-stage [hidden] { display: none; }
+    @media (prefers-reduced-motion: no-preference) {
+      .ai-work-stage.is-ready .ai-work-fallback { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ai-work-stage .assembly-setup { display: none; }
+    }
+    .ai-process { min-width: 0; min-height: 0; height: 100%; overflow: hidden; container-type: inline-size;
+      background: #17141f; color: #f5f0ff; --process-accent: #b895ff; }
+    .ai-process.analysis { background: #101c22; color: #eafaff; --process-accent: #62e2e5; }
+    .ai-work-window { position: absolute; inset: 0; z-index: 3; opacity: 0; transform-origin: center; }
+    .ai-process-content { display: grid; align-content: center; gap: 5cqw; height: 100%; padding: 6cqw; }
+    .ai-process-header, .ai-process-step { display: flex; align-items: center; gap: 2.5cqw; }
+    .ai-process-header { justify-content: space-between; font-size: 3.2cqw; color: var(--process-accent); font-weight: 650; }
+    .ai-process-state { display: inline-flex; align-items: center; gap: 1.4cqw; white-space: nowrap; }
+    .ai-process-state::before, .ai-process-step::before { content: ""; flex: none; width: 1.65cqw; aspect-ratio: 1; border-radius: 50%; }
+    .ai-process-state::before, .ai-process-step[data-state="running"]::before { background: var(--process-accent); }
+    .ai-process-title { font-size: 6cqw; line-height: 1.15; font-weight: 700; }
+    .ai-process-progress { height: 1.1cqw; overflow: hidden; border-radius: 999px; background: #ffffff24; }
+    .ai-process-progress::before { content: ""; display: block; height: 100%; background: var(--process-accent);
+      transform-origin: left; transform: scaleX(var(--process-progress, .58)); border-radius: inherit; }
+    .ai-process-steps { display: grid; list-style: none; margin: 0; padding: 0; }
+    .ai-process-step { min-height: 9cqw; padding-block: 1.4cqw; border-bottom: 1px solid #ffffff18;
+      font-size: 3.45cqw; line-height: 1.25; color: #c5c2cc; }
+    .ai-process-step::before { border: 1px solid #ffffff65; }
+    .ai-process-step[data-state="done"]::before { background: var(--process-accent); opacity: .65; }
+    .ai-process-step[data-state="running"] { color: var(--process-accent); font-weight: 650; }
+    .ai-process-step small { margin-left: auto; font-size: .82em; color: inherit; white-space: nowrap; }
+    .ai-process-output { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 2cqw 2.5cqw;
+      border-radius: 1.2cqw; background: #0003; color: #d9d6e2; font-size: 3.05cqw; }
+    .ai-process-output::before { content: ">"; margin-right: 1.2cqw; color: var(--process-accent); }
+    @media (prefers-reduced-motion: no-preference) {
+      .ai-work-stage.is-active .ai-work-window .ai-process-state::before,
+      .ai-work-stage.is-active .ai-work-window .ai-process-step[data-state="running"]::before {
+        animation: ai-process-pulse 1.15s ease-in-out infinite alternate;
+      }
+    }
+    @keyframes ai-process-pulse { to { opacity: .32; } }
+    .ai-work-status { position: absolute; z-index: 1; left: 50%; top: 86%; transform: translateX(-50%); opacity: 0;
+      padding: 4px 12px; border-radius: 999px; background: #202d39; color: #e3f8fc; font-size: clamp(11px, 1.3vw, 14px); }
+    .ai-workflow figcaption { margin-top: 14px; color: var(--muted); font-size: 14px; }
+    .ai-comparison { margin-top: clamp(16px, calc(6vw - 20px), 44px); padding-top: 44px; border-top: 1px solid var(--line); }
+    .ai-comparison h3 { font-size: clamp(21px, 2.4vw, 28px); }
+    .ai-comparison p, .ai-comparison dd { color: var(--muted); }
+    .ai-comparison p { margin-top: 8px; }
+    .ai-comparison dl { display: grid; gap: 16px 32px; margin: 20px 0 0; }
+    .ai-comparison dt { font-weight: 650; }
+    .ai-comparison dd { margin: 4px 0 0; font-size: 15px; }
+    @media (min-width: 768px) {
+      .ai-comparison dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .work-problems { padding: clamp(36px, 6vw, 92px) 0 clamp(56px, 8vw, 116px);
+      --tile: #181b24; --muted: #b9bece; }
+    .work-problems .head { max-width: none; }
+    .work-problems .pains li { border: 1px solid #ffffff10; }
+    .work-problems .bubble { color: #f4f5fa; }
+
+    .assembly { display: flow-root; text-align: center; }
+    .assembly-heading { padding: clamp(26px, 5vw, 70px) 0 clamp(20px, 4vw, 48px); }
+    .assembly:has(.feature-open) { background: #1d1d1f; }
+    .assembly h2, #look .head h2, #demo .head h2 { font-size: clamp(27px, 4.4vw, 58px); line-height: 1.12; letter-spacing: -.045em; text-wrap: balance; }
+    #look .head h2 { white-space: nowrap; }
+    @media (max-width: 450px) {
+      #look .head h2 { font-size: min(27px, 5.8vw); }
+    }
+    .assembly-intro { margin: .65em auto 0; color: #c5c9d6; font-size: clamp(14px, 1.7vw, 20px); text-wrap: balance; }
+    .assembly-scroll.ready { height: 250svh; }
+    .assembly-stage { position: sticky; top: 52px; display: grid; place-items: center; height: calc(100svh - 52px);
+      background: radial-gradient(ellipse at 50% 48%, #172032, #08090c 68%); overflow: hidden; }
+    .assembly-setup { position: relative; width: min(94vw, 1040px, 125svh); aspect-ratio: 3/2; }
+    .assembly-platform { position: absolute; left: 9%; top: 52%; width: 82%; height: 31%;
+      clip-path: polygon(9% 0, 91% 0, 100% 100%, 0 100%);
+      background: linear-gradient(114deg, transparent 13%, #eff6ff08 36%, #eff6ff0c 42%, transparent 59%); }
+    .assembly-monitor { position: absolute; inset: 0; transform-origin: 50% 49.37%; transform: translateY(7.8%) scale(1.27); }
+    .work-youtube { --app-accent: #ff3131; --app-surface: #17181b; --app-bar: #252529; }
+    .work-youtube .work-content-body i:first-child { height: 2.2em; width: 90%; background: #542329; }
+    .assembly-monitor .work-screen { background: #0f151d; }
+    .assembly-monitor .work-screen[hidden], .assembly-monitor .work-window[hidden] { display: none; }
+    .assembly-monitor .work-window { left: calc(var(--col) * 100% / 24); top: calc(var(--row) * 100% / 16);
+      width: calc(var(--cols) * 100% / 24); height: calc(var(--rows) * 100% / 16);
+      border: 1px solid var(--window-edge); border-radius: .25em; box-shadow: none;
+      transition: left .3s var(--ease), top .3s var(--ease), width .3s var(--ease), height .3s var(--ease); }
+    .assembly-picker { position: absolute; z-index: 4; left: 50%; top: 50%; width: max-content; max-width: 95%;
+      transform: translate(-50%, -50%); padding: .32em; border: 1px solid #cbd7f772; border-radius: .65em;
+      background: #131a28f2; box-shadow: 0 .6em 1.5em #05070abf; color: #f3f6ff; text-align: left; }
+    .assembly-picker[hidden] { display: none; }
+    .assembly-picker-items { display: grid; grid-template-columns: repeat(3, max-content); gap: .23em; }
+    .assembly-choice { display: grid; gap: .23em; padding: .23em; border: 1px solid transparent; border-radius: .38em;
+      background: #262f41; text-align: center; font-size: .74em; white-space: nowrap; }
+    .assembly-choice.is-selected { background: #384e79; border-color: #a0c2ff; }
+    .assembly-choice i { display: grid; place-items: center; width: 3.5em; aspect-ratio: 1; border-radius: .2em;
+      background: #1b2639; color: var(--choice); }
+    .assembly-choice svg { width: 76%; height: 76%; fill: currentColor; }
+    .assembly-peripherals { position: absolute; display: block; left: 50%; top: 61%; width: 38%; height: auto;
+      transform: translateX(-50%); filter: drop-shadow(0 4px 4px #160d0bbb); }
+    .assembly-stage canvas, .ai-work-stage canvas { position: absolute; display: block; left: 10%; top: 24%; width: 80%; height: 88%; }
+    .assembly-slide, .assembly-rail { display: contents; }
+    .assembly-scroll.feature-open .assembly-stage {
+      --card-width: min(84vw, 1200px); --card-gap: clamp(10px, 1.2vw, 18px);
+      --card-bottom: clamp(92px, 15svh, 130px);
+      --feature-copy-height: clamp(132px, 19.5svh, 170px);
+      isolation: isolate; background: #1d1d1f;
+    }
+    .assembly-scroll.feature-open .assembly-rail { display: block; position: absolute; inset: 0; }
+    .assembly-scroll.feature-open .assembly-slide, .assembly-preview:not([hidden]) {
+      position: absolute; z-index: 1; top: 10px; bottom: var(--card-bottom); width: var(--card-width);
+      display: grid; grid-template-rows: var(--feature-copy-height) auto; place-items: center; align-content: safe center; overflow: hidden;
+      padding-block: clamp(24px, 4.5svh, 48px);
+      border: 1px solid #ffffff20; border-radius: clamp(14px, 2vw, 30px); background: #000;
+    }
+    .assembly-scroll.feature-open .assembly-slide { left: calc((100% - var(--card-width)) / 2); }
+    .assembly-preview[data-offset="-1"] { left: calc((100% - var(--card-width)) / 2 - var(--card-width) - var(--card-gap)); }
+    .assembly-preview[data-offset="1"] { left: calc((100% + var(--card-width)) / 2 + var(--card-gap)); }
+    .assembly-preview[data-offset="-2"] { left: calc((100% - var(--card-width)) / 2 - 2 * (var(--card-width) + var(--card-gap))); }
+    .assembly-preview[data-offset="2"] { left: calc((100% - var(--card-width)) / 2 + 2 * (var(--card-width) + var(--card-gap))); }
+
+    .assembly-preview-hit { position: absolute; z-index: 3; inset: 0; border: 0; padding: 0; background: none; cursor: pointer; }
+    .assembly-direction { position: absolute; z-index: 4; top: calc((100% + 10px - var(--card-bottom)) / 2);
+      display: grid; place-items: center; width: clamp(32px, 4vw, 46px); aspect-ratio: 1; padding: 0;
+      border: 1px solid #ffffff2c; border-radius: 50%; background: #242426; color: #f4f5fa;
+      font: inherit; font-size: clamp(14px, 1.7vw, 20px); cursor: pointer; }
+    .assembly-direction[hidden] { display: none; }
+    .assembly-prev { left: calc((100% - var(--card-width)) / 4); transform: translate(-50%, -50%); }
+    .assembly-next { right: calc((100% - var(--card-width)) / 4); transform: translate(50%, -50%); }
+    .assembly-scroll.feature-open .assembly-setup {
+      grid-row: 2; align-self: center; width: var(--assembly-model-width, min(100%, 1120px));
+      margin-bottom: var(--assembly-model-tail, -52px); }
+    .assembly-preview-image { position: absolute; display: block; left: 10%; top: 24%; width: 80%; height: 88%; }
+    .assembly-scroll.feature-open .work-window { transition: none; }
+    .assembly-feature { grid-row: 1; align-self: start; padding: 0 14px; text-align: center; z-index: 2; }
+    .assembly-feature-label { display: block; margin-bottom: .35em; color: #c6c6ca; font-size: 15px; font-weight: 650; }
+    .assembly-feature h3 { font-size: clamp(22px, 3.9svh, 42px); line-height: 1.18; word-break: keep-all; text-wrap: balance; }
+    .assembly-feature p { margin: .55em 0 0; color: #c5c9d6; font-size: clamp(13px, 2.1svh, 20px); white-space: pre-line; word-break: keep-all; }
+    .assembly-feature[hidden], .assembly-more[hidden], .assembly-carousel-controls[hidden], .assembly-preview[hidden] { display: none; }
+    .assembly-carousel-controls {
+      position: absolute; z-index: 3; bottom: calc(var(--card-bottom) - 68px); left: 50%; transform: translateX(-50%);
+      display: flex; align-items: center; gap: 10px; }
+    .assembly-carousel-pages { display: flex; align-items: center; gap: 2px; padding: 0 8px;
+      background: #1d1d1f; border: 1px solid #ffffff2b; border-radius: 999px; }
+    .assembly-carousel-pages button, .assembly-carousel-toggle {
+      display: grid; place-items: center; min-width: 38px; height: 42px; color: #f4f5fa;
+      border: 0; padding: 0 6px; background: none; cursor: pointer; }
+    .assembly-carousel-pages button[aria-current="true"] { min-width: 50px; }
+    .assembly-carousel-pages span { display: block; width: 7px; height: 7px; border-radius: 999px; background: #818185; }
+    .assembly-carousel-pages button[aria-current="true"] span { width: 31px;
+      background: linear-gradient(90deg, #ededee var(--progress, 0%), #646467 var(--progress, 0%)); }
+    .assembly-carousel-toggle, .assembly-more { color: #f4f5fa; background: #1d1d1f; border: 1px solid #ffffff26; }
+    .assembly-carousel-toggle { width: 44px; height: 44px; border-radius: 50%; font-size: 14px; }
+    .assembly-more { position: relative; z-index: 5; display: flex; width: fit-content; margin: clamp(-58px, -5vw, -34px) auto clamp(36px, 7vw, 90px); }
+    .assembly-scroll.feature-open + .assembly-more { margin-top: 12px; }
+    @media (max-width: 720px) {
+      .assembly-scroll.feature-open .assembly-stage { --card-width: 82vw; --card-gap: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .assembly-scroll.feature-open .assembly-stage { height: calc(100svh - 52px); }
+    }
+    .assembly-scroll.failed .assembly-setup { display: none; }
+    .assembly-loading { position: absolute; color: #c5c9d6; font-size: 14px; }
+    .assembly-scroll.ready .assembly-loading { display: none; }
+    .assembly-scroll.failed .assembly-stage { height: 140px; }
+    @media (prefers-reduced-motion: reduce) {
+      .assembly-scroll.ready { height: auto; }
+      .assembly-scroll.ready .assembly-peripherals { display: none; }
+      .assembly-monitor .work-window { transition: none; }
+      .assembly-stage { position: relative; top: 0; height: min(64svh, 560px); }
+    }
+    .work-scroll:not(.work-scroll-ready) .work-logo { display: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .work-scroll-ready { height: auto; }
+      .work-stage { position: relative; min-height: 0; padding: 56px 0; gap: 20px; }
+      .work-logo, .work-stage .work-desk { display: none; }
+      .work-monitor { opacity: 1 !important; transform: translateY(13.32cqw) scale(1.5) !important; }
+      .work-window, .work-question, .work-ending { opacity: 1 !important; transform: none !important; }
+      .work-question, .work-ending { position: static; }
+    }
+
   </style>
 </head>
 <body>
@@ -409,11 +681,10 @@
 
   <header>
     <div class="wrap">
-      <a class="brand" href="#"><img src="assets/cube-face.gif" alt="" />CUBE SPACE</a>
+      <a class="brand" href="#"><img src="assets/readme-cube-face.gif" alt="" />CUBE SPACE</a>
       <nav aria-label="페이지">
-        <a href="#demo">시연 영상</a>
-        <a href="#try">해보기</a>
         <a href="#how">사용법</a>
+        <a href="#demo">시연 영상</a>
         <a href="#app">앱</a>
         <a href="#team">팀</a>
       </nav>
@@ -422,175 +693,267 @@
   </header>
 
   <main>
-    <!-- 첫 화면 -->
-    <div class="wrap hero">
-      <div class="family" aria-hidden="true"><span class="cubie" data-face="happy" data-c="Y"></span><span class="cubie" data-face="round" data-c="G"></span><span class="cubie" data-face="wink" data-c="T"></span></div>
-      <h1>창을 담다.<br />놓는 대로 열리다.</h1>
-      <p class="lead">CUBE SPACE는 패드 위에 큐브를 올려 PC 창을 배치하는 장치입니다.<br />놓는 위치대로 화면이 나뉘고, 들어 올리면 창이 최소화되며, 돌리면 다른 창으로 바뀝니다.</p>
-      <div class="cta">
-        <a class="btn primary" href="#demo"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><use href="#play"/></svg>시연 영상 보기</a>
-        <a class="btn ghost" href="#try">직접 해 보기</a>
+    <div class="work-story">
+      <!-- 첫 화면 -->
+      <div class="wrap hero">
+        <div class="family" aria-hidden="true"><span class="cubie" data-c="Y"></span><span class="cubie" data-c="G"></span><span class="cubie" data-c="T"></span></div>
+        <h1>큐브로 만드는<br />나만의 작업 공간.</h1>
+        <p class="lead">큐브에 자주 쓰는 창과 AI 프리셋을 담아 보세요.<br />패드 위에 큐브를 놓고 옮기며 내 방식대로 작업 공간을 구성할 수 있어요.</p>
+        <div class="cta">
+          <a class="btn primary" href="#demo"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><use href="#play"/></svg>시연 영상 보기</a>
+        </div>
+        <p class="made">인하대학교 CubeSpace 팀</p>
       </div>
-      <p class="made">인하대학교 CubeSpace 팀</p>
-      <div class="desk" id="heroDesk" role="img" aria-label="패드 위 큐브가 움직이면 모니터의 창 배치가 따라 바뀌는 그림"></div>
+
+      <section class="work-scroll" id="workScene" aria-labelledby="workTitle">
+        <div class="work-stage">
+          <p class="work-question">책상은 정돈했어요.<br />화면 속 작업 공간은 어떤가요?</p>
+          <div class="work-space" aria-hidden="true">
+            <div class="work-monitor">
+              <img class="work-desk" src="assets/work-desk-clean.png" alt="" width="1536" height="1024" />
+              <img class="work-monitor-photo" src="assets/work-desk-clean.png" alt="" width="1536" height="1024" />
+              <div class="work-screen">
+                <div class="work-window work-notion" style="--x:3%;--y:4%;--w:46%">
+                  <div class="work-caption">Notion</div>
+                  <div class="work-content"><span class="work-rail"></span><div class="work-content-body"><i></i><i></i><i></i><i></i><i></i></div></div>
+                </div>
+                <div class="work-window is-first work-code">
+                  <div class="work-caption">VS Code</div>
+                  <div class="work-content"><span class="work-rail"></span><div class="work-content-body"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+                </div>
+                <div class="work-window work-chrome" style="--x:3%;--y:52%;--w:46%">
+                  <div class="work-caption">Chrome</div>
+                  <div class="work-content"><div class="work-content-body"><i></i><i></i><i></i><i></i><i></i></div></div>
+                </div>
+                <div class="work-window is-compact work-slack" style="--x:38%;--y:31%;--w:46%;--h:44%">
+                  <div class="work-caption">Slack</div>
+                  <div class="work-content"><span class="work-rail"></span><div class="work-content-body"><i></i><i></i><i></i><i></i><i></i></div></div>
+                </div>
+                <div class="work-window work-chatgpt" style="--x:51%;--y:52%;--w:46%">
+                  <div class="work-caption">ChatGPT</div>
+                  <div class="work-content"><span class="work-rail"></span><div class="work-content-body"><i></i><i></i><i></i><i></i></div></div>
+                </div>
+                <div class="work-window work-figma" style="--x:50%;--y:6%;--w:29%;--h:33%">
+                  <div class="work-caption">Figma</div>
+                  <div class="work-content"><span class="work-rail"></span><div class="work-content-body"><i></i><i></i></div></div>
+                </div>
+                <div class="work-window work-spotify" style="--x:4%;--y:69%;--w:31%;--h:25%">
+                  <div class="work-caption">Spotify</div>
+                  <div class="work-content"><div class="work-content-body"><i></i><i></i><i></i></div></div>
+                </div>
+                <div class="work-window work-chat-preview work-claude" style="--x:68%;--y:54%;--w:30%;--h:42%">
+                  <div class="work-caption">Claude</div>
+                  <div class="work-content"><div class="work-content-body"><i></i><i></i><i></i><i></i></div></div>
+                </div>
+                <div class="work-window is-compact work-terminal" style="--x:6%;--y:7%;--w:33%;--h:26%">
+                  <div class="work-caption">Terminal</div>
+                  <pre class="work-terminal-output">$ pnpm dev
+  ✓ Ready
+  $ <span aria-hidden="true">▌</span></pre>
+                </div>
+              </div>
+            </div>
+            <div class="work-logo" style="--light:#ffffff;--x:8%;--y:35%"><span><svg fill="currentColor" fill-rule="evenodd" height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>OpenAI</title><path d="M21.55 10.004a5.416 5.416 0 00-.478-4.501c-1.217-2.09-3.662-3.166-6.05-2.66A5.59 5.59 0 0010.831 1C8.39.995 6.224 2.546 5.473 4.838A5.553 5.553 0 001.76 7.496a5.487 5.487 0 00.691 6.5 5.416 5.416 0 00.477 4.502c1.217 2.09 3.662 3.165 6.05 2.66A5.586 5.586 0 0013.168 23c2.443.006 4.61-1.546 5.361-3.84a5.553 5.553 0 003.715-2.66 5.488 5.488 0 00-.693-6.497v.001zm-8.381 11.558a4.199 4.199 0 01-2.675-.954c.034-.018.093-.05.132-.074l4.44-2.53a.71.71 0 00.364-.623v-6.176l1.877 1.069c.02.01.033.029.036.05v5.115c-.003 2.274-1.87 4.118-4.174 4.123zM4.192 17.78a4.059 4.059 0 01-.498-2.763c.032.02.09.055.131.078l4.44 2.53c.225.13.504.13.73 0l5.42-3.088v2.138a.068.068 0 01-.027.057L9.9 19.288c-1.999 1.136-4.552.46-5.707-1.51h-.001zM3.023 8.216A4.15 4.15 0 015.198 6.41l-.002.151v5.06a.711.711 0 00.364.624l5.42 3.087-1.876 1.07a.067.067 0 01-.063.005l-4.489-2.559c-1.995-1.14-2.679-3.658-1.53-5.63h.001zm15.417 3.54l-5.42-3.088L14.896 7.6a.067.067 0 01.063-.006l4.489 2.557c1.998 1.14 2.683 3.662 1.529 5.633a4.163 4.163 0 01-2.174 1.807V12.38a.71.71 0 00-.363-.623zm1.867-2.773a6.04 6.04 0 00-.132-.078l-4.44-2.53a.731.731 0 00-.729 0l-5.42 3.088V7.325a.068.068 0 01.027-.057L14.1 4.713c2-1.137 4.555-.46 5.707 1.513.487.833.664 1.809.499 2.757h.001zm-11.741 3.81l-1.877-1.068a.065.065 0 01-.036-.051V6.559c.001-2.277 1.873-4.122 4.181-4.12.976 0 1.92.338 2.671.954-.034.018-.092.05-.131.073l-4.44 2.53a.71.71 0 00-.365.623l-.003 6.173v.002zm1.02-2.168L12 9.25l2.414 1.375v2.75L12 14.75l-2.415-1.375v-2.75z"></path></svg></span></div>
+            <div class="work-logo" style="--light:#e9865d;--x:93%;--y:26%"><span><svg fill="currentColor" fill-rule="evenodd" height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>Claude</title><path d="M4.709 15.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0 11.784l.055-.352.48-.321.686.06 1.52.103 2.278.158 1.652.097 2.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686 1.908 1.476 2.491 1.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.97 2.97 0 01-.104-.729L6.283.134 6.696 0l.996.134.42.364.62 1.414 1.002 2.229 1.555 3.03.456.898.243.832.091.255h.158V9.01l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286 1.851-.559 2.903-.364 1.942h.212l.243-.242.985-1.306 1.652-2.064.73-.82.85-.904.547-.431h1.033l.76 1.129-.34 1.166-1.064 1.347-.881 1.142-1.264 1.7-.79 1.36.073.11.188-.02 2.856-.606 1.543-.28 1.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.03.049.061 1.549.146.662.036h1.622l3.02.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093 1.068 2.006 1.81 2.509 2.33.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649 2.345 3.521.122 1.08-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674 7.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.53.286-1.9.17-.632-.012-.042-.14.018-1.434 1.967-2.18 2.945-1.726 1.845-.414.164-.717-.37.067-.662.401-.589 2.388-3.036 1.44-1.882.93-1.086-.006-.158h-.055L4.132 18.56l-1.13.146-.487-.456.061-.746.231-.243 1.908-1.312-.006.006z"></path></svg></span></div>
+            <div class="work-logo" style="--light:#6398ff;--x:87%;--y:73%"><span><svg fill="currentColor" fill-rule="evenodd" height="1em" style="flex:none;line-height:1" viewBox="0 0 24 24" width="1em" xmlns="http://www.w3.org/2000/svg"><title>Gemini</title><path d="M20.616 10.835a14.147 14.147 0 01-4.45-3.001 14.111 14.111 0 01-3.678-6.452.503.503 0 00-.975 0 14.134 14.134 0 01-3.679 6.452 14.155 14.155 0 01-4.45 3.001c-.65.28-1.318.505-2.002.678a.502.502 0 000 .975c.684.172 1.35.397 2.002.677a14.147 14.147 0 014.45 3.001 14.112 14.112 0 013.679 6.453.502.502 0 00.975 0c.172-.685.397-1.351.677-2.003a14.145 14.145 0 013.001-4.45 14.113 14.113 0 016.453-3.678.503.503 0 000-.975 13.245 13.245 0 01-2.003-.678z"></path></svg></span></div>
+            <div class="work-logo is-app" style="--light:#f2f2f4;--x:30%;--y:13%"><span><svg fill="currentColor" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Notion</title><path id="work-logo-notion" d="M4.459 4.208c.746.606 1.026.56 2.428.466l13.215-.793c.28 0 .047-.28-.046-.326L17.86 1.968c-.42-.326-.981-.7-2.055-.607L3.01 2.295c-.466.046-.56.28-.374.466zm.793 3.08v13.904c0 .747.373 1.027 1.214.98l14.523-.84c.841-.046.935-.56.935-1.167V6.354c0-.606-.233-.933-.748-.887l-15.177.887c-.56.047-.747.327-.747.933zm14.337.745c.093.42 0 .84-.42.888l-.7.14v10.264c-.608.327-1.168.514-1.635.514-.748 0-.935-.234-1.495-.933l-4.577-7.186v6.952L12.21 19s0 .84-1.168.84l-3.222.186c-.093-.186 0-.653.327-.746l.84-.233V9.854L7.822 9.76c-.094-.42.14-1.026.793-1.073l3.456-.233 4.764 7.279v-6.44l-1.215-.139c-.093-.514.28-.887.747-.933zM1.936 1.035l13.31-.98c1.634-.14 2.055-.047 3.082.7l4.249 2.986c.7.513.934.653.934 1.213v16.378c0 1.026-.373 1.634-1.68 1.726l-15.458.934c-.98.047-1.448-.093-1.962-.747l-3.129-4.06c-.56-.747-.793-1.306-.793-1.96V2.667c0-.839.374-1.54 1.447-1.632z"/></svg></span></div>
+            <div class="work-logo is-app" style="--light:#49a9fa;--x:73%;--y:10%"><span><svg fill="currentColor" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Visual Studio Code</title><path id="work-logo-vscode" d="M23.15 2.587L18.21.21a1.494 1.494 0 0 0-1.705.29l-9.46 8.63-4.12-3.128a.999.999 0 0 0-1.276.057L.327 7.261A1 1 0 0 0 .326 8.74L3.899 12 .326 15.26a1 1 0 0 0 .001 1.479L1.65 17.94a.999.999 0 0 0 1.276.057l4.12-3.128 9.46 8.63a1.492 1.492 0 0 0 1.704.29l4.942-2.377A1.5 1.5 0 0 0 24 20.06V3.939a1.5 1.5 0 0 0-.85-1.352zm-5.146 14.861L10.826 12l7.178-5.448v10.896z"/></svg></span></div>
+            <div class="work-logo is-app" style="--light:#67d895;--x:29%;--y:90%"><span><svg fill="currentColor" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Google Chrome</title><path d="M12 0C8.21 0 4.831 1.757 2.632 4.501l3.953 6.848A5.454 5.454 0 0 1 12 6.545h10.691A12 12 0 0 0 12 0zM1.931 5.47A11.943 11.943 0 0 0 0 12c0 6.012 4.42 10.991 10.189 11.864l3.953-6.847a5.45 5.45 0 0 1-6.865-2.29zm13.342 2.166a5.446 5.446 0 0 1 1.45 7.09l.002.001h-.002l-5.344 9.257c.206.01.413.016.621.016 6.627 0 12-5.373 12-12 0-1.54-.29-3.011-.818-4.364zM12 16.364a4.364 4.364 0 1 1 0-8.728 4.364 4.364 0 0 1 0 8.728Z"/></svg></span></div>
+            <div class="work-logo is-app" style="--light:#ef7faa;--x:73%;--y:89%"><span><svg fill="currentColor" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Slack</title><path d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zM6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313zM8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zM8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312zM18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zM17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312zM15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zM15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"/></svg></span></div>
+            <div class="work-logo is-app" style="--light:#bc9aff;--x:58%;--y:13%"><span><svg fill="currentColor" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Figma</title><path d="M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z"/></svg></span></div>
+            <div class="work-logo is-app" style="--light:#1ed760;--x:11%;--y:71%"><span><svg fill="currentColor" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Spotify</title><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg></span></div>
+            <div class="work-logo is-app" style="--light:#f4f2ff;--x:44%;--y:8%"><span><svg fill="currentColor" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>GitHub</title><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span></div>
+            <div class="work-logo is-app" style="--light:#8b91ff;--x:19%;--y:46%"><span><svg fill="currentColor" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Discord</title><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></span></div>
+            <div class="work-logo is-app" style="--light:#ff4d64;--x:81%;--y:43%"><span><svg fill="currentColor" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>YouTube</title><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></span></div>
+            <div class="work-logo is-app" style="--light:#ff993f;--x:58%;--y:87%"><span><svg fill="currentColor" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Firefox</title><path d="M20.452 3.445a11.002 11.002 0 00-2.482-1.908C16.944.997 15.098.093 12.477.032c-.734-.017-1.457.03-2.174.144-.72.114-1.398.292-2.118.56-1.017.377-1.996.975-2.574 1.554.583-.349 1.476-.733 2.55-.992a10.083 10.083 0 013.729-.167c2.341.34 4.178 1.381 5.48 2.625a8.066 8.066 0 011.298 1.587c1.468 2.382 1.33 5.376.184 7.142-.85 1.312-2.67 2.544-4.37 2.53-.583-.023-1.438-.152-2.25-.566-2.629-1.343-3.021-4.688-1.118-6.306-.632-.136-1.82.13-2.646 1.363-.742 1.107-.7 2.816-.242 4.028a6.473 6.473 0 01-.59-1.895 7.695 7.695 0 01.416-3.845A8.212 8.212 0 019.45 5.399c.896-1.069 1.908-1.72 2.75-2.005-.54-.471-1.411-.738-2.421-.767C8.31 2.583 6.327 3.061 4.7 4.41a8.148 8.148 0 00-1.976 2.414c-.455.836-.691 1.659-.697 1.678.122-1.445.704-2.994 1.248-4.055-.79.413-1.827 1.668-2.41 3.042C.095 9.37-.2 11.608.14 13.989c.966 5.668 5.9 9.982 11.843 9.982C18.62 23.971 24 18.591 24 11.956a11.93 11.93 0 00-3.548-8.511z"/></svg></span></div>
+            <div class="work-logo is-app" style="--light:#85e8a8;--x:43%;--y:91%"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><title>Terminal</title><path d="m4 6 5 5-5 5m9 0h7"/></svg></span></div>
+            <div class="work-logo is-app" style="--light:#ff6b73;--x:92%;--y:53%"><span><svg fill="currentColor" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Gmail</title><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg></span></div>
+            <div class="work-logo is-app" style="--light:#5cafff;--x:21%;--y:59%"><span><svg fill="currentColor" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Docker</title><path d="M13.983 11.078h2.119a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.119a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185m-2.954-5.43h2.118a.186.186 0 00.186-.186V3.574a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m0 2.716h2.118a.187.187 0 00.186-.186V6.29a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.887c0 .102.082.185.185.186m-2.93 0h2.12a.186.186 0 00.184-.186V6.29a.185.185 0 00-.185-.185H8.1a.185.185 0 00-.185.185v1.887c0 .102.083.185.185.186m-2.964 0h2.119a.186.186 0 00.185-.186V6.29a.185.185 0 00-.185-.185H5.136a.186.186 0 00-.186.185v1.887c0 .102.084.185.186.186m5.893 2.715h2.118a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m-2.93 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.083.185.185.185m-2.964 0h2.119a.185.185 0 00.185-.185V9.006a.185.185 0 00-.184-.186h-2.12a.186.186 0 00-.186.186v1.887c0 .102.084.185.186.185m-2.92 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.082.185.185.185M23.763 9.89c-.065-.051-.672-.51-1.954-.51-.338.001-.676.03-1.01.087-.248-1.7-1.653-2.53-1.716-2.566l-.344-.199-.226.327c-.284.438-.49.922-.612 1.43-.23.97-.09 1.882.403 2.661-.595.332-1.55.413-1.744.42H.751a.751.751 0 00-.75.748 11.376 11.376 0 00.692 4.062c.545 1.428 1.355 2.48 2.41 3.124 1.18.723 3.1 1.137 5.275 1.137.983.003 1.963-.086 2.93-.266a12.248 12.248 0 003.823-1.389c.98-.567 1.86-1.288 2.61-2.136 1.252-1.418 1.998-2.997 2.553-4.4h.221c1.372 0 2.215-.549 2.68-1.009.309-.293.55-.65.707-1.046l.098-.288Z"/></svg></span></div>
+            <div class="work-logo is-app" style="--light:#af92fa;--x:79%;--y:62%"><span><svg fill="currentColor" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Obsidian</title><path d="M19.355 18.538a68.967 68.959 0 0 0 1.858-2.954.81.81 0 0 0-.062-.9c-.516-.685-1.504-2.075-2.042-3.362-.553-1.321-.636-3.375-.64-4.377a1.707 1.707 0 0 0-.358-1.05l-3.198-4.064a3.744 3.744 0 0 1-.076.543c-.106.503-.307 1.004-.536 1.5-.134.29-.29.6-.446.914l-.31.626c-.516 1.068-.997 2.227-1.132 3.59-.124 1.26.046 2.73.815 4.481.128.011.257.025.386.044a6.363 6.363 0 0 1 3.326 1.505c.916.79 1.744 1.922 2.415 3.5zM8.199 22.569c.073.012.146.02.22.02.78.024 2.095.092 3.16.29.87.16 2.593.64 4.01 1.055 1.083.316 2.198-.548 2.355-1.664.114-.814.33-1.735.725-2.58l-.01.005c-.67-1.87-1.522-3.078-2.416-3.849a5.295 5.295 0 0 0-2.778-1.257c-1.54-.216-2.952.19-3.84.45.532 2.218.368 4.829-1.425 7.531zM5.533 9.938c-.023.1-.056.197-.098.29L2.82 16.059a1.602 1.602 0 0 0 .313 1.772l4.116 4.24c2.103-3.101 1.796-6.02.836-8.3-.728-1.73-1.832-3.081-2.55-3.831zM9.32 14.01c.615-.183 1.606-.465 2.745-.534-.683-1.725-.848-3.233-.716-4.577.154-1.552.7-2.847 1.235-3.95.113-.235.223-.454.328-.664.149-.297.288-.577.419-.86.217-.47.379-.885.46-1.27.08-.38.08-.72-.014-1.043-.095-.325-.297-.675-.68-1.06a1.6 1.6 0 0 0-1.475.36l-4.95 4.452a1.602 1.602 0 0 0-.513.952l-.427 2.83c.672.59 2.328 2.316 3.335 4.711.09.21.175.43.253.653z"/></svg></span></div>
+            <div class="work-logo is-app" style="--light:#62d89d;--x:7%;--y:53%"><span><svg fill="currentColor" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>Microsoft Excel</title><path d="M23 1.5q.41 0 .7.3.3.29.3.7v19q0 .41-.3.7-.29.3-.7.3H7q-.41 0-.7-.3-.3-.29-.3-.7V18H1q-.41 0-.7-.3-.3-.29-.3-.7V7q0-.41.3-.7Q.58 6 1 6h5V2.5q0-.41.3-.7.29-.3.7-.3zM6 13.28l1.42 2.66h2.14l-2.38-3.87 2.34-3.8H7.46l-1.3 2.4-.05.08-.04.09-.64-1.28-.66-1.29H2.59l2.27 3.82-2.48 3.85h2.16zM14.25 21v-3H7.5v3zm0-4.5v-3.75H12v3.75zm0-5.25V7.5H12v3.75zm0-5.25V3H7.5v3zm8.25 15v-3h-6.75v3zm0-4.5v-3.75h-6.75v3.75zm0-5.25V7.5h-6.75v3.75zm0-5.25V3h-6.75v3Z"/></svg></span></div>
+          </div>
+          <div class="work-ending">
+            <h2 id="workTitle">점점 복잡해지는 디지털 작업 공간.</h2>
+            <p>CUBE SPACE는 그 공간을 내 방식대로 정리할 수 있게 합니다.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 문제 -->
+      <section id="why" class="work-problems">
+        <div class="wrap">
+          <div class="head">
+            <div class="say" aria-hidden="true"><img class="cubie cubie-gif" src="assets/cube-overwhelmed.gif" alt="" width="56" height="56" /><span class="bubble">창이 너무 많아요…</span></div>
+            <h2>창은 넘치고, 마우스는 길을 잃었다.</h2>
+            <p class="lead">AI 도구를 여러 개 함께 쓰면서 창은 폭발적으로 늘었지만, 창을 다루는 방식은 그대로입니다.</p>
+          </div>
+          <ul class="pains">
+            <li><b>끝없이 쌓이는 AI 창</b><p>Claude, Codex, 터미널, 브라우저가 쌓여 화면 하나를 찾으려고 Alt+Tab을 몇 번씩 넘깁니다.</p></li>
+            <li><b>매번 반복되는 크기 조절</b><p>창 두세 개를 나란히 두려면 일일이 끌고 테두리를 맞춰야 합니다.</p></li>
+            <li><b>작업마다 처음부터 다시</b><p>코딩에서 회의로, 회의에서 문서 작업으로 넘어갈 때마다 배치를 새로 잡아야 합니다.</p></li>
+          </ul>
+        </div>
+      </section>
+      <section id="how" class="assembly" aria-labelledby="whySolution">
+        <div class="assembly-heading">
+          <h2 class="wrap" id="whySolution">화면 속 작업 공간도, 내 방식대로.</h2>
+          <p class="wrap assembly-intro">당신의 공간에 CUBE SPACE를 더해 보세요.</p>
+        </div>
+        <div class="assembly-scroll" id="assemblyScroll">
+          <div class="assembly-stage">
+            <div class="assembly-rail">
+              <div class="assembly-slide" id="assemblyFeature">
+                <div class="assembly-feature" hidden>
+                  <span class="assembly-feature-label">기능 1</span>
+                  <h3></h3>
+                  <p></p>
+                </div>
+                <div class="assembly-setup">
+                  <div class="assembly-platform" aria-hidden="true"></div>
+                  <div class="assembly-monitor">
+                    <img class="work-monitor-photo" src="assets/work-desk-clean.png" alt="" width="1536" height="1024" />
+                    <div class="work-screen" hidden>
+                      <div class="work-window work-code" hidden>
+                        <div class="work-caption">VS Code</div>
+                        <div class="work-content"><span class="work-rail"></span><div class="work-content-body"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+                      </div>
+                      <div class="work-window work-chrome" hidden>
+                        <div class="work-caption">Chrome</div>
+                        <div class="work-content"><div class="work-content-body"><i></i><i></i><i></i></div></div>
+                      </div>
+                      <div class="work-window work-youtube" hidden>
+                        <div class="work-caption">YouTube</div>
+                        <div class="work-content"><div class="work-content-body"><i></i><i></i><i></i></div></div>
+                      </div>
+                      <div class="assembly-picker" hidden aria-hidden="true">
+                        <div class="assembly-picker-items">
+                          <span class="assembly-choice" style="--choice:#60baff"><i><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#work-logo-vscode"/></svg></i></span>
+                          <span class="assembly-choice"><i>
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                              <defs>
+                                <clipPath id="picker-chrome-disc"><circle cx="12" cy="12" r="11"/></clipPath>
+                                <path id="picker-chrome-sector" d="M0 0h24v7H12l-4.33 7.5L0 1.22z"/>
+                              </defs>
+                              <g clip-path="url(#picker-chrome-disc)">
+                                <circle cx="12" cy="12" r="11" fill="#34a853"/>
+                                <use href="#picker-chrome-sector" fill="#ea4335"/>
+                                <use href="#picker-chrome-sector" fill="#fbbc05" transform="rotate(120 12 12)"/>
+                                <use href="#picker-chrome-sector" fill="#34a853" transform="rotate(240 12 12)"/>
+                              </g>
+                              <circle cx="12" cy="12" r="5.25" fill="#4285f4" stroke="#edf4ff" stroke-width="1.05"/>
+                            </svg>
+                          </i></span>
+                          <span class="assembly-choice" style="--choice:#f2f2f4"><i><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#work-logo-notion"/></svg></i></span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <img class="assembly-peripherals" src="assets/assembly-peripherals.png" alt="" />
+                  <canvas role="img" aria-label="패드에 큐브가 놓일 때마다 모니터 창과 패드 LED가 같은 모양으로 나뉘는 모습"></canvas>
+                </div>
+              </div>
+              <div class="assembly-preview" data-offset="-1" hidden></div>
+              <div class="assembly-preview" data-offset="1" hidden></div>
+            </div>
+            <button type="button" class="assembly-direction assembly-prev" aria-label="이전 기능" hidden>←</button>
+            <button type="button" class="assembly-direction assembly-next" aria-label="다음 기능" hidden>→</button>
+            <div class="assembly-carousel-controls" aria-label="기능 데모 제어" hidden>
+              <div class="assembly-carousel-pages" role="group" aria-label="기능 선택">
+                <button type="button" aria-label="기능 1 보기"><span></span></button>
+                <button type="button" aria-label="기능 2 보기"><span></span></button>
+                <button type="button" aria-label="기능 3 보기"><span></span></button>
+              </div>
+              <button type="button" class="assembly-carousel-toggle" aria-label="일시정지">Ⅱ</button>
+            </div>
+            <p class="assembly-loading" role="status">3D 불러오는 중…</p>
+          </div>
+        </div>
+        <button class="btn assembly-more" type="button" aria-controls="assemblyFeature" aria-expanded="false" hidden>기능 더보기</button>
+      </section>
+
+      <!-- 실물: 패드 · 큐브 · 도크 3D -->
+      <section id="look" class="band">
+        <div class="wrap">
+          <div class="head">
+            <p class="product-kicker">실제로 제품 살펴보기</p>
+            <h2>책상 위로 내려온 워크스페이스.</h2>
+            <p class="lead">패드 하나, 큐브 여섯 개, 충전 도크 하나로 이루어집니다.</p>
+          </div>
+          <div class="product-viewer">
+            <div class="product-nav" id="productNav" role="group" aria-label="살펴볼 제품 또는 장면"></div>
+            <div class="show" id="show">
+              <canvas role="img" aria-label="CUBE SPACE 제품 3D 모델"></canvas>
+              <p class="sload" role="status">3D 불러오는 중…</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 영상 -->
+      <section id="demo" class="band">
+        <div class="wrap">
+          <div class="head">
+            <h2>상상이 아닌, 눈앞의 현실.</h2>
+            <p class="lead">패드 위 큐브의 움직임에 따라 실제 PC 화면의 창이 바로 반응하는 모습을 확인해 보세요.</p>
+          </div>
+          <div class="vwrap">
+          <span class="perch" aria-hidden="true"><span class="cubie" data-c="P" style="--s:64px"></span></span>
+          <div class="video" id="video">
+            <div class="soon">
+              <img src="assets/cube-face.gif" alt="" />
+              <strong>시연 영상 준비 중</strong>
+              <span>곧 공개됩니다</span>
+            </div>
+          </div>
+          </div>
+        </div>
+      </section>
+      <!-- 큐브 표정 -->
+      <section id="faces" class="band">
+        <div class="wrap">
+          <div class="head">
+            <h2>말없이 표정으로 전하는 상태.</h2>
+            <p class="lead">윗면 <span class="nw">8×8 LED</span>가 지금 상태를 알려 줍니다. 아래 그림은 큐브 펌웨어에 <span class="nw">들어간 실제 프레임입니다.</span></p>
+          </div>
+          <div class="faces" id="faceGrid"></div>
+        </div>
+      </section>
     </div>
-
-    <!-- 문제 -->
-    <section id="why" class="band alt">
-      <div class="wrap">
-        <div class="head">
-          <div class="say" aria-hidden="true"><span class="cubie" data-face="squeezed" data-c="b"></span><span class="bubble">창이 너무 많아요…</span></div>
-          <h2>창은 넘치고, 마우스는 길을 잃었다.</h2>
-          <p class="lead">AI 도구를 여러 개 함께 쓰면서 창은 폭발적으로 늘었지만, 창을 다루는 방식은 그대로입니다.</p>
-        </div>
-        <ul class="pains">
-          <li><b>끝없이 쌓이는 AI 창</b><p>Claude, Codex, 터미널, 브라우저가 쌓여 화면 하나를 찾으려고 Alt+Tab을 몇 번씩 넘깁니다.</p></li>
-          <li><b>매번 반복되는 크기 조절</b><p>창 두세 개를 나란히 두려면 일일이 끌고 테두리를 맞춰야 합니다.</p></li>
-          <li><b>작업마다 처음부터 다시</b><p>코딩에서 회의로, 회의에서 문서 작업으로 넘어갈 때마다 배치를 새로 잡아야 합니다.</p></li>
-        </ul>
-        <h3 class="sub">그래서 실물로 만들었습니다</h3>
-        <ul class="pains">
-          <li><b>화면을 벗어나지 않는 조작</b><p>보던 화면을 그대로 둔 채 책상 위 큐브만 움직이면 됩니다.</p></li>
-          <li><b>외울 필요 없는 이름표</b><p>큐브 윗면 LED 아이콘이 어떤 창이 담겼는지 보여 줍니다. 단축키를 기억하지 않아도 됩니다.</p></li>
-          <li><b>찾고 고르는 부담이 줄어듭니다</b><p>찾고, 옮기고, 맞추는 여러 단계를 큐브를 놓는 동작 하나로 묶었습니다.</p></li>
-        </ul>
-        <div class="answer">
-          <span class="cubie" data-face="happy" data-c="G" aria-hidden="true"></span>
-          <p><b>CUBE SPACE에서는 큐브 하나가 곧 창 하나입니다.</b><span>책상 위 물건을 정리하듯 큐브를 놓으면, 화면도 그 모양 그대로 정돈됩니다.</span></p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 실물: 패드 · 큐브 · 도크 3D -->
-    <section id="look" class="band">
-      <div class="wrap">
-        <div class="head">
-          <h2>책상 위로 내려온 워크스페이스.</h2>
-          <p class="lead">패드 하나, 큐브 여섯 개, 충전 도크 하나로 이루어집니다. 큐브는 도크에 넣으면 눈을 감고 충전하고, 패드에 올리면 깨어납니다.</p>
-        </div>
-        <div class="show" id="show">
-          <canvas role="img" aria-label="패드, 큐브, 도크가 차례로 돌고, 큐브를 도크에 넣으면 눈을 감고 패드에 올리면 초록 눈으로 깨어나는 3D 영상"></canvas>
-          <p class="sload">3D 불러오는 중…</p>
-          <div class="scap"><b></b><span></span></div>
-          <div class="sdots"></div>
-          <button type="button" class="snav sprev" aria-label="이전 장면"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" /></svg></button>
-          <button type="button" class="snav snext" aria-label="다음 장면"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" /></svg></button>
-        </div>
-      </div>
-    </section>
-
-    <!-- 영상 -->
-    <section id="demo" class="band">
-      <div class="wrap">
-        <div class="head">
-          <h2>상상이 아닌, 눈앞의 현실.</h2>
-          <p class="lead">패드 위 큐브의 움직임에 따라 실제 PC 화면의 창이 바로 반응하는 모습을 확인해 보세요.</p>
-        </div>
-        <div class="vwrap">
-        <span class="perch" aria-hidden="true"><span class="cubie" data-face="focus" data-c="W" style="--s:64px"></span></span>
-        <div class="video" id="video">
-          <div class="soon">
-            <img src="assets/cube-face.gif" alt="" />
-            <strong>시연 영상 준비 중</strong>
-            <span>곧 공개됩니다</span>
-          </div>
-        </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 직접 해보기 -->
-    <section id="try" class="band alt">
-      <div class="wrap">
-        <div class="head">
-          <h2>직접 놓아보세요.</h2>
-          <p class="lead">실제 앱과 같은 규칙으로 화면 속 창이 움직입니다. <span class="nw">큐브를 끌어 패드에 올려 보세요.</span></p>
-        </div>
-        <div class="play">
-          <div class="desk" id="playDesk"></div>
-          <div class="ctrl">
-            <div class="status">
-              <span class="cubie" data-face="curious" data-c="Y" aria-hidden="true"></span>
-              <p id="playSay" aria-live="polite">아래 칸의 큐브를 패드에 올려 보세요</p>
-              <button class="btn ghost reset" id="reset">처음으로</button>
-            </div>
-            <ul class="keys" aria-label="큐브 다루는 법">
-              <li><b>옮기기</b><span>끌어서 놓기</span><small>창 크기가 바뀝니다</small></li>
-              <li><b>두드리기</b><span>짧게 누르기</span><small>두 번이면 AI 모드</small></li>
-              <li><b>들기</b><span>꾹 누르기</span><small>창이 최소화됩니다</small></li>
-              <li><b>돌리기</b><span>위의 점 끌기</span><small>세우면 1초 뒤 확정</small></li>
-              <li><b>빼기</b><span>패드 밖으로 끌기</span><small>창이 빠집니다</small></li>
-            </ul>
-            <div class="mrow">
-              <span class="mlabel">나누는 방식</span>
-              <span class="pills"><span class="mode" id="modeCol">열 우선</span><span class="mode" id="modeRow">행 우선</span></span>
-              <span class="mnow" id="modeNow"></span>
-            </div>
-            <p class="note">두 방식 중 큐브 위치와 창 영역의 차이가 더 작은 쪽을 자동으로 고릅니다. <span class="nw">패드의 15 % 이상</span> 떨어지면 다른 열 · 행으로 보고, 큐브끼리는 겹칠 수 없습니다.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 사용법 -->
-    <section id="how" class="band">
-      <div class="wrap">
-        <div class="head">
-          <h2>버튼은 없습니다. 오직 배치뿐.</h2>
-          <p class="lead">큐브 하나에 프로그램이나 AI 구성을 담고, 윗면 LED 아이콘이 이름표가 됩니다. 평소 물건을 다루듯 움직이면 됩니다.</p>
-        </div>
-        <ul class="gest">
-          <li><span class="cubie" data-look="wake" aria-hidden="true"></span><div class="tx"><b>올리기</b><p><span>패드에 놓으면</span><span>큐브에 담긴 창이</span><span>화면에 나타납니다</span></p></div></li>
-          <li><span class="cubie" data-look="look" aria-hidden="true"></span><div class="tx"><b>옮기기</b><p><span>놓인 위치대로</span><span>화면을 나눕니다</span><span>최대 4분할</span></p></div></li>
-          <li><span class="cubie" data-look="lift" aria-hidden="true"></span><div class="tx"><b>들기</b><p><span>들어 올리면 창이</span><span>최소화되고</span><span>내려놓으면 돌아옵니다</span></p></div></li>
-          <li><span class="cubie" data-look="dial" aria-hidden="true"></span><div class="tx"><b>돌리기</b><p><span>돌려 둔 동안</span><span>창을 하나씩 넘기고</span><span>세우면 1초 뒤 확정</span></p></div></li>
-          <li><span class="cubie" data-look="tap" aria-hidden="true"></span><div class="tx"><b>두드리기</b><p><span>두 번이면 AI 모드</span><span>AI 질문에 한 번은 예</span><span>두 번은 아니오</span></p></div></li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- 큐브 표정 -->
-    <section id="faces" class="band alt">
-      <div class="wrap">
-        <div class="head">
-          <h2>말없이 표정으로 전하는 상태.</h2>
-          <p class="lead">윗면 <span class="nw">8×8 LED</span>가 지금 상태를 알려 줍니다. 아래 그림은 큐브 펌웨어에 <span class="nw">들어간 실제 프레임입니다.</span></p>
-        </div>
-        <div class="faces" id="faceGrid"></div>
-      </div>
-    </section>
 
     <!-- 앱 -->
     <section id="app" class="band">
       <div class="wrap">
         <div class="head">
           <h2>패드 위 배치를 <span class="nw">화면 속으로.</span></h2>
-          <p class="lead">Windows와 macOS를 지원합니다. 큐브에 담을 창은 마우스로 고르지 않고 <span class="nw">큐브를 돌려 고릅니다.</span></p>
+          <p class="lead">Windows와 macOS를 지원합니다. 큐브에 담을 창은 마우스로 고르지 않고 큐브를 돌려 고릅니다.</p>
         </div>
         <div class="seg" role="tablist" aria-label="앱 화면">
           <button type="button" role="tab" aria-selected="true" aria-controls="appShot" data-shot="home"
-            data-alt="CUBE SPACE 앱 지금 화면. 연결 줄에 PC, 패드, 큐브 A~F와 배터리가 있고, 아래 책상 그림에 패드 위 큐브 A·B·C, 도크의 D·E, 책상 위 F가 보인다"
-            data-cap="<b>지금</b> 화면은 PC, 패드, 큐브 6개의 연결 상태와 배터리를 한 줄에 보여 주고, 큐브가 놓인 위치를 책상 그림으로 보여 줍니다. 문제가 생기면 맨 위 한 문장이 원인을 알려 줍니다.">지금</button>
+            data-alt="CUBE SPACE 앱 홈 화면. 왼쪽에 패드와 큐브 A~F의 연결 상태와 배터리, 오른쪽에 프리셋 목록이 보인다"
+            data-cap="<b>홈</b>에서는 패드와 큐브의 연결 상태, 배터리 잔량, 각 큐브에 담긴 창이나 프리셋을 한눈에 볼 수 있습니다.">홈</button>
           <button type="button" role="tab" aria-selected="false" aria-controls="appShot" data-shot="ai" tabindex="-1"
-            data-alt="CUBE SPACE 앱 프리셋 화면. 왼쪽 프리셋 목록, 가운데 대화, 오른쪽에 기획 · 설계 · 구현 · 검토 과정과 큐브에 담기가 보인다"
-            data-cap="<b>프리셋</b> 화면에 할 일을 적으면 기획, 설계, 구현, 검토 과정을 짜 줍니다. 다듬어 큐브에 담아 두면 AI 모드에서 큐브를 돌려 고를 수 있습니다.">프리셋</button>
+            data-alt="CUBE SPACE AI 프리셋 화면. 왼쪽에 스킬 아카이브와 프리셋 목록, 가운데에 대화, 오른쪽에 웹 앱 개발 프리셋의 기획 · 설계 · 구현 · 검토 과정이 보인다"
+            data-cap="<b>프리셋</b> 화면에 할 일을 적으면 기획, 설계, 구현, 검토 과정을 짜 줍니다.<br>다듬어 큐브에 담아 두면 AI 모드에서 큐브를 돌려 고를 수 있습니다.">프리셋</button>
           <button type="button" role="tab" aria-selected="false" aria-controls="appShot" data-shot="aiwin" tabindex="-1"
-            data-alt="CUBE SPACE AI 창. 큐브 B 칸에 뜬 창에서 GPT가 파일을 읽고 찾는 과정이 줄줄이 쌓인다"
-            data-cap="<b>AI 창</b>은 AI 모드 큐브를 패드에 올리면 그 큐브 칸에 뜹니다. 창 안에서 Codex가 일하고, 질문이 오면 큐브를 한 번 두드려 예, 두 번 두드려 아니오로 답합니다.">AI 창</button>
+            data-alt="큐브 B의 AI 창. 왼쪽에 대화 목록, 위에 기획 · 설계 · 구현 · 검토 단계, 가운데에 진행 중인 설계 작업과 파일 읽기 기록이 보인다"
+            data-cap="<b>AI 창</b>은 AI 모드 큐브를 패드에 올리면 그 큐브 칸에 뜹니다. 창 안에서 Codex가 일하고,<br>질문이 오면 큐브를 한 번 두드려 예, 두 번 두드려 아니오로 답합니다.">AI 창</button>
+          <button type="button" role="tab" aria-selected="false" aria-controls="appShot" data-shot="led" tabindex="-1"
+            data-alt="CUBE SPACE 앱 LED 설정 화면. 왼쪽에 상호작용 표정과 앱 아이콘 목록, 오른쪽에 8×8 LED 편집기와 큐브 미리보기가 보인다"
+            data-cap="<b>LED 설정</b>에서 큐브의 표정과 앱 아이콘을 8×8 편집기로 바꾸고,<br>큐브에 표시되는 모습을 미리 볼 수 있습니다.">LED 설정</button>
           <button type="button" role="tab" aria-selected="false" aria-controls="appShot" data-shot="set" tabindex="-1"
-            data-alt="CUBE SPACE 앱 설정 화면. 돌려서 고르기, 놓고 들기, 화면 나누기 묶음이 보인다"
-            data-cap="<b>설정</b>에서는 창을 넘기는 간격, 놓아서 묶기, 큐브를 들었을 때 최소화할지 닫을지, 창이 2 · 3 · 4개일 때 나누는 모양을 정합니다.">설정</button>
+            data-alt="CUBE SPACE 앱 설정의 큐브 동작 화면. 돌려서 고르기, 놓고 들기, 화면 나누기 설정이 보인다"
+            data-cap="<b>설정</b>에서는 창을 넘기는 간격, 놓아서 묶기, 큐브를 들었을 때 최소화할지 닫을지,<br>창이 2 · 3 · 4개일 때 나누는 모양을 정합니다.">설정</button>
         </div>
         <div class="shotwrap">
-        <span class="perch" aria-hidden="true"><span class="cubie" data-face="sparkle" data-c="b" style="--s:64px; --r:-6deg"></span></span>
-        <div class="shot"><img id="appShot" src="assets/app/home-light.jpg" alt="CUBE SPACE 앱 지금 화면" /></div>
+        <span class="perch" aria-hidden="true"><span class="cubie" data-c="b" style="--s:64px; --r:-6deg"></span></span>
+        <div class="shot"><img id="appShot" src="assets/app/home-light.jpg" alt="CUBE SPACE 앱 홈 화면" width="2880" height="1600" /></div>
         </div>
         <p class="cap" id="appCap" aria-live="polite"></p>
       </div>
     </section>
 
     <!-- 기대효과 -->
-    <section id="effect" class="band alt">
+    <section id="effect" class="band closing-section">
       <div class="wrap">
         <div class="head">
           <h2>작업 전환은 큐브 한 번.</h2>
@@ -604,8 +967,67 @@
       </div>
     </section>
 
+    <section id="ai-work" class="band closing-section" aria-labelledby="aiWorkTitle">
+      <div class="wrap">
+        <div class="head">
+          <h2 id="aiWorkTitle">창을 담던 큐브에, 이제 AI 작업까지.</h2>
+          <p class="lead">자주 쓰는 AI 프리셋을 큐브에 담아 보세요.<br>패드 위 큐브를 두 번 두드리면 AI 창이 열리고, 작업 중에는 큐브 둘레의 LED가 돌아갑니다.</p>
+        </div>
+        <figure class="ai-workflow">
+          <div class="ai-work-stage">
+            <div class="ai-work-fallback">
+              <div class="ai-process">
+                <div class="ai-process-content">
+                  <div class="ai-process-header"><span>웹 앱 개발</span><span class="ai-process-state">실행 중</span></div>
+                  <p class="ai-process-title">로그인 화면 개선</p>
+                  <div class="ai-process-progress" aria-hidden="true"></div>
+                  <ol class="ai-process-steps">
+                    <li class="ai-process-step" data-state="done" data-output="Login.tsx 읽는 중">로그인 파일 읽기 <small>완료</small></li>
+                    <li class="ai-process-step" data-state="running" data-output="비밀번호 입력 폼 수정 중">입력 폼 수정 <small>진행 중</small></li>
+                    <li class="ai-process-step" data-state="pending" data-output="입력값 유지 테스트 실행 중">폼 동작 테스트 <small>대기</small></li>
+                  </ol>
+                  <p class="ai-process-output">비밀번호 입력 폼 수정 중</p>
+                </div>
+              </div>
+              <div class="ai-process analysis">
+                <div class="ai-process-content">
+                  <div class="ai-process-header"><span>데이터 분석</span><span class="ai-process-state">실행 중</span></div>
+                  <p class="ai-process-title">설문 응답 요약</p>
+                  <div class="ai-process-progress" aria-hidden="true"></div>
+                  <ol class="ai-process-steps">
+                    <li class="ai-process-step" data-state="done" data-output="응답 CSV 읽는 중">응답 파일 불러오기 <small>완료</small></li>
+                    <li class="ai-process-step" data-state="running" data-output="응답 항목별 빈도 계산 중">항목별 응답 집계 <small>진행 중</small></li>
+                    <li class="ai-process-step" data-state="pending" data-output="설문 주요 결과 요약 중">주요 결과 정리 <small>대기</small></li>
+                  </ol>
+                  <p class="ai-process-output">응답 항목별 빈도 계산 중</p>
+                </div>
+              </div>
+            </div>
+            <div class="assembly-setup" aria-hidden="true" hidden>
+              <div class="assembly-platform"></div>
+              <div class="assembly-monitor">
+                <img class="work-monitor-photo" src="assets/work-desk-clean.png" alt="" width="1536" height="1024" loading="lazy" />
+                <div class="work-screen"></div>
+              </div>
+              <canvas></canvas>
+              <span class="ai-work-status">작업 중</span>
+            </div>
+          </div>
+          <figcaption>왼쪽과 오른쪽 큐브에서 서로 다른 AI 작업을 실행하는 예시입니다.</figcaption>
+        </figure>
+        <div class="ai-comparison">
+          <h3>같은 작업, 프리셋을 쓰면 얼마나 달라질까요?</h3>
+          <p>같은 모델과 과제로 프리셋 사용 전후를 비교합니다. 측정 결과는 준비 중입니다.</p>
+          <dl>
+            <div><dt>완료까지 걸린 시간</dt><dd>작업을 시작한 뒤 완료 기준을 충족하기까지 걸린 시간</dd></div>
+            <div><dt>추가 지시 횟수</dt><dd>첫 요청 이후 수정이나 보완을 위해 다시 지시한 횟수</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
     <!-- 구성 -->
-    <section id="inside" class="band">
+    <section id="inside" class="band closing-section">
       <div class="wrap">
         <div class="head">
           <h2>하드웨어부터 앱까지, <span class="nw">완벽한 하나의 호흡.</span></h2>
@@ -613,7 +1035,7 @@
         </div>
         <div class="arch">
           <div class="node">
-            <div class="pic" aria-hidden="true"><span class="cubie" data-face="happy" data-c="Y"></span><span class="cubie" data-face="round" data-c="G"></span><span class="cubie" data-face="wink" data-c="T"></span></div>
+            <div class="pic" aria-hidden="true"><span class="cubie" data-c="Y"></span><span class="cubie" data-c="G"></span><span class="cubie" data-c="T"></span></div>
             <h3>큐브</h3>
             <ul class="spec">
               <li><span>MCU</span><b>ESP32-S3</b></li>
@@ -645,7 +1067,7 @@
             <p><span class="dir">←</span> LED 그림</p>
           </div>
           <div class="node">
-            <div class="pic" aria-hidden="true"><span class="mpc"><span class="mscr"><i style="--z: #7c5cff"></i><i style="--z: #12b5d6"></i></span></span></div>
+            <div class="pic"><img class="app-icon" src="assets/app/cubespace-icon.png" alt="보라색 큐브가 그려진 CUBE SPACE 앱 아이콘" width="1254" height="1254" loading="lazy" /></div>
             <h3>PC 앱</h3>
             <ul class="spec">
               <li><span>OS</span><b>Windows · macOS</b></li>
@@ -660,10 +1082,10 @@
     </section>
 
     <!-- 팀 -->
-    <section id="team" class="band alt">
+    <section id="team" class="band closing-section">
       <div class="wrap">
         <div class="head">
-          <div class="say" aria-hidden="true"><span class="cubie" data-face="heart" data-c="P"></span><span class="bubble">저희가 만들었어요</span></div>
+          <div class="say" aria-hidden="true"><span class="cubie" data-c="K"></span><span class="bubble">저희가 만들었어요</span></div>
           <h2>만든 사람들</h2>
           <p class="lead">모든 소스 코드는 GitHub <a href="https://github.com/CubeSpace-Inha" target="_blank" rel="noopener">CubeSpace-Inha</a>에 있습니다.</p>
         </div>
@@ -683,10 +1105,9 @@
 
   <div class="dock">
     <a class="btn primary" href="#demo"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><use href="#play"/></svg>시연 영상</a>
-    <a class="btn ghost" href="#try">해 보기</a>
   </div>
 
-  <footer>
+  <footer class="closing-section">
     <div class="wrap">
       <span class="sleepy"><span class="cubie" data-look="sleep" style="--s:36px" aria-hidden="true"></span>© 2026 인하대학교 CubeSpace 팀</span>
       <a href="https://github.com/CubeSpace-Inha" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="currentColor"><use href="#ghp"/></svg>github.com/CubeSpace-Inha</a>
@@ -695,463 +1116,69 @@
   <script>
     const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    // ── 창 나누기: CubeSpace-Application packages/protocol/src/split.ts를 그대로 옮김 ──
-    const PAD_W = 200, PAD_H = 400 / 3, CUBE = 35.8;
-    const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
-    function splitRects(list, rules) {
-      const a = list.map((c, i) => ({ i, nx: c.xy[0] / PAD_W, ny: c.xy[1] / PAD_H }));
-      const n = a.length, R = [];
-      const by = (k) => [...a].sort((p, q) => p[k] - q[k]);
-      if (n === 1) R[0] = [0, 0, 1, 1];
-      if (n === 2) {
-        const [l, r] = by("nx");
-        const m = rules.split2 === "half" ? 0.5 : clamp((l.nx + r.nx) / 2, 0.3, 0.7);
-        R[l.i] = [0, 0, m, 1]; R[r.i] = [m, 0, 1 - m, 1];
-      }
-      if (n > 2 && (n === 3 ? rules.split3 : rules.split4) === "col") by("nx").forEach((c, k) => (R[c.i] = [k / n, 0, 1 / n, 1]));
-      else if (n === 3) {
-        const [l, ...rs] = by("nx");
-        const [t, b] = rs.sort((p, q) => p.ny - q.ny);
-        const m = clamp((l.nx + (t.nx + b.nx) / 2) / 2, 0.3, 0.7), my = clamp((t.ny + b.ny) / 2, 0.3, 0.7);
-        R[l.i] = [0, 0, m, 1]; R[t.i] = [m, 0, 1 - m, my]; R[b.i] = [m, my, 1 - m, 1 - my];
-      } else if (n === 4) {
-        const s = by("ny");
-        const [t0, t1] = s.slice(0, 2).sort((p, q) => p.nx - q.nx), [b0, b1] = s.slice(2).sort((p, q) => p.nx - q.nx);
-        const my = clamp((t0.ny + t1.ny + b0.ny + b1.ny) / 4, 0.3, 0.7);
-        const mt = clamp((t0.nx + t1.nx) / 2, 0.3, 0.7), mb = clamp((b0.nx + b1.nx) / 2, 0.3, 0.7);
-        R[t0.i] = [0, 0, mt, my]; R[t1.i] = [mt, 0, 1 - mt, my]; R[b0.i] = [0, my, mb, 1 - my]; R[b1.i] = [mb, my, 1 - mb, 1 - my];
-      }
-      return R;
-    }
 
-    // ── 창 나누기: CubeSpace-LayoutSimulator PadForm.cs의 ComputeGrid를 그대로 옮김 ──
-    // 열 먼저 · 줄 먼저 두 가지로 나눠 보고, 큐브 중심과 창 칸 중심 거리의 합이 작은 쪽(같으면 열 먼저)
-    const GAP = 0.15;
-    function layoutSim(list) {
-      const pts = list.map((c, i) => ({ i, x: clamp(c.xy[0] / PAD_W, 0, 1), y: clamp(c.xy[1] / PAD_H, 0, 1) }));
-      const bounds = (cs) => [0, ...cs.slice(1).map((v, i) => (cs[i] + v) / 2), 1];
-      const split = (o, n, cols) => {
-        const groups = []; let prev = null;
-        for (const p of [...pts].sort((a, b) => a[o] - b[o])) {
-          if (!groups.length || p[o] - prev > GAP) groups.push([]);
-          groups[groups.length - 1].push(p); prev = p[o];
-        }
-        const ob = bounds(groups.map((g) => g.reduce((s, p) => s + p[o], 0) / g.length)), R = [];
-        groups.forEach((g, i) => {
-          const cells = [...g].sort((a, b) => a[n] - b[n]), ib = bounds(cells.map((p) => p[n]));
-          cells.forEach((p, j) => {
-            const o0 = ob[i], o1 = ob[i + 1], n0 = ib[j], n1 = ib[j + 1];
-            R[p.i] = cols ? [o0, n0, o1 - o0, n1 - n0] : [n0, o0, n1 - n0, o1 - o0];
-          });
-        });
-        return R;
+    {
+      const scene = document.getElementById("workScene");
+      const stage = scene.querySelector(".work-stage");
+      const logos = [...scene.querySelectorAll(".work-logo")];
+      const firstWindow = scene.querySelector(".is-first");
+      const windows = [...scene.querySelectorAll(".work-window:not(.is-first)")];
+      const monitor = scene.querySelector(".work-monitor");
+      const desk = scene.querySelector(".work-desk");
+      const question = scene.querySelector(".work-question");
+      const ending = scene.querySelector(".work-ending");
+      const motion = matchMedia("(prefers-reduced-motion: reduce)");
+      const clamp = (n) => Math.min(1, Math.max(0, n));
+      const phase = (p, start, end) => {
+        const t = clamp((p - start) / (end - start));
+        return t * t * (3 - 2 * t);
       };
-      const misfit = (R) => pts.reduce((s, p) => { const [x, y, w, h] = R[p.i]; return s + Math.hypot(p.x - (x + w / 2), p.y - (y + h / 2)); }, 0);
-      const byCols = split("x", "y", true), byRows = split("y", "x", false);
-      const row = pts.length > 0 && misfit(byRows) < misfit(byCols) - 1e-6;
-      return { rects: row ? byRows : byCols, mode: pts.length ? (row ? "row" : "col") : null };
-    }
-
-    // ── 책상(모니터 + 패드) ──
-    // icon: 큐브 윗면에 뜨는 앱 아이콘. CubeSpace-Application apps/client/src/renderer/cube/appIcons.ts의 APP_ICONS와 같은 도안
-    // (rows 8줄 × 8칸, "."은 꺼짐, "1"~"5"는 palette의 1~5번째 색)
-    const APPS = {
-      A: { name: "VS Code", k: "#7c5cff", kind: "code", icon: { palette: ["#2F80ED", "#1B5FB5"], rows: ".....111 2...1111 22.11.11 .222..11 .222..11 22.11.11 2...1111 .....111" } },
-      B: { name: "Chrome", k: "#12b5d6", kind: "web", icon: { palette: ["#EA4335", "#FBBC05", "#34A853", "#4285F4", "#F2F2F2"], rows: "..1111.. .111111. 33555511 33544522 33544522 33555522 .333222. ..3322.." } },
-      C: { name: "Slack", k: "#f0457a", kind: "chat", icon: { palette: ["#36C5F0", "#2EB67D", "#ECB22E", "#E01E5A"], rows: "..1..2.. ..1..2.. 11111222 ..4..2.. ..4..3.. 44444333 ..4..3.. ..4..3.." } },
-      D: { name: "Spotify", k: "#48e66d", kind: "music", icon: { palette: ["#1DB954"], rows: "..1111.. .111111. 1......1 11111111 1.....11 11111111 .1...11. ..1111.." } },
-    };
-    const ledIcon = ({ palette, rows }) => [...rows.replace(/ /g, "")].map((v) => {
-      const k = palette[+v - 1];
-      return k ? `<i style="background:${k};box-shadow:0 0 3px ${k}"></i>` : "<i></i>";
-    }).join("");
-    const BODY = {
-      code: () => [38, 62, 50, 74, 30, 56, 44].map((w, i) => `<i class="${i % 3 === 0 ? "k" : ""}" style="width:${w}%;margin-left:${(i % 3) * 6}%"></i>`).join(""),
-      web: () => `<i style="width:100%"></i><div class="blk"></div><div class="row"><div></div><div></div><div></div></div>`,
-      chat: () => [52, 40, 64, 34].map((w, i) => `<i class="${i % 2 ? "k" : ""}" style="width:${w}%;height:12%;${i % 2 ? "margin-left:auto" : ""}"></i>`).join(""),
-      music: () => `<div class="blk" style="flex:2"></div><i class="k" style="width:70%"></i><i style="width:45%"></i><i style="width:100%"></i>`,
-      doc: () => [90, 72, 84, 40, 78, 60].map((w) => `<i style="width:${w}%"></i>`).join(""),
-      ai: () => `<i class="k" style="width:44%"></i><i style="width:90%"></i><i style="width:74%"></i><i class="k" style="width:36%;height:12%;margin-left:auto"></i><i style="width:82%"></i><i style="width:58%"></i>`,
-    };
-    // 해보기에서 큐브를 돌려 고를 수 있는 창(도안은 위 APPS와 같이 앱 appIcons.ts에서). AI 모드 큐브는 AI 창을 띄운다
-    const WINS = [
-      { name: "VS Code", kind: "code", icon: APPS.A.icon },
-      { name: "Chrome", kind: "web", icon: APPS.B.icon },
-      { name: "Slack", kind: "chat", icon: APPS.C.icon },
-      { name: "Spotify", kind: "music", icon: APPS.D.icon },
-      { name: "Notion", kind: "doc", icon: { palette: ["#E8EDF2"], rows: "11111111 1.1111.1 1..111.1 1.1.11.1 1.11.1.1 1.111..1 1.1111.1 11111111" } },
-      { name: "Figma", kind: "web", icon: { palette: ["#F24E1E", "#FF7262", "#A259FF", "#1ABCFE", "#0ACF83"], rows: "........ ..1122.. ..1122.. ..3344.. ..3344.. ..55.... ..55.... ........" } },
-      { name: "카카오톡", kind: "chat", icon: { palette: ["#FEE500", "#3C1E1E"], rows: "11111111 11222211 12222221 12222221 11222211 11211111 11111111 11111111" } },
-    ];
-    const AI_WIN = { name: "AI 창", kind: "ai", icon: { palette: ["#10A37F"], rows: "..1111.. .11..11. 1.1111.1 11.11.11 11.11.11 1.1111.1 .11..11. ..1111.." } };
-    const IDS = Object.keys(APPS);
-    // 돌렸을 때 큐브 윗면의 회전 그림: CubeSpace-Firmware host_test/look_expected.h의 kDialLeft1 · 2, kDialRight1 · 2 [길이 ms, 8×8 글자]
-    const DIAL = {"kDialLeft1":[[70,"..............................TE................................"],[70,"......................TE.....TTT................................"],[70,"..............E......TTT....TTTT................................"],[70,".....E.......TT.....TTTT....TTTT................................"],[70,"....ET......TTT.....TTTT....TTTT................................"],[720,"....TT......TTT.....TTTT....TTTT................................"]],"kDialLeft2":[[70,"..............................TE................................"],[70,"......................TE.....TTT................................"],[70,"..............E......TTT....TTTT................................"],[70,".....E.......TT.....TTTT....TTTT................................"],[70,"....ET......TTT.....TTTT....TTTT................................"],[70,"...ETT.....TTTT.....TTTT....TTTT................................"],[70,"..ETTT....TTTTT....TTTTT....TTTT................................"],[70,"..TTTT...ETTTTT...TTTTTT...TTTTT................................"],[70,"..TTTT...TTTTTT.ETTTTTTT..TTTTTT................................"],[70,"..TTTT...TTTTTT.TTTTTTTTETTTTTTT................................"],[720,"..TTTT...TTTTTT.TTTTTTTTTTTTTTTT................................"]],"kDialRight1":[[70,"........................ET......................................"],[70,"................ET......TTT....................................."],[70,".........E......TTT.....TTTT...................................."],[70,"..E......TT.....TTTT....TTTT...................................."],[70,"..TE.....TTT....TTTT....TTTT...................................."],[720,"..TT.....TTT....TTTT....TTTT...................................."]],"kDialRight2":[[70,"........................ET......................................"],[70,"................ET......TTT....................................."],[70,".........E......TTT.....TTTT...................................."],[70,"..E......TT.....TTTT....TTTT...................................."],[70,"..TE.....TTT....TTTT....TTTT...................................."],[70,"..TTE....TTTT...TTTT....TTTT...................................."],[70,"..TTTE...TTTTT..TTTTT...TTTT...................................."],[70,"..TTTT...TTTTTE.TTTTTT..TTTTT..................................."],[70,"..TTTT...TTTTTT.TTTTTTTETTTTTT.................................."],[70,"..TTTT...TTTTTT.TTTTTTTTTTTTTTTE................................"],[720,"..TTTT...TTTTTT.TTTTTTTTTTTTTTTT................................"]]};
-    const dialFrames = (lv) => DIAL[`kDial${lv > 0 ? "Right" : "Left"}${Math.abs(lv)}`];
-    // 펌웨어 cube_fw/dial.h와 같은 문턱: 놓은 방향에서 45도 넘게 돌리면 ±1, 90도 넘으면 ±2, 내려갈 때는 5도 더(40 · 85도)
-    const dialLevel = (a, cur) => {
-      const x = Math.abs(a), c = Math.abs(cur);
-      let lv = x >= 90 ? 2 : x >= 45 ? 1 : 0;
-      if (c === 2 && lv < 2 && x >= 85) lv = 2;
-      if (c >= 1 && lv < 1 && x >= 40) lv = 1;
-      return lv ? lv * Math.sign(a) : 0;
-    };
-    // 앱 core picker.ts와 같은 박자: 조금(±1) 1초, 많이(±2) 0.5초마다 한 칸, 세운 뒤 1초가 지나면 확정
-    const STEP_MS = { 1: 1000, 2: 500 }, CONFIRM_MS = 1000;
-    const NONE_WIN = { name: "묶지 않음", none: true };
-    const ledCells = (g) => [...g].map((k) => (k === "." ? "<i></i>" : `<i style="background:${COLOR[k]};box-shadow:0 0 3px ${COLOR[k]}"></i>`)).join("");
-    // 세워 확정을 기다리는 1초: 강조 칸 둘레를 큐브 색 테두리가 위쪽 가운데부터 시계 방향으로 채운다(앱 PickerScreen의 pring과 같은 모양)
-    const RING = '<svg class="ring" viewBox="0 0 112 112" aria-hidden="true"><path pathLength="1" d="M56 1.5H86A24.5 24.5 0 0 1 110.5 26V86A24.5 24.5 0 0 1 86 110.5H26A24.5 24.5 0 0 1 1.5 86V26A24.5 24.5 0 0 1 26 1.5Z"/></svg>';
-
-    function makeDesk(root, opts = {}) {
-      root.innerHTML = `
-        <div class="monitor"><div class="screen"><div class="wins"></div><div class="taskbar"></div>${opts.tray ? '<div class="pick" hidden aria-live="polite"><div class="tiles"></div><b></b></div>' : ""}</div><div class="stand"></div></div>
-        <div class="board"><div class="pad"><div class="area"><div class="leds"></div></div></div>${opts.tray ? '<div class="tray"><span>패드 밖</span></div>' : ""}</div>`;
-      const wins = root.querySelector(".wins"), bar = root.querySelector(".taskbar");
-      const board = root.querySelector(".board"), area = root.querySelector(".area"), leds = root.querySelector(".leds");
-      const pk = root.querySelector(".pick");
-      const dots = Array.from({ length: 24 * 16 }, () => leds.appendChild(document.createElement("i")));
-      const el = {};
-      for (const id of IDS) {
-        const a = APPS[id];
-        const w = document.createElement("div");
-        w.className = "win off"; w.style.setProperty("--k", a.k);
-        w.innerHTML = `<div><div class="tb"><b></b>${a.name}</div><div class="wb">${BODY[a.kind]()}</div></div>`;
-        wins.appendChild(w);
-        const t = document.createElement("span"); t.style.setProperty("--k", a.k); bar.appendChild(t);
-        const c = document.createElement("div");
-        c.className = "cube"; c.style.setProperty("--k", a.k);
-        c.innerHTML = `<span class="led" aria-hidden="true">${ledIcon(a.icon)}</span><span class="lb">${id} · ${a.name}</span>${opts.tray ? '<span class="knob" aria-hidden="true"></span>' : ""}`;
-        board.appendChild(c);
-        el[id] = { w, t, c };
-      }
-      let state = {};
-      const rules = { split2: "pos", split3: "big", split4: "grid" };
-      // 큐브마다 맡은 창(이름, 없으면 null) · AI 모드 · 지금 다이얼 단계
-      let bound = {}, ai = {}, lvl = {};
-      const view = (id) => (ai[id] ? AI_WIN : WINS.find((v) => v.name === bound[id]) || null);
-      const say = (t) => opts.say?.(t);
-      let sel = null, pick = null, taps = 0, tapId = null, tapT = 0;
-
-      // 큐브 윗면 LED: 맡은 창의 앱 아이콘, 창이 없으면 두리번거리는 눈(펌웨어 kUnassigned)
-      const ledT = {};
-      const led = (id) => el[id].c.querySelector(".led");
-      function playLed(id, frames, loop) {
-        clearTimeout(ledT[id]);
-        let i = 0;
-        const next = () => {
-          led(id).innerHTML = ledCells(frames[i][1]);
-          const ms = Math.max(frames[i][0], 60);
-          if (++i < frames.length) ledT[id] = setTimeout(next, ms);
-          else if (loop) { i = 0; ledT[id] = setTimeout(next, ms); }
-        };
-        next();
-      }
-      function face(id) {
-        clearTimeout(ledT[id]);
-        const v = view(id);
-        if (v) led(id).innerHTML = ledIcon(v.icon);
-        else playLed(id, LOOKS.kUnassigned, true);
-      }
-      // 창이 바뀌면 화면 속 창 · 큐브 윗면 · 이름표를 함께 바꾼다
-      function skin(id) {
-        const v = view(id), { w, c } = el[id];
-        if (v) {
-          w.querySelector(".tb").innerHTML = `<b></b>${v.name}`;
-          w.querySelector(".wb").innerHTML = BODY[v.kind]();
-        }
-        c.querySelector(".lb").textContent = `${id} · ${v ? v.name : "창 없음"}`;
-        face(id);
-      }
-
-      // 패드 좌표(mm) ↔ board 안 px
-      function geom() {
-        const b = board.getBoundingClientRect(), r = area.getBoundingClientRect();
-        return { s: r.width / PAD_W, ox: r.left - b.left, oy: r.top - b.top, b, r };
-      }
-      function trayPos(id, g) {
-        const tr = board.querySelector(".tray").getBoundingClientRect(), size = Math.min(CUBE * g.s * 0.7, tr.height - 28);
-        const step = tr.width / (IDS.length + 1);
-        return { x: tr.left - g.b.left + step * (IDS.indexOf(id) + 1) - size / 2, y: tr.top - g.b.top + (tr.height - size) / 2 - 7, size };
-      }
-      function render() {
-        const g = geom(), size = CUBE * g.s;
-        // 창을 맡은(또는 AI 모드인) 큐브만 화면을 나눈다
-        const placed = IDS.filter((id) => state[id]?.xy && !state[id].up && view(id)).slice(0, 4);
-        const list = placed.map((id) => ({ xy: state[id].xy }));
-        let rects;
-        if (opts.layout) { const r = opts.layout(list); rects = r.rects; opts.onMode?.(r.mode); }
-        else rects = splitRects(list, rules);
-        for (const id of IDS) {
-          const s = state[id] || {}, { w, t, c } = el[id], k = placed.indexOf(id);
-          if (k >= 0) {
-            const [x, y, ww, hh] = rects[k];
-            Object.assign(w.style, { left: x * 100 + "%", top: y * 100 + "%", width: ww * 100 + "%", height: hh * 100 + "%" });
-          }
-          w.classList.toggle("off", k < 0);
-          t.className = k >= 0 ? "on" : s.xy && s.up && view(id) ? "min" : "";
-          c.classList.toggle("up", !!s.up);
-          if (c.classList.contains("drag")) continue;
-          if (s.xy) {
-            c.style.width = c.style.height = size + "px";
-            c.style.transform = `translate(${g.ox + (s.xy[0] - CUBE / 2) * g.s}px, ${g.oy + (s.xy[1] - CUBE / 2) * g.s}px) rotate(${s.rot || 0}deg)`;
-            c.classList.remove("gone");
-          } else if (opts.tray) {
-            const p = trayPos(id, g);
-            c.style.width = c.style.height = p.size + "px";
-            c.style.transform = `translate(${p.x}px, ${p.y}px)`;
-          } else c.classList.add("gone");
-        }
-        // 패드 LED: 큐브마다 맡은 화면 칸의 테두리를 그 색으로
-        const col = new Array(24 * 16).fill(null);
-        placed.forEach((id, k) => {
-          const [x, y, ww, hh] = rects[k];
-          const x0 = Math.round(x * 23), x1 = Math.round((x + ww) * 23), y0 = Math.round(y * 15), y1 = Math.round((y + hh) * 15);
-          for (let yy = y0; yy <= y1; yy++) for (let xx = x0; xx <= x1; xx++)
-            if (xx === x0 || xx === x1 || yy === y0 || yy === y1) col[yy * 24 + xx] = APPS[id].k;
+      let frame = 0;
+      function draw() {
+        frame = 0;
+        if (motion.matches) return;
+        const progress = clamp((stage.getBoundingClientRect().top - scene.getBoundingClientRect().top) /
+          Math.max(1, scene.offsetHeight - stage.offsetHeight));
+        const introEnd = .24;
+        const blur = phase(progress, .045, .175);
+        const logosIn = phase(progress, .17, introEnd);
+        const p = clamp((progress - introEnd) / (1 - introEnd));
+        const deskAway = phase(p, .11, .57);
+        desk.style.filter = `blur(${.65 * blur}cqw)`;
+        desk.style.opacity = 1 - deskAway;
+        question.style.opacity = 1 - phase(progress, .075, .18);
+        const closing = phase(p, .86, .99);
+        const approach = phase(p, .13, .58);
+        monitor.style.transform = `translateY(calc(13.32cqw - ${6 * closing}svh)) scale(${1.14 + .81 * approach - .25 * closing})`;
+        monitor.style.opacity = 1 - closing * .45;
+        logos.forEach((logo, i) => {
+          const delay = .16 * i / Math.max(1, logos.length - 1);
+          const pull = phase(p, .13 + delay, .41 + delay);
+          logo.style.setProperty("--travel", pull);
+          logo.style.opacity = logosIn * (1 - phase(pull, .5, 1));
         });
-        dots.forEach((d, i) => { d.classList.toggle("on", !!col[i]); if (col[i]) d.style.setProperty("--glow", col[i]); });
+        const launch = phase(p, .59, .69);
+        firstWindow.style.opacity = phase(p, .59, .63);
+        firstWindow.style.transform = `translateY(${20 * (1 - launch)}px) scale(${.77 + .23 * launch})`;
+        firstWindow.style.borderRadius = `${10 * (1 - launch)}px`;
+        windows.forEach((win, i) => {
+          const open = phase(p, .72 + i * .024, .77 + i * .024);
+          win.style.opacity = open;
+          win.style.transform = `translateY(${28 * (1 - open)}px) scale(${.93 + .07 * open})`;
+        });
+        const reveal = phase(p, .93, .99);
+        ending.style.opacity = reveal;
+        ending.style.transform = `translateY(${20 * (1 - reveal)}px)`;
       }
-      new ResizeObserver(render).observe(board);
-
-      // 큐브끼리 겹칠 수 없다
-      const overlaps = (id, xy) => IDS.some((o) => o !== id && state[o]?.xy && Math.abs(state[o].xy[0] - xy[0]) < CUBE && Math.abs(state[o].xy[1] - xy[1]) < CUBE);
-
-      // 고른 큐브에만 회전 점이 뜬다(PPT에서 도형을 고르면 위에 뜨는 회전 손잡이처럼)
-      function select(id) {
-        sel = id;
-        for (const o of IDS) el[o].c.classList.toggle("sel", o === sel);
+      function schedule() {
+        if (!frame) frame = requestAnimationFrame(draw);
       }
-      // 짧게 누르기 = 두드리기. 0.6초 안에 이어 두드린 횟수를 센다. 두 번 = 창 모드 ↔ AI 모드
-      function tap(id) {
-        if (state[id].up) return say("들린 큐브는 꾹 눌러 내려놓은 뒤 두드려 보세요");
-        if (tapId !== id) taps = 0;
-        tapId = id;
-        taps = Math.min(taps + 1, 3);
-        clearTimeout(ledT[id]);
-        led(id).innerHTML = ledCells(LOOKS[["kTouchOne", "kTouchTwo", "kTouchThree"][taps - 1]][0][1]);
-        el[id].c.classList.add("tap");
-        setTimeout(() => el[id].c.classList.remove("tap"), 120);
-        clearTimeout(tapT);
-        tapT = setTimeout(() => {
-          const n = taps;
-          taps = 0;
-          if (n === 2) {
-            ai[id] = !ai[id];
-            if (pick?.id === id) closePick();
-            say(ai[id] ? `두 번 두드렸습니다. ${id} 큐브가 AI 모드로 바뀌어 그 칸에 AI 창이 뜹니다` : `두 번 두드렸습니다. ${id} 큐브가 창 모드로 돌아왔습니다`);
-            skin(id);
-            render();
-          } else {
-            say(n === 1 ? "한 번 두드렸습니다. AI 질문에 '예'로 답하는 동작입니다" : "세 번 두드렸습니다. AI 모드에서 생각 강도를 바꿀 때 씁니다");
-            face(id);
-          }
-        }, 600);
-      }
-      // 꾹 누르기 = 들기 ↔ 내려놓기. 들면 고르기를 그만둔다(앱 core와 같다)
-      function lift(id) {
-        const s = state[id];
-        s.up = !s.up;
-        if (s.up) {
-          if (pick?.id === id) closePick();
-          lvl[id] = 0;
-          s.rot = 0;
-          face(id);
-        }
-        say(s.up ? "큐브를 들었습니다. 창이 최소화됩니다" : "다시 내려놓았습니다. 창이 제자리로 돌아옵니다");
-        render();
-      }
-      // 돌리기: 단계가 바뀔 때만 움직인다. 돌린 동안은 회전 그림을 띄우고 고르기 바를 넘기며, 세우면 원래 그림으로 돌아와 1초 뒤 확정한다
-      function tilt(id, lv) {
-        if ((lvl[id] || 0) === lv) return;
-        lvl[id] = lv;
-        if (pick?.id === id) {
-          pick.level = lv;
-          clearTimeout(pick.t);
-          if (lv === 0) {
-            face(id);
-            drawPick(true);
-            pick.t = setTimeout(commit, CONFIRM_MS);
-            say("멈췄습니다. 1초 뒤 이 창으로 확정됩니다");
-          } else {
-            playLed(id, dialFrames(lv));
-            drawPick(false);
-            pick.t = setTimeout(stepPick, STEP_MS[Math.abs(lv)]);
-            say(Math.abs(lv) === 2 ? "많이 돌렸습니다. 0.5초마다 넘깁니다" : "돌려 둔 동안 1초마다 한 칸씩 넘깁니다");
-          }
-          return;
-        }
-        if (lv === 0) return face(id);
-        playLed(id, dialFrames(lv));
-        if (ai[id]) return say("AI 모드에서는 돌려서 프리셋을 고릅니다. 두 번 두드려 창 모드로 돌아와 보세요");
-        closePick();
-        // 다른 큐브가 맡은 창은 빼고, 맨 앞에 '묶지 않음'. 강조는 지금 맡은 창에서 시작한다
-        const taken = new Set(IDS.filter((o) => o !== id).map((o) => bound[o]).filter(Boolean));
-        const items = [NONE_WIN, ...WINS.filter((v) => !taken.has(v.name))];
-        pick = { id, items, i: Math.max(0, items.findIndex((v) => v.name === bound[id])), level: lv };
-        pk.style.setProperty("--c", APPS[id].k);
-        drawPick(false);
-        pick.t = setTimeout(stepPick, STEP_MS[Math.abs(lv)]);
-        say("돌려 둔 동안 창을 한 칸씩 넘깁니다. 다시 세우면 1초 뒤 확정됩니다");
-      }
-      function stepPick() {
-        pick.i = (pick.i + (pick.level > 0 ? 1 : pick.items.length - 1)) % pick.items.length;
-        drawPick(false);
-        pick.t = setTimeout(stepPick, STEP_MS[Math.abs(pick.level)]);
-      }
-      function drawPick(wait) {
-        const n = pick.items.length, VIS = 5, from = n <= VIS ? 0 : Math.min(Math.max(pick.i - 2, 0), n - VIS);
-        pk.querySelector(".tiles").innerHTML = pick.items.slice(from, from + VIS).map((v, k) => {
-          const on = from + k === pick.i;
-          return `<span class="tile${on ? " on" : ""}${v.none ? " none" : ""}">${v.none ? "" : `<span class="ico">${ledIcon(v.icon)}</span>`}${on && wait ? RING : ""}</span>`;
-        }).join("");
-        pk.querySelector("b").textContent = pick.items[pick.i].name;
-        pk.hidden = false;
-      }
-      function commit() {
-        const { id, items, i } = pick;
-        const v = items[i];
-        bound[id] = v.none ? null : v.name;
-        closePick();
-        skin(id);
-        render();
-        say(v.none ? `${id} 큐브의 창을 비웠습니다. 담긴 창이 없으면 두리번거립니다` : `${id} 큐브에 이제 ${v.name} 창이 담겼습니다`);
-      }
-      function closePick() {
-        if (!pick) return;
-        clearTimeout(pick.t);
-        pick = null;
-        pk.hidden = true;
-      }
-
-      if (opts.tray) {
-        document.addEventListener("pointerdown", (e) => { if (sel && !el[sel].c.contains(e.target)) select(null); });
-        for (const id of IDS) {
-          const c = el[id].c, knob = c.querySelector(".knob");
-          // 누르기: 짧게 = 두드리기, 꾹(0.55초) = 들기, 끌기 = 옮기기
-          c.addEventListener("pointerdown", (e) => {
-            e.preventDefault();
-            c.setPointerCapture(e.pointerId);
-            const g = geom(), size = CUBE * g.s, sx = e.clientX, sy = e.clientY;
-            let moved = false, long = false;
-            if (state[id]?.xy) select(id);
-            const hold = setTimeout(() => { if (!moved && state[id]?.xy) { long = true; lift(id); } }, 550);
-            const at = (ev) => [ev.clientX - g.b.left - size / 2, ev.clientY - g.b.top - size / 2];
-            const move = (ev) => {
-              if (!moved && Math.hypot(ev.clientX - sx, ev.clientY - sy) < 5) return;
-              if (!moved) { clearTimeout(hold); select(null); if (pick?.id === id) closePick(); }
-              moved = true; c.classList.add("drag");
-              const [x, y] = at(ev);
-              c.style.width = c.style.height = size + "px";
-              c.style.transform = `translate(${x}px, ${y}px) rotate(${state[id]?.rot || 0}deg)`;
-            };
-            const up = (ev) => {
-              clearTimeout(hold);
-              c.removeEventListener("pointermove", move); c.removeEventListener("pointerup", up); c.removeEventListener("pointercancel", up);
-              c.classList.remove("drag");
-              if (!moved) {
-                if (!long && state[id]?.xy) tap(id);
-                return;
-              }
-              const cx = (ev.clientX - g.r.left) / g.s, cy = (ev.clientY - g.r.top) / g.s;
-              const inside = cx > -CUBE / 3 && cx < PAD_W + CUBE / 3 && cy > -CUBE / 3 && cy < PAD_H + CUBE / 3;
-              if (!inside) { state[id] = {}; lvl[id] = 0; face(id); }
-              else {
-                const xy = [clamp(cx, CUBE / 2, PAD_W - CUBE / 2), clamp(cy, CUBE / 2, PAD_H - CUBE / 2)];
-                if (!overlaps(id, xy)) state[id] = { xy, up: false, rot: state[id]?.rot || 0 };
-              }
-              render();
-            };
-            c.addEventListener("pointermove", move); c.addEventListener("pointerup", up); c.addEventListener("pointercancel", up);
-          });
-          // 회전 점 끌기 = 돌리기. 큐브 가운데에서 점까지의 각도가 곧 돌린 각도다
-          knob.addEventListener("pointerdown", (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            if (!state[id]?.xy || state[id].up) return;
-            knob.setPointerCapture(e.pointerId);
-            c.classList.add("turn");
-            const turn = (ev) => {
-              const g = geom(), s = state[id];
-              const cx = g.b.left + g.ox + s.xy[0] * g.s, cy = g.b.top + g.oy + s.xy[1] * g.s;
-              s.rot = Math.max(-120, Math.min(120, (Math.atan2(ev.clientX - cx, cy - ev.clientY) * 180) / Math.PI));
-              tilt(id, dialLevel(s.rot, lvl[id] || 0));
-              render();
-            };
-            const end = () => {
-              knob.removeEventListener("pointermove", turn); knob.removeEventListener("pointerup", end); knob.removeEventListener("pointercancel", end);
-              c.classList.remove("turn");
-              // 45도 안쪽에서 놓으면 똑바로 선다. 돌린 채 놓으면 그대로 두고 계속 넘긴다
-              if (!lvl[id]) state[id].rot = 0;
-              else say("돌린 채로 두면 계속 넘깁니다. 점을 끌어 다시 세워 보세요");
-              render();
-            };
-            knob.addEventListener("pointermove", turn); knob.addEventListener("pointerup", end); knob.addEventListener("pointercancel", end);
-          });
-          // 키보드: Enter · 스페이스 = 두드리기, ← → = 45도씩 돌리기
-          c.tabIndex = 0;
-          c.setAttribute("role", "button");
-          c.setAttribute("aria-label", `큐브 ${id}. Enter로 두드리기, 왼쪽 · 오른쪽 화살표로 돌리기`);
-          c.addEventListener("keydown", (e) => {
-            const s = state[id];
-            if (!s?.xy) return;
-            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tap(id); }
-            else if ((e.key === "ArrowRight" || e.key === "ArrowLeft") && !s.up) {
-              e.preventDefault();
-              select(id);
-              s.rot = Math.max(-90, Math.min(90, (s.rot || 0) + (e.key === "ArrowRight" ? 45 : -45)));
-              tilt(id, dialLevel(s.rot, lvl[id] || 0));
-              render();
-            }
-          });
-        }
-      }
-      return {
-        set(s) {
-          closePick();
-          state = JSON.parse(JSON.stringify(s));
-          bound = Object.fromEntries(IDS.map((id) => [id, APPS[id].name]));
-          ai = {};
-          lvl = {};
-          IDS.forEach(skin);
-          select(null);
-          render();
-        },
-        rules(r) { Object.assign(rules, r); render(); },
-      };
+      scene.classList.add("work-scroll-ready");
+      addEventListener("scroll", schedule, { passive: true });
+      addEventListener("resize", schedule);
+      motion.addEventListener("change", schedule);
+      draw();
     }
-
-    // 첫 화면: 장면을 되풀이
-    const hero = makeDesk(document.getElementById("heroDesk"));
-    const SCENES = [
-      { A: { xy: [100, 66] } },
-      { A: { xy: [55, 66] }, B: { xy: [150, 66] } },
-      { A: { xy: [45, 66] }, B: { xy: [150, 36] }, C: { xy: [150, 98] } },
-      { A: { xy: [45, 36] }, B: { xy: [150, 36] }, C: { xy: [150, 98] }, D: { xy: [45, 98] } },
-      // 하나씩 뺄 때는 창 3개 규칙(가장 왼쪽 큐브가 왼쪽 큰 칸, 나머지 둘이 오른쪽 위아래)과 큐브 자리가 어긋나지 않게 왼쪽 아래 D를 먼저 든다
-      { A: { xy: [45, 36] }, B: { xy: [150, 36] }, C: { xy: [150, 98] }, D: { xy: [45, 98], up: true } },
-      { A: { xy: [80, 66] }, B: { xy: [150, 36] }, C: { xy: [150, 98] } },
-      { A: { xy: [55, 66] }, B: { xy: [150, 36] } },
-    ];
-    let si = 0;
-    const nextScene = () => hero.set(SCENES[si++ % SCENES.length]);
-    nextScene();
-    if (!REDUCED) setInterval(nextScene, 2600);
-
-    // 직접 해보기
-    const START = { A: { xy: [55, 66] }, B: { xy: [150, 66] } };
-    const modeCol = document.getElementById("modeCol"), modeRow = document.getElementById("modeRow");
-    const play = makeDesk(document.getElementById("playDesk"), {
-      tray: true,
-      layout: layoutSim,
-      onMode: (m) => {
-        modeCol.classList.toggle("on", m === "col"); modeRow.classList.toggle("on", m === "row");
-        document.getElementById("modeNow").textContent = m === "col" ? "가로 위치가 비슷한 큐브끼리 한 열로 묶어 위아래로 나눕니다" : m === "row" ? "세로 위치가 비슷한 큐브끼리 한 행으로 묶어 좌우로 나눕니다" : "";
-      },
-      say: (t) => { document.getElementById("playSay").textContent = t; },
-    });
-    play.set(START);
-    document.getElementById("reset").onclick = () => play.set(START);
 
     // ── 큐브 표정: CubeSpace-Firmware host_test/look_expected.h의 프레임 [길이 ms, 8×8 글자] ──
     const LOOKS = {"kBoot":[[240,"..........................W..W....Y..Y....Y..Y.................."],[1220,".........................WY..WY..YY..YY..YY..YY................."]],"kLinked":[[650,"...B.....B.BB.....BB.B.....BB......BB.....BB.B...B.BB......B...."],[350,"................................................................"]],"kUnassigned":[[480,".........................WG..WG..GG..GG..GG..GG................."],[620,"........................WG..WG..GG..GG..GG..GG.................."],[100,".........................WG..WG..GG..GG..GG..GG................."],[740,"..........................WG..WG..GG..GG..GG..GG................"],[710,".........................WG..WG..GG..GG..GG..GG................."],[340,"........................WG..WG..GG..GG..GG..GG.................."],[440,"..........................WG..WG..GG..GG..GG..GG................"]],"kTouchOne":[[300,"...........................gg......gg..........................."]],"kTouchTwo":[[760,"..................bbbb....bbbb....bbbb....bbbb.................."]],"kTouchThree":[[760,".........oooooo..oooooo..oooooo..oooooo..oooooo..oooooo........."]],"kDialRight2":[[70,"........................ET......................................"],[70,"................ET......TTT....................................."],[70,".........E......TTT.....TTTT...................................."],[70,"..E......TT.....TTTT....TTTT...................................."],[70,"..TE.....TTT....TTTT....TTTT...................................."],[70,"..TTE....TTTT...TTTT....TTTT...................................."],[70,"..TTTE...TTTTT..TTTTT...TTTT...................................."],[70,"..TTTT...TTTTTE.TTTTTT..TTTTT..................................."],[70,"..TTTT...TTTTTT.TTTTTTTETTTTTT.................................."],[70,"..TTTT...TTTTTT.TTTTTTTTTTTTTTTE................................"],[720,"..TTTT...TTTTTT.TTTTTTTTTTTTTTTT................................"]],"kReconnecting":[[480,"..B.....B.BB..OO.BB.B.OO..BB..OO..BB..OO.BB.B...B.BB..OO..B....."],[420,"..B.....B.BB.....BB.B.....BB......BB.....BB.B...B.BB......B....."]],"kSleep":[[40,".........................WP..WP..PP..PP..PP..PP................."],[40,".........................WP..WP..PP..PP..PP..PP................."],[80,".........................WP..WP..PP..PP..PP..PP................."],[40,".........................WP..WP..PP..PP..PP..PP................."],[40,".........................WP..WP..PP..PP..PP..PP................."],[80,".........................WP..WP..PP..PP..PP..PP................."],[80,".................................WP..WP...P..P.................."],[40,".................................WP..WP...P..P.................."],[160,".................................WP..WP...P..P.................."],[40,".................................WP..WP...P..P.................."],[40,".................................WP..WP...P..P.................."],[40,".........................................PP..PP................."],[40,".........................................PP..PP................."],[40,".........................................PP..PP................."],[40,".........................................PP..PP................."],[40,".........................................PP..PP................."],[40,".........................................PP..PP................."],[40,".........................................PP..PP................."],[40,".........................................PP..PP................."],[40,".........................................PP..PP................."],[40,".........................................PP..PP................."],[40,".........................................PP..PP................."],[40,".........................................PP..PP................."],[40,".........................................PP..PP................."],[40,".........................................PP..PP................."],[40,".........................................PP..PP................."],[40,".........................................PP..PP................."],[40,".........................................PP..PP................."],[40,".........................................PP..PP................."],[40,".........................................PP..PP................."],[40,".........................................PP..PP................."],[40,".........................................PP..PP................."],[900,"................................................................"]],"kFailed":[[500,".........................RR..RR..RR..RR..RR..RR................."],[100,"........................RR..RR..RR..RR..RR..RR.................."],[80,"..........................RR..RR..RR..RR..RR..RR................"],[110,".................RR..RR..RR..RR..RR..RR........................."],[90,".................................RR..RR..RR..RR..RR..RR........."],[100,"................RR..RR..RR..RR..RR..RR.........................."],[80,"..........................RR..RR..RR..RR..RR..RR................"],[250,".........................RR..RR..RR..RR..RR..RR................."],[100,"..................................RR..RR..RR..RR..RR..RR........"],[80,"........................RR..RR..RR..RR..RR..RR.................."],[130,".................RR..RR..RR..RR..RR..RR........................."]]};
@@ -1162,19 +1189,24 @@
       ["전원 켜짐", "부팅과 함께 눈을 뜹니다", [...LOOKS.kBoot, BLANK]],
       ["패드 연결", "블루투스 표시 후 연결됩니다", [...LOOKS.kLinked, BLANK]],
       ["창 미지정", "두리번거리며 기다립니다", LOOKS.kUnassigned],
-      ["작업 중", "AI가 일하는 동안 집중한 눈", [[2020, ".................WY..WY...Y..Y....Y..Y.........................."], [400, ".................WY..WY..YY..YY..YY..YY........................."]]],
-      ["완료", "작업이 끝나면 하트로 알려 줍니다", [[240, ".................W....W...K..K...K....K........................."], [160, ".........................WK..WK...K..K.........................."], [250, ".........WK..WK..KK..KK...K..K.................................."], [400, ".................WK..WK..KK..KK...K..K.........................."], [430, "..................W..W...KK..KK..K....K........................."]]],
+      ["들어 올렸을 때", "큐브를 들어올리면 나타납니다.", "cube-lifted"],
+      ["두드림 횟수", "가운데 사각형이 초록, 파랑, 주황 순으로 커집니다", "cube-triple-tap"],
       ["연결 끊김", "자동으로 다시 연결합니다", LOOKS.kReconnecting],
       ["충전", "도크에 넣으면 눈을 감고 꺼집니다", [...LOOKS.kSleep, [900, OFF]]],
       ["오류", "이상이 생기면 경고를 띄웁니다", [...LOOKS.kFailed, BLANK]],
     ];
     const faceGrid = document.getElementById("faceGrid");
-    for (const [title, sub, frames] of FACES) {
+    for (const [title, sub, preview] of FACES) {
       const card = document.createElement("div");
       card.className = "card face";
-      card.innerHTML = `<div class="led8" role="img" aria-label="${title} 큐브 윗면"></div><h3>${title}</h3><p>${sub}</p>`;
-      const cells = Array.from({ length: 64 }, () => card.firstChild.appendChild(document.createElement("i")));
+      const visual = typeof preview === "string"
+        ? `<picture class="led8 led8-gif"><source media="(prefers-reduced-motion: reduce)" srcset="assets/${preview}.png"><img src="assets/${preview}.gif" alt="${title} 큐브 윗면" width="260" height="260" loading="lazy"></picture>`
+        : `<div class="led8" role="img" aria-label="${title} 큐브 윗면"></div>`;
+      card.innerHTML = `${visual}<h3>${title}</h3><p>${sub}</p>`;
       faceGrid.appendChild(card);
+      if (typeof preview === "string") continue;
+      const frames = preview;
+      const cells = Array.from({ length: 64 }, () => card.firstChild.appendChild(document.createElement("i")));
       let f = REDUCED ? Math.max(0, frames.findIndex((x) => x[1] !== OFF)) : 0;
       const draw = () => {
         const [ms, px] = frames[f];
@@ -1221,23 +1253,12 @@
     {
       const ART = {
         round:    [".##..##.", ".##..##.", ".##..##."],
-        happy:    ["..#..#..", ".##..##.", ".#....#."],
-        heart:    [".##..##.", ".##..##.", "..#..#.."],
-        sparkle:  [".#....#.", "..#..#..", ".#....#."],
         blink:    ["........", "........", ".##..##."],
-        wink:     [".....##.", "..#..##.", ".#...##."],
-        half:     ["........", ".##..##.", "..#..#.."],
-        curious:  [".....##.", ".##..##.", ".##..##."],
-        focus:    [".##..##.", "..#..#..", "..#..#.."],
-        squeezed: [".#....#.", "..#..#..", ".#....#."],
-        low:      ["........", ".##..##.", ".##..##."],
       };
       // 8×8 한 장(LOOKS와 같은 64글자). dx · dy만큼 옮긴 칸이 판 밖이면 그리지 않는다
       COLOR.K = "#ff8fb1";
-      const CHEEK = new Set(["happy", "heart", "wink"]);
       const eye = (art, c, dx = 0, dy = 0) => {
         const g = Array(64).fill(".");
-        if (CHEEK.has(art)) { const y = 5 + dy; if (y < 8) { g[y * 8 + Math.max(0, dx)] = "K"; g[y * 8 + Math.min(7, 7 + dx)] = "K"; } }
         ART[art].forEach((row, r) => [...row].forEach((v, col) => {
           const y = r + 2 + dy, x = col + dx;
           if (v === "#" && x >= 0 && x < 8 && y >= 0 && y < 8) g[y * 8 + x] = c;
@@ -1246,34 +1267,25 @@
         if (art === "round") for (const x of [1 + dx, 5 + dx]) { const y = 2 + dy; if (x >= 0 && x < 8 && y >= 0 && y < 8) g[y * 8 + x] = "W"; }
         return g.join("");
       };
-      // 사용법 줄의 큐브: 그 동작을 할 때 실제 큐브가 짓는 표정을 되풀이한다
-      const LOOP = {
-        wake: () => [[1000, eye("blink", "Y")], [160, eye("half", "Y")], [380, eye("round", "Y", 0, -1)], [1500, eye("happy", "Y")]],
-        look: () => LOOKS.kUnassigned,
-        lift: () => [[2160, eye("low", "G")], [70, eye("blink", "G")], [100, OFF], [80, eye("blink", "G")]],
-        dial: () => [...LOOKS.kDialRight2, [600, OFF]],
-        tap: () => [[700, LOOKS.kTouchOne[0][1]], [150, OFF], [700, LOOKS.kTouchTwo[0][1]], [150, OFF], [700, LOOKS.kTouchThree[0][1]], [500, OFF]],
-        sleep: () => [...LOOKS.kSleep, [900, OFF]],
-      };
       const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
       const idle = [];
       const build = (el) => {
         const cells = Array.from({ length: 64 }, () => el.appendChild(document.createElement("i")));
         const paint = (g) => cells.forEach((d, i) => { const k = g[i] === "." ? "" : COLOR[g[i]]; d.style.background = k; d.style.boxShadow = k ? `0 0 ${Math.max(2, el.offsetWidth / 22)}px ${k}` : ""; });
-        el.addEventListener("click", () => { el.classList.remove("hop"); void el.offsetWidth; el.classList.add("hop"); el.dispatchEvent(new Event("poke")); });
-        if (el.dataset.look) {
-          const frames = LOOP[el.dataset.look]();
+        el.addEventListener("click", () => { el.classList.remove("hop"); void el.offsetWidth; el.classList.add("hop"); });
+        if (el.dataset.look === "sleep") {
+          const frames = [...LOOKS.kSleep, [900, OFF]];
           if (still) return paint(frames.find((f) => f[1] !== OFF)[1]);
           let i = 0;
           const next = () => { paint(frames[i][1]); setTimeout(next, Math.max(frames[i][0], 60)); i = (i + 1) % frames.length; };
           return next();
         }
-        const m = { el, art: el.dataset.face, c: el.dataset.c, dx: 0, dy: 0, love: false };
-        m.draw = () => paint(m.love ? eye("heart", m.c) : eye(m.art, m.c, m.dx, m.dy));
-        el.addEventListener("poke", () => { m.love = true; m.draw(); clearTimeout(m.t); m.t = setTimeout(() => { m.love = false; m.draw(); }, 1400); });
+        const m = { el, color: el.dataset.c || "G", dx: 0, dy: 0 };
+        m.draw = () => paint(eye("round", m.color, m.dx, m.dy + 1));
         if (!still) {
           const blink = () => setTimeout(() => {
-            if (!m.love) { paint(eye("blink", m.c, m.dx, m.dy)); setTimeout(m.draw, 140); }
+            paint(eye("blink", m.color, m.dx, m.dy + 1));
+            setTimeout(m.draw, 140);
             blink();
           }, 2600 + Math.random() * 3600);
           blink();
@@ -1281,10 +1293,7 @@
         idle.push(m);
         m.draw();
       };
-      // 첫 화면 모니터 위에 한 마리 더
-      document.querySelector("#heroDesk .monitor")?.insertAdjacentHTML("beforeend",
-        '<span class="perch" aria-hidden="true"><span class="cubie" data-face="curious" data-c="Y" style="--s:60px"></span></span>');
-      document.querySelectorAll(".cubie").forEach(build);
+      document.querySelectorAll(".cubie:not(.cubie-gif)").forEach(build);
       // 눈이 마우스 쪽을 본다(화면에 보이는 큐브만)
       let raf = 0, px = 0, py = 0;
       const look = () => {
@@ -1293,7 +1302,7 @@
           const r = m.el.getBoundingClientRect();
           if (r.bottom < 0 || r.top > innerHeight) continue;
           const dx = px < r.left ? -1 : px > r.right ? 1 : 0, dy = py < r.top - 40 ? -1 : py > r.bottom + 40 ? 1 : 0;
-          if (dx !== m.dx || dy !== m.dy) { m.dx = dx; m.dy = dy; if (!m.love) m.draw(); }
+          if (dx !== m.dx || dy !== m.dy) { m.dx = dx; m.dy = dy; m.draw(); }
         }
       };
       addEventListener("pointermove", (e) => { px = e.clientX; py = e.clientY; if (!raf) raf = requestAnimationFrame(look); }, { passive: true });

@@ -2,6 +2,8 @@
 // 섹션이 화면에 가까워질 때 three.js와 STL(assets/3d/models.js, 2.3 MB)을 불러온다.
 (() => {
 const box = document.getElementById("show");
+const assembly = document.getElementById("assemblyScroll");
+const aiStage = document.querySelector(".ai-work-stage");
 if (!box) return;
 const load = src => new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
 const io = new IntersectionObserver(es => {
@@ -10,18 +12,28 @@ const io = new IntersectionObserver(es => {
   load("https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js")
     .then(() => Promise.all([load("https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/STLLoader.js"), load("assets/3d/models.js")]))
     .then(start)
-    .catch(() => { box.classList.add("fail"); box.querySelector(".sload").textContent = "3D를 불러오지 못했어요. 새로고침해 보세요."; });
+    .catch(() => {
+      box.classList.add("fail");
+      box.querySelector(".sload").textContent = "3D를 불러오지 못했어요. 새로고침해 보세요.";
+      if (assembly && !assembly.classList.contains("ready")) assemblyFailed();
+    });
 }, { rootMargin: "400px 0px" });
 io.observe(box);
+if (assembly) io.observe(assembly);
+if (aiStage) io.observe(aiStage);
+function assemblyFailed() {
+  assembly.classList.add("failed");
+  assembly.querySelector(".assembly-loading").textContent = "3D 장면을 불러오지 못했어요.";
+}
 
 function start() {
 // 좌표(mm): 책상 z=0, 물체 가운데 x=y=0, 카메라는 -y 쪽(앞)에서 본다
 const SHOTS = [
-  { id: "pad", title: "패드", sub: "222 × 147 × 35.4 mm", dur: 6 },
-  { id: "cube", title: "큐브", sub: "35.8 mm 정육면체", dur: 5 },
-  { id: "dock", title: "도크", sub: "143.8 × 112.8 mm · 6칸", dur: 6 },
-  { id: "dockin", title: "큐브를 도크에 넣기", sub: "칸에 넣으면 눈을 감고 꺼짐", dur: 6 },
-  { id: "padon", title: "큐브를 패드에 얹기", sub: "올리면 깨어나 눈이 초록색, 둘레에 빛이 켜짐", dur: 6, wide: true },
+  { id: "pad", title: "패드", dur: 6 },
+  { id: "cube", title: "큐브", dur: 5 },
+  { id: "dock", title: "도크", dur: 6 },
+  { id: "dockin", title: "큐브를 도크에 얹기", dur: 6 },
+  { id: "padon", title: "큐브를 패드에 얹기", dur: 6 },
 ];
 // 겉면: 무광 검정 락카
 const LACQUER = 0x1b1c1f, ABS_PAD = LACQUER, ABS_CUBE = LACQUER, ABS_DOCK = LACQUER;
@@ -37,8 +49,8 @@ function geo(k) {
 }
 const mat = (c, r = 0.55) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: 0.05, side: THREE.DoubleSide, envMapIntensity: 0.35 });
 // 아크릴: 거의 투명하지만 위 조명 · 창문이 비쳐 판이 있는 게 보이게
-const acrylic = () => new THREE.MeshPhysicalMaterial({ color: 0x0c1016, roughness: 0.02, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.02, reflectivity: 0.9,
-  transparent: true, opacity: 0.2, envMapIntensity: 2.6, depthWrite: false });
+const acrylic = (reflection = 1) => new THREE.MeshPhysicalMaterial({ color: 0x0c1016, roughness: 0.02, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.02, reflectivity: 0.9 * reflection,
+  transparent: true, opacity: 0.2, envMapIntensity: 2.6 * reflection, depthWrite: false });
 // 아크릴 판 테두리: 잘린 면이 빛을 받아 밝게 보이는 선
 function acrylicEdge(geo) { return new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: 0xdfe9f5, transparent: true, opacity: 0.45 })); }
 // 아크릴 윗면 광택: 비스듬한 빛 띠. 물체가 돌아도 띠는 카메라 쪽에 머물게 update에서 반대로 돌린다
@@ -69,12 +81,12 @@ const glowTex = radial([[0, "rgba(255,255,255,0.95)"], [1, "rgba(255,255,255,0)"
 const shadowTex = radial([[0, "rgba(0,0,0,0.26)"], [0.5, "rgba(0,0,0,0.14)"], [1, "rgba(0,0,0,0)"]]);
 function shadow(w, d) { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false })); m.position.z = 0.05; return m; }
 // LED 한 칸: 칩 + 빛 번짐. set(색, 세기 0~1)
-function led(size, off, glowSize) {
+function led(size, off, glowSize, glowOpacity = 0.6) {
   const g = new THREE.Group();
   const chip = new THREE.Mesh(new THREE.PlaneGeometry(size, size), new THREE.MeshBasicMaterial({ color: off.clone() }));
   const halo = new THREE.Mesh(new THREE.PlaneGeometry(glowSize, glowSize), new THREE.MeshBasicMaterial({ map: glowTex, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }));
   halo.position.z = 0.05; g.add(chip, halo);
-  g.userData.set = (c, k) => { chip.material.color.copy(off).lerp(c, k); halo.material.color.copy(c); halo.material.opacity = 0.6 * k; };
+  g.userData.set = (c, k) => { chip.material.color.copy(off).lerp(c, k); halo.material.color.copy(c); halo.material.opacity = glowOpacity * k; };
   return g;
 }
 
@@ -100,16 +112,16 @@ const LOOK = {
   dark: () => ["Dark", 0, 0, 0],
   lifted: ms => { const p = ms % 2410; return [p < 2160 ? "Low" : p < 2230 ? "Blink" : p < 2330 ? "Dark" : "Blink", EYE.ready, 1, 0]; },
 };
-function makeCube() {
+function makeCube({ glowSize = 6, glowOpacity, reflection, glossOpacity = 0.42 } = {}) {
   const root = new THREE.Group(), g = new THREE.Group(); g.position.set(-17.9, -17.9, 0); root.add(g);
   const m = mat(ABS_CUBE, 0.92);
   g.add(new THREE.Mesh(geo("cubeLid"), m), new THREE.Mesh(geo("cubeBody"), m));
   const base = new THREE.Mesh(new THREE.PlaneGeometry(29, 29), new THREE.MeshBasicMaterial({ color: 0x0b0c0e })); base.position.set(17.9, 17.9, 31.8); g.add(base);
   const leds = [];
-  for (let j = 0; j < 8; j++) for (let i = 0; i < 8; i++) { const l = led(2.3, LED_OFF, 6); l.position.set(17.9 + (i - 3.5) * 3.1, 17.9 + (j - 3.5) * 3.1, 31.85); g.add(l); leds.push(l); }
-  const gg = new THREE.BoxGeometry(29, 29, 2), glass = new THREE.Mesh(gg, acrylic());
+  for (let j = 0; j < 8; j++) for (let i = 0; i < 8; i++) { const l = led(2.3, LED_OFF, glowSize, glowOpacity); l.position.set(17.9 + (i - 3.5) * 3.1, 17.9 + (j - 3.5) * 3.1, 31.85); g.add(l); leds.push(l); }
+  const gg = new THREE.BoxGeometry(29, 29, 2), glass = new THREE.Mesh(gg, acrylic(reflection));
   glass.position.set(17.9, 17.9, 34); glass.renderOrder = 2; g.add(glass);
-  const gl = gloss(29, 29, 0.42); gl.position.set(17.9, 17.9, 35.05); g.add(gl);
+  const gl = gloss(29, 29, glossOpacity); gl.position.set(17.9, 17.9, 35.05); g.add(gl);
   const rl = rim(28.6, 28.6, 0xcfdae8, 0.55); rl.position.set(17.9, 17.9, 35.06); g.add(rl);
   // look(상태, 그 상태가 된 뒤 ms). 두 줄 이상인 눈은 맨 윗줄 왼쪽 칸이 흰색(sparkle)
   const col = new THREE.Color();
@@ -122,13 +134,45 @@ function makeCube() {
       cells.forEach(([row, c], n) => { if (row >= 0 && row < 8) leds[(7 - row) * 8 + c].userData.set(n === 0 && tall ? SPARK : col, k); });
     }
   };
+  root.userData.icon = ({ palette, pixels }) => {
+    for (let i = 0; i < pixels.length; i++) {
+      const color = palette[Number(pixels[i]) - 1];
+      leds[(7 - Math.floor(i / 8)) * 8 + (i % 8)].userData.set(color || LED_OFF, color ? 1 : 0);
+    }
+  };
   root.userData.look("ready", 0);
   return root;
 }
 
 // 패드: 덮개 + 바닥판 + 고무발 + 뒤 벽 버튼, 아크릴 아래 LED 24 × 16
 const PW = 222, PD = 147, PAD_TOP = 34.2; // 아크릴 윗면(책상 기준, 고무발 3 mm 포함)
-function makePad() {
+const PAD_COLS = 24, PAD_ROWS = 16;
+const placements = [
+  [],
+  [[0, 0, PAD_COLS, PAD_ROWS]],
+  [[0, 0, 12, PAD_ROWS], [12, 0, 12, PAD_ROWS]],
+  [[0, 0, 12, PAD_ROWS], [12, 0, 12, 8], [12, 8, 12, 8]],
+];
+const AI_TAP_STARTS = [.65, 2.42];
+const AI_STATUS_DELAY = .58;
+const AI_WINDOW_DELAY = 1.07;
+const AI_ZOOM_START = 4.25;
+const AI_ZOOM_END = 5.89;
+const splitLayout = divider => [
+  [0, 0, divider, PAD_ROWS],
+  [divider, 0, PAD_COLS - divider, 8],
+  [divider, 8, PAD_COLS - divider, 8],
+];
+const placementColors = [PURPLE, CYAN, BLUE];
+// CubeSpace-Application의 8×8 앱 도안. 순서는 모니터의 창 순서와 같다.
+const placementIcons = [
+  [["#2F80ED", "#1B5FB5"], ".....111 2...1111 22.11.11 .222..11 .222..11 22.11.11 2...1111 .....111"],
+  [["#EA4335", "#FBBC05", "#34A853", "#4285F4", "#F2F2F2"], "..1111.. .111111. 33555511 33544522 33544522 33555522 .333222. ..3322.."],
+  [["#FF0000", "#FFFFFF"], "........ .111111. 11121111 11122111 11122111 11121111 .111111. ........"],
+].map(([palette, rows]) => ({ palette: palette.map(color => new THREE.Color(color)), pixels: rows.replace(/ /g, "") }));
+
+
+function makePad({ glowSize = 11, glowOpacity, reflection, glossOpacity = 0.3 } = {}) {
   const root = new THREE.Group(), g = new THREE.Group(); g.position.set(-PW / 2, -PD / 2, 3); root.add(g);
   const m = mat(ABS_PAD, 0.92);
   const cover = new THREE.Mesh(geo("padCover"), m); cover.position.z = 3; g.add(cover, new THREE.Mesh(geo("padPlate"), m));
@@ -139,17 +183,36 @@ function makePad() {
     const s = new THREE.Group(); s.rotation.z = Math.PI / 2; s.add(b); g.add(s); }
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(215, 140), mat(0x0e1014, 0.9)); floor.position.set(PW / 2, PD / 2, 26); g.add(floor);
   const leds = [];
-  for (let j = 0; j < 16; j++) for (let i = 0; i < 24; i++) {
-    const l = led(3, PAD_OFF, 11); l.position.set(19 + 8 * i, 13.5 + 8 * j, 26.1); l.userData.xy = [19 + 8 * i - PW / 2, 13.5 + 8 * j - PD / 2]; g.add(l); leds.push(l);
+  for (let j = 0; j < PAD_ROWS; j++) for (let i = 0; i < PAD_COLS; i++) {
+    const l = led(3, PAD_OFF, glowSize, glowOpacity); l.position.set(19 + 8 * i, 13.5 + 8 * j, 26.1); l.userData.xy = [19 + 8 * i - PW / 2, 13.5 + 8 * j - PD / 2]; g.add(l); leds.push(l);
   }
-  const ag = new THREE.BoxGeometry(215, 140, 5), acr = new THREE.Mesh(ag, acrylic());
+  const ag = new THREE.BoxGeometry(215, 140, 5), acr = new THREE.Mesh(ag, acrylic(reflection));
   acr.position.set(PW / 2, PD / 2, 28.7); acr.renderOrder = 2; g.add(acr);
-  const gl = gloss(215, 140, 0.3); gl.position.set(PW / 2, PD / 2, 31.25); g.add(gl);
+  const gl = gloss(215, 140, glossOpacity); gl.position.set(PW / 2, PD / 2, 31.25); g.add(gl);
   const rl = rim(198.6, 131.6); rl.position.set(PW / 2, PD / 2, 31.26); g.add(rl);
   root.add(shadow(340, 260));
   // 큐브 둘레 한 줄(가운데에서 24 mm)의 LED를 켠다
   root.userData.ring = (cx, cy, c, k) => { for (const l of leds) { const dx = Math.abs(l.userData.xy[0] - cx), dy = Math.abs(l.userData.xy[1] - cy);
     if (dx <= 24.5 && dy <= 24.5 && (dx > 20 || dy > 20)) l.userData.set(c, k); } };
+  root.userData.chaseRing = (cx, cy, color) => {
+    const ring = leds.flatMap(l => {
+      const [x, y] = l.userData.xy;
+      const dx = x - cx, dy = y - cy;
+      const radius = Math.max(Math.abs(dx), Math.abs(dy));
+      return radius >= 25 && radius <= 29 ? [{ l, turn: Math.atan2(dy, dx) / (2 * Math.PI) + .5 }] : [];
+    });
+    return (turn, strength) => ring.forEach(({ l, turn: angle }) => {
+      const trail = (turn - angle + 1) % 1;
+      l.userData.set(color, strength * (.18 + .82 * clamp01(1 - trail / .34)));
+    });
+  };
+  root.userData.layout = regions => leds.forEach((l, index) => {
+    const x = index % PAD_COLS, y = PAD_ROWS - 1 - Math.floor(index / PAD_COLS);
+    const region = regions.findIndex(([left, top, width, height]) =>
+      x >= left && x < left + width && y >= top && y < top + height &&
+      (x === left || x === left + width - 1 || y === top || y === top + height - 1));
+    l.userData.set(placementColors[region] || PAD_OFF, region < 0 ? 0 : 1);
+  });
   root.userData.clear = () => { for (const l of leds) l.userData.set(PAD_OFF, 0); };
   return root;
 }
@@ -175,7 +238,7 @@ const seg = (u, a, b) => ease(clamp01((u - a) / (b - a)));
 function build(id, renderer) {
   GLOSS.length = 0;
   const r = build0(id, renderer), gl = GLOSS.slice(), up = r.update;
-  r.update = u => { up(u); for (const m of gl) { let a = 0; for (let o = m.parent; o; o = o.parent) a += o.rotation.z; m.material.map.rotation = a; } };
+  r.update = u => { const state = up(u); for (const m of gl) { let a = 0; for (let o = m.parent; o; o = o.parent) a += o.rotation.z; m.material.map.rotation = a; } return state; };
   return r;
 }
 function build0(id, renderer) {
@@ -190,6 +253,127 @@ function build0(id, renderer) {
   const turn = new THREE.Group(); scene.add(turn);
   const look = (x, y, z, tz) => { camera.position.set(x, y, z); camera.lookAt(0, 0, tz); };
   const spin = u => { turn.rotation.z = u * Math.PI * 2; };
+  if (id === "assembly" || id === "ai-assembly") {
+    const isAi = id === "ai-assembly";
+    const pad = makePad({ glowSize: 7.8, glowOpacity: 0.4, reflection: 0.48, glossOpacity: 0.12 });
+    const cubeSurface = { glowSize: 4.4, glowOpacity: 0.45, reflection: 0.66, glossOpacity: 0.24 };
+    turn.add(pad);
+    const slots = isAi ? [[-55, 0], [55, 0]] : [[-55, 0], [49, 35], [49, -35]];
+    let previousLayout = "";
+    const cubes = slots.map(() => {
+      const cube = makeCube(cubeSurface), shade = dropShadow(PAD_TOP);
+      turn.add(cube, shade);
+      return { cube, shade };
+    });
+    scene.userData.theme(true);
+    camera.fov = 34;
+    if (isAi) {
+      const rings = cubes.map(({ cube, shade }, i) => {
+        const [x, y] = slots[i];
+        cube.position.set(x, y, PAD_TOP);
+        shade.userData.at(x, y, 0);
+        cube.userData.icon(placementIcons[i]);
+        return pad.userData.chaseRing(x, y, placementColors[i]);
+      });
+      pad.userData.layout(placements[2]);
+      look(0, -582, 414, 18);
+      const tap = (seconds, start) => seg(seconds, start, start + .07) - seg(seconds, start + .07, start + .24);
+      return { scene, camera, update: seconds => cubes.forEach(({ cube }, i) => {
+        const time = seconds - AI_TAP_STARTS[i];
+        const pressure = tap(time, 0) + tap(time, .34);
+        cube.scale.z = 1 - .10 * pressure;
+        cube.rotation.y = -.11 * pressure;
+        rings[i](Math.max(0, time) * .92 % 1, seg(time, AI_STATUS_DELAY, AI_STATUS_DELAY + .22));
+      }) };
+    }
+    function lightLayout(regions) {
+      const key = regions.flat().join(",");
+      if (key !== previousLayout) {
+        pad.userData.layout(regions);
+        previousLayout = key;
+      }
+    }
+
+    const notionIcon = {
+      palette: [new THREE.Color("#ffffff"), new THREE.Color("#292929")],
+      pixels: "..11111. .1222221 12111111 21122121 21212121 21221121 21222121 .1111111".replace(/ /g, ""),
+    };
+
+    const dialIcon = {
+      palette: [new THREE.Color("#88e2ca")],
+      pixels: "....11.. ....111. ....1111 ....1111 ........ ........ ........ ........".replace(/ /g, ""),
+    };
+
+    function feature(index, seconds) {
+      const wave = .5 - .5 * Math.cos(seconds * Math.PI / 3.2);
+      if (index === 0) {
+        const t = seconds % 7.2;
+        const right = seg(t, .45, 2.1);
+        const togetherLeft = seg(t, 2.65, 4.35);
+        const reset = seg(t, 5.0, 6.9);
+        const codeX = slots[0][0] + 32 * right - 32 * togetherLeft;
+        const chromeX = slots[1][0] - 32 * togetherLeft + 32 * reset;
+        for (const [i, x] of [codeX, chromeX].entries()) {
+          const { cube, shade } = cubes[i], y = slots[i][1];
+          cube.position.set(x, y, PAD_TOP);
+          shade.userData.at(x, y, 0);
+        }
+        const divider = PAD_COLS / 2 + (codeX + chromeX) / 16;
+        const regions = splitLayout(divider);
+        lightLayout(splitLayout(Math.round(divider)));
+        return { regions };
+      }
+      if (index === 2) {
+        const duration = 6.4, time = seconds % duration;
+        const startsInNotion = Math.floor(seconds / duration) % 2 === 1;
+        const choices = startsInNotion ? [2, 1, 0] : [0, 1, 2];
+        const picker = time >= 1.6 && time < 4.7 ? choices[Math.min(2, Math.floor((time - 1.6) / .7))] : -1;
+        const alternate = time < 4.7 ? startsInNotion : !startsInNotion;
+        const turnRight = seg(time, .65, 1.6), turnBack = seg(time, 3.55, 4.7);
+        const { cube } = cubes[0];
+        cube.rotation.z = -(Math.PI / 4) * (turnRight - turnBack);
+        const turning = (turnRight > 0 && turnRight < 1) || (turnBack > 0 && turnBack < 1);
+        const icon = turning || picker >= 0 ? dialIcon : alternate ? notionIcon : placementIcons[0];
+        cube.userData.icon(icon);
+        lightLayout(placements[3]);
+        return { regions: placements[3], alternate, picker };
+      }
+      const lift = 48 * wave;
+      const { cube, shade } = cubes[2], [x, y] = slots[2];
+      cube.position.set(x, y, PAD_TOP + lift);
+      shade.userData.at(x, y, lift);
+      cube.userData.icon(placementIcons[2]);
+      const regions = placements[lift > 7 ? 2 : 3];
+      lightLayout(regions);
+      return { regions };
+    }
+
+    return { scene, camera, feature, update: progress => {
+      const dropRemaining = 1 - seg(progress, .035, .335);
+      pad.visible = progress > .035;
+      pad.position.set(0, 24 * dropRemaining, 145 * dropRemaining);
+      pad.rotation.x = -.08 * dropRemaining;
+      let count = 0;
+      cubes.forEach(({ cube, shade }, i) => {
+        const start = .34 + i * .18, landed = start + .16;
+        const down = seg(progress, start, landed), [x, y] = slots[i];
+        const lift = 112 * (1 - down);
+        cube.visible = shade.visible = progress >= start;
+        cube.position.set(x, y + 28 * (1 - down), PAD_TOP + lift);
+        cube.rotation.z = .28 * (1 - down);
+        shade.userData.at(x, y, lift);
+        if (progress >= landed) {
+          cube.userData.icon(placementIcons[i]);
+          count++;
+        } else {
+          cube.userData.look("dark", 0);
+        }
+      });
+      lightLayout(placements[count]);
+      look(0, -582, 414, 18);
+      return count;
+    } };
+  }
   if (id === "pad") {
     const pad = makePad(); turn.add(pad); pad.userData.ring(-52, -4, PURPLE, 1); pad.userData.ring(36, 4, CYAN, 1);
     look(0, -405, 483, 8); return { scene, camera, update: spin };
@@ -242,50 +426,538 @@ function build0(id, renderer) {
 }
 
 
-const canvas = box.querySelector("canvas"), cap = box.querySelector(".scap"), dots = box.querySelector(".sdots");
-dots.innerHTML = SHOTS.map(sh => `<button type="button" aria-label="${sh.title} 보기"><i></i></button>`).join("");
-const still = matchMedia("(prefers-reduced-motion: reduce)").matches, FADE = 0.45;
-// 장면 끝에서 빨라지고 다음 장면 시작에서 다시 느려지게: 속도 1 + A·(e^(-p/W) + e^(-(1-p)/W))를 적분한 시간
-const A = 12, W = 0.05, E = Math.exp(-1 / W);
-const F = p => p + A * W * (1 - Math.exp(-p / W)) + A * W * (Math.exp(-(1 - p) / W) - E);
-const warp = p => F(p) / F(1);
-const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); r.setClearColor(0, 0); r.setPixelRatio(Math.min(devicePixelRatio, 2));
-const scenes = SHOTS.map(sh => build(sh.id, r));
-const root = document.documentElement, mq = matchMedia("(prefers-color-scheme: dark)");
-const theme = () => { const d = root.dataset.theme ? root.dataset.theme === "dark" : mq.matches; for (const s of scenes) s.scene.userData.theme(d); if (still && cur >= 0) draw(cur, 1.2); };
-theme(); mq.addEventListener("change", theme); new MutationObserver(theme).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
-const total = SHOTS.reduce((a, sh) => a + sh.dur, 0);
-// 물체 둘레에 여백을 두려고 조금 멀리서 본다
-const ZOOM = 0.78;
-const fit = () => { const w = box.clientWidth, h = box.clientHeight; r.setSize(w, h, false); for (const s of scenes) { s.camera.aspect = w / h; s.camera.zoom = ZOOM; s.camera.updateProjectionMatrix(); } if (still) draw(cur < 0 ? 0 : cur, 1.2); };
-let cur = -1, seen = true, clock = 0, last = performance.now();
-const starts = SHOTS.map((_, i) => SHOTS.slice(0, i).reduce((a, sh) => a + sh.dur, 0));
-function draw(i, tt) {
-  const sh = SHOTS[i], s = scenes[i];
-  if (i !== cur) { cur = i; cap.querySelector("b").textContent = sh.title; cap.querySelector("span").textContent = sh.sub; [...dots.children].forEach((d, k) => { d.classList.toggle("on", k === i); d.setAttribute("aria-current", k === i); }); }
-  const fade = still ? 1 : Math.min(1, tt / FADE, (sh.dur - tt) / FADE);
-  canvas.style.opacity = cap.style.opacity = fade.toFixed(3);
-  s.update(still ? 0.2 : warp(tt / sh.dur)); r.render(s.scene, s.camera);
-}
-new ResizeObserver(fit).observe(box); fit();
-box.classList.add("ready");
-// 직접 넘기기: 이전 · 다음 버튼, 점, 좌우 화살표 키. 넘긴 장면의 처음부터 이어서 돈다
-const go = i => { i = (i + SHOTS.length) % SHOTS.length; clock = starts[i]; if (still) draw(i, 1.2); };
-box.querySelector(".sprev").addEventListener("click", () => go(cur - 1));
-box.querySelector(".snext").addEventListener("click", () => go(cur + 1));
-[...dots.children].forEach((d, k) => d.addEventListener("click", () => go(k)));
-box.addEventListener("keydown", e => { if (e.key === "ArrowLeft") { go(cur - 1); e.preventDefault(); } if (e.key === "ArrowRight") { go(cur + 1); e.preventDefault(); } });
-if (still) return;
-// 화면 밖이거나 탭이 가려지면 멈춘다(시간도 멈춰서 돌아오면 이어서)
-new IntersectionObserver(es => { seen = es.some(e => e.isIntersecting); }).observe(box);
-(function loop(t) {
-  const dt = Math.min(0.1, (t - last) / 1000); last = t;
-  if (seen && !document.hidden) {
-    clock = (clock + dt) % total;
-    let tt = clock, i = 0; while (tt >= SHOTS[i].dur) { tt -= SHOTS[i].dur; i++; }
-    draw(i, tt);
+function startAssembly() {
+  const stage = assembly.querySelector(".assembly-stage");
+  const canvas = stage.querySelector("canvas");
+  const peripherals = stage.querySelector(".assembly-peripherals");
+  const screen = stage.querySelector(".work-screen");
+  const windows = [...screen.querySelectorAll(".work-window")];
+  const picker = screen.querySelector(".assembly-picker");
+  const choices = [...picker.querySelectorAll(".assembly-choice")];
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setClearColor(0, 0);
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const shot = build("assembly", renderer);
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const panel = stage.querySelector(".assembly-feature");
+  const button = assembly.nextElementSibling;
+  const heading = panel.querySelector("h3");
+  const featureLabel = panel.querySelector(".assembly-feature-label");
+  const description = panel.querySelector("p");
+  const slide = stage.querySelector(".assembly-slide");
+  const controls = stage.querySelector(".assembly-carousel-controls");
+  const rail = stage.querySelector(".assembly-rail");
+  const previews = [...rail.querySelectorAll(".assembly-preview")];
+  const previousArrow = stage.querySelector(".assembly-prev");
+  const nextArrow = stage.querySelector(".assembly-next");
+  const pages = [...controls.querySelectorAll(".assembly-carousel-pages button")];
+  const playback = controls.querySelector(".assembly-carousel-toggle");
+  const features = [
+    ["큐브를 옮기면\n창 크기도 바뀝니다.", "패드 위에서 큐브를 좌우로 옮기면,\n위치에 맞춰 창 너비가 달라져요."],
+    ["큐브를 들면 창이 접힙니다", "큐브를 들어 올리면 연결된 창이 최소화돼요.\n다시 내려놓으면 창이 돌아옵니다."],
+    ["큐브를 돌려\n새 창을 고릅니다.", "오른쪽으로 45도 돌리면 창\u00a0목록이\u00a0열려요.\n다시 왼쪽으로 돌려 세우면, 강조된 창이 열려요."],
+  ];
+  const durations = [7.2, 6.4, 6.4];
+  let frame = 0, previousLayout = "", previousAlternate = false, previousPicker = -1;
+  let activeFeature = -1, elapsed = 0, lastTick = null, playing = !motion.matches, animation = null;
+
+  function updatePlayback() {
+    playback.textContent = playing ? "Ⅱ" : "▶";
+    playback.setAttribute("aria-label", playing ? "일시정지" : "재생");
   }
-  requestAnimationFrame(loop);
-})(last);
+
+  function setPreview(card, index) {
+    const offset = Number(card.dataset.offset);
+    const [title, copy] = features[index];
+    card.querySelector(".assembly-feature-label").textContent = `기능 ${index + 1}`;
+    card.querySelector("h3").textContent = title;
+    card.querySelector("p").textContent = copy;
+    card.querySelector("button").setAttribute("aria-label", `${offset < 0 ? "이전" : "다음"} 기능 보기. ${title.replace(/\s+/g, " ")}`);
+  }
+
+  function preparePreviews() {
+    if (previews[0].firstChild) return;
+    showWindows(placements[shot.update(1)]);
+    renderer.render(shot.scene, shot.camera);
+    const snapshot = canvas.toDataURL();
+    previews.forEach(card => {
+      const copy = panel.cloneNode(true);
+      copy.removeAttribute("hidden");
+      copy.setAttribute("aria-hidden", "true");
+      const setup = stage.querySelector(".assembly-setup").cloneNode(true);
+      setup.setAttribute("aria-hidden", "true");
+      setup.querySelector(".assembly-picker").remove();
+      setup.querySelector(".assembly-peripherals").remove();
+      const image = new Image();
+      image.src = snapshot;
+      image.alt = "";
+      image.className = "assembly-preview-image";
+      setup.querySelector("canvas").replaceWith(image);
+      const hit = document.createElement("button");
+      hit.type = "button";
+      hit.className = "assembly-preview-hit";
+      hit.tabIndex = -1;
+      hit.addEventListener("click", () => {
+        const offset = Number(card.dataset.offset);
+        slideTo((activeFeature + offset + features.length) % features.length, offset);
+      });
+      card.append(copy, setup, hit);
+    });
+  }
+
+  function selectFeature(index) {
+    activeFeature = index;
+    elapsed = 0;
+    lastTick = null;
+    if (index >= 0) {
+      shot.update(1);
+      featureLabel.textContent = `기능 ${index + 1}`;
+      [heading.textContent, description.textContent] = features[index];
+      previews.forEach(card => {
+        const offset = Number(card.dataset.offset);
+        card.hidden = offset < 0 ? index === 0 : index === features.length - 1;
+        if (!card.hidden) setPreview(card, (index + offset + features.length) % features.length);
+      });
+      previousArrow.hidden = index === 0;
+      nextArrow.hidden = index === features.length - 1;
+      pages.forEach((page, i) => page.setAttribute("aria-current", String(i === index)));
+      controls.style.setProperty("--progress", "0%");
+    }
+    schedule();
+  }
+
+  async function slideTo(index, direction) {
+    if (index === activeFeature || animation || activeFeature < 0) return;
+    if (motion.matches) {
+      selectFeature(index);
+      return;
+    }
+    const rewinding = activeFeature === features.length - 1 && index === 0;
+    const offset = rewinding ? -1 : direction;
+    const neighbor = previews.find(card => Number(card.dataset.offset) === offset);
+    let buffer;
+    if (rewinding || (direction > 0 ? index < features.length - 1 : index > 0)) {
+      buffer = neighbor.cloneNode(true);
+      buffer.dataset.offset = 2 * offset;
+      buffer.inert = true;
+      setPreview(buffer, rewinding ? index : (index + direction + features.length) % features.length);
+      rail.append(buffer);
+    }
+    const incoming = rewinding ? buffer : neighbor;
+    if (!rewinding) setPreview(incoming, index);
+    const distance = slide.offsetLeft - incoming.offsetLeft;
+    const slideMotion = rail.animate(
+      [{ transform: "translateX(0)" }, { transform: `translateX(${distance}px)` }],
+      { duration: rewinding ? 430 : 560, easing: "cubic-bezier(.25,.65,.2,1)", fill: "forwards" },
+    );
+    animation = slideMotion;
+    try {
+      await slideMotion.finished;
+      selectFeature(index);
+    } catch {
+      // Closing the demo cancels the active transition.
+    } finally {
+      slideMotion.cancel();
+      buffer?.remove();
+      animation = null;
+      lastTick = null;
+      schedule();
+    }
+  }
+
+  function showWindows(regions, alternate = false, selection = -1) {
+    if (selection !== previousPicker) {
+      picker.hidden = selection < 0;
+      choices.forEach((choice, i) => choice.classList.toggle("is-selected", i === selection));
+      previousPicker = selection;
+    }
+    const replacement = alternate !== previousAlternate;
+    if (replacement) {
+      const first = windows[0];
+      first.classList.toggle("work-code", !alternate);
+      first.classList.toggle("work-notion", alternate);
+      first.querySelector(".work-caption").textContent = alternate ? "Notion" : "VS Code";
+      previousAlternate = alternate;
+    }
+    const key = regions.flat().join(",") + ":" + alternate;
+    if (key === previousLayout) return;
+    previousLayout = key;
+    screen.hidden = regions.length === 0;
+    windows.forEach((win, i) => {
+      const region = regions[i];
+      const opening = win.hidden && !!region;
+      win.hidden = !region;
+      if (!region) return;
+      ["col", "row", "cols", "rows"].forEach((name, j) => win.style.setProperty("--" + name, region[j]));
+      win.style.setProperty("--window-edge", "#" + placementColors[i].getHexString());
+      if ((opening || (i === 0 && replacement)) && !motion.matches) {
+        win.animate([
+          { opacity: 0, transform: "translateY(.65em) scale(.9)" },
+          { opacity: 1, transform: "translateY(0) scale(1)" },
+        ], { duration: 300, easing: "cubic-bezier(.2,.75,.25,1)" });
+      }
+    });
+  }
+
+  function drawAssembly(now) {
+    frame = 0;
+    const bounds = assembly.getBoundingClientRect(), stageBounds = stage.getBoundingClientRect();
+    if (bounds.bottom < 0 || bounds.top > innerHeight) {
+      lastTick = null;
+      return;
+    }
+    if (activeFeature >= 0) {
+      peripherals.style.opacity = 0;
+      canvas.style.opacity = 1;
+      if (playing && !animation && !document.hidden && lastTick !== null) elapsed += Math.min(.08, (now - lastTick) / 1000);
+      lastTick = playing && !animation && !document.hidden ? now : null;
+      const duration = durations[activeFeature];
+      controls.style.setProperty("--progress", `${100 * clamp01(elapsed / duration)}%`);
+      const seconds = motion.matches && !playing && elapsed === 0 && activeFeature === 2 ? 2.5 : Math.min(duration, elapsed);
+      const { regions, alternate, picker: selection } = shot.feature(activeFeature, seconds);
+      showWindows(regions, alternate, selection);
+      if (playing && elapsed >= duration && !animation) slideTo((activeFeature + 1) % features.length, 1);
+      if (playing || animation) schedule();
+    } else {
+      const progress = motion.matches ? 1 : clamp01((stageBounds.top - bounds.top) / Math.max(1, bounds.height - stageBounds.height));
+      peripherals.style.opacity = 1 - seg(progress, .07, .27);
+      canvas.style.opacity = seg(progress, .035, .14);
+      showWindows(placements[shot.update(progress)]);
+    }
+    renderer.render(shot.scene, shot.camera);
+  }
+
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(drawAssembly);
+  }
+
+  const fitFeatureCard = new ResizeObserver(() => {
+    if (activeFeature < 0 || !slide.clientHeight) return;
+    const style = getComputedStyle(slide);
+    const padding = Number.parseFloat(style.paddingTop) + Number.parseFloat(style.paddingBottom);
+    const copyHeight = Number.parseFloat(style.gridTemplateRows);
+    const available = slide.clientHeight - copyHeight - padding;
+    // The pad ends around 82% down the 3:2 composite. Ignore the clear area below it.
+    const visibleFraction = .82;
+    const width = Math.min(slide.clientWidth, 1120, Math.max(250, innerHeight * 1.5 - 360),
+      Math.max(140, available * 1.5 / visibleFraction));
+    stage.style.setProperty("--assembly-model-width", `${width}px`);
+    stage.style.setProperty("--assembly-model-tail", `${-width / 1.5 * (1 - visibleFraction)}px`);
+  });
+  fitFeatureCard.observe(slide);
+
+  new ResizeObserver(() => {
+    const { clientWidth: width, clientHeight: height } = canvas;
+    if (!width || !height) return;
+    renderer.setSize(width, height, false);
+    shot.camera.aspect = width / height;
+    shot.camera.zoom = Math.min(1.12, Math.max(.49, shot.camera.aspect * .87));
+    shot.camera.updateProjectionMatrix();
+    schedule();
+  }).observe(canvas);
+  addEventListener("scroll", schedule, { passive: true });
+  motion.addEventListener("change", () => {
+    if (motion.matches) { playing = false; animation?.cancel(); }
+    updatePlayback();
+    schedule();
+  });
+  document.addEventListener("visibilitychange", () => { lastTick = null; schedule(); });
+  assembly.classList.add("ready");
+  button.hidden = false;
+  heading.tabIndex = -1;
+  button.addEventListener("click", () => {
+    const opening = activeFeature < 0;
+    panel.hidden = controls.hidden = !opening;
+    if (!opening) {
+      previews.forEach(card => { card.hidden = true; });
+      previousArrow.hidden = nextArrow.hidden = true;
+    }
+    animation?.cancel();
+    if (opening) playing = !motion.matches;
+    updatePlayback();
+    assembly.classList.toggle("feature-open", opening);
+    button.setAttribute("aria-expanded", String(opening));
+    button.textContent = opening ? "기능 닫기" : "기능 더보기";
+    if (opening) preparePreviews();
+    selectFeature(opening ? 0 : -1);
+    if (opening) {
+      heading.focus({ preventScroll: true });
+      stage.scrollIntoView({ block: "nearest", behavior: motion.matches ? "instant" : "smooth" });
+    }
+  });
+  playback.addEventListener("click", () => {
+    playing = !playing;
+    lastTick = null;
+    updatePlayback();
+    schedule();
+  });
+  previousArrow.addEventListener("click", () => {
+    if (activeFeature > 0) slideTo(activeFeature - 1, -1);
+  });
+  nextArrow.addEventListener("click", () => {
+    if (activeFeature < features.length - 1) slideTo(activeFeature + 1, 1);
+  });
+  pages.forEach((page, i) => page.addEventListener("click", () => slideTo(i, i > activeFeature ? 1 : -1)));
+  controls.addEventListener("keydown", event => {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    const direction = event.key === "ArrowRight" ? 1 : -1;
+    const index = activeFeature + direction;
+    if (index < 0 || index >= pages.length) return;
+    pages[index].focus();
+    slideTo(index, direction);
+  });
+  schedule();
+}
+
+function startAiWork() {
+  const setup = aiStage.querySelector(".assembly-setup");
+  const fallbackProcesses = [...aiStage.querySelectorAll(".ai-work-fallback .ai-process")];
+  const screen = setup.querySelector(".work-screen");
+  const canvas = setup.querySelector("canvas");
+  const status = setup.querySelector(".ai-work-status");
+  const header = document.querySelector("body > header");
+  const dock = document.querySelector("body > .dock");
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setClearColor(0, 0);
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const shot = build("ai-assembly", renderer);
+  const duration = AI_ZOOM_END + 5;
+  const phaseTimes = [[2.55, 5.25], [1.95, 4.82]];
+  const playbackRate = .8;
+  let visible = false, started = false, elapsed = 0, frame = 0, lastTick = null;
+  let lastSceneTime = -1;
+  let visibilityObserver;
+  let zoom = { x: 0, y: 0, scale: 1 };
+
+  const sourceWindows = [...assembly.querySelectorAll(".assembly-slide .work-window")];
+  const aiWindows = placements[2].map((region, i) => {
+    const copy = sourceWindows[i].cloneNode(true);
+    if (i === 0) {
+      copy.classList.remove("work-notion");
+      copy.classList.add("work-code");
+      copy.querySelector(".work-caption").textContent = "VS Code";
+    }
+    copy.hidden = false;
+    ["col", "row", "cols", "rows"].forEach((name, j) => copy.style.setProperty(`--${name}`, region[j]));
+    copy.style.setProperty("--window-edge", `#${placementColors[i].getHexString()}`);
+    const aiWindow = fallbackProcesses[i].cloneNode(true);
+    aiWindow.classList.add("ai-work-window");
+    copy.appendChild(aiWindow);
+    screen.appendChild(copy);
+    return { panel: aiWindow, steps: [...aiWindow.querySelectorAll(".ai-process-step")], output: aiWindow.querySelector(".ai-process-output"), activeStep: -1 };
+  });
+
+  function render(forceScene = false) {
+    const push = seg(elapsed, AI_ZOOM_START, AI_ZOOM_END);
+    aiWindows.forEach((process, i) => {
+      const { panel, steps } = process;
+      const start = AI_TAP_STARTS[i] + AI_WINDOW_DELAY;
+      const opening = seg(elapsed, start, start + .6);
+      panel.style.opacity = opening;
+      panel.style.transform = `translateY(${6 * (1 - opening)}%) scale(${.87 + .13 * opening})`;
+      const time = Math.max(0, elapsed - start);
+      panel.style.setProperty("--process-progress", Math.min(.9, .12 + time * .095));
+      const activeStep = phaseTimes[i].filter(threshold => time >= threshold).length;
+      if (activeStep !== process.activeStep) {
+        process.activeStep = activeStep;
+        steps.forEach((step, j) => {
+          step.dataset.state = j < activeStep ? "done" : j === activeStep ? "running" : "pending";
+          step.querySelector("small").textContent = j < activeStep ? "완료" : j === activeStep ? "진행 중" : "대기";
+        });
+        process.output.textContent = steps[activeStep].dataset.output;
+      }
+    });
+    const sceneTime = Math.min(elapsed, AI_ZOOM_END);
+    if (!forceScene && sceneTime === lastSceneTime) return;
+    lastSceneTime = sceneTime;
+    const statusStart = AI_TAP_STARTS[0] + AI_STATUS_DELAY;
+    status.style.opacity = seg(elapsed, statusStart, statusStart + .22) * (1 - push);
+    setup.style.setProperty("--monitor-crop", `${49.5 - 6.65 * seg(elapsed, AI_ZOOM_END - .62, AI_ZOOM_END)}%`);
+    setup.style.transform = `translate(${zoom.x * push}px, ${zoom.y * push}px) scale(${1 + (zoom.scale - 1) * push})`;
+    shot.update(sceneTime);
+    renderer.render(shot.scene, shot.camera);
+  }
+
+  function resize() {
+    const { clientWidth: width, clientHeight: height } = canvas;
+    if (!width || !height) return;
+    setup.style.transform = "none";
+    const sceneBounds = setup.getBoundingClientRect();
+    const screenBounds = screen.getBoundingClientRect();
+    const stageBounds = aiStage.getBoundingClientRect();
+    const scale = Math.min(stageBounds.width * .94 / screenBounds.width, stageBounds.height * .9 / screenBounds.height);
+    zoom = {
+      scale,
+      x: stageBounds.left + stageBounds.width / 2 - sceneBounds.left - scale * (screenBounds.left + screenBounds.width / 2 - sceneBounds.left),
+      y: stageBounds.top + stageBounds.height / 2 - sceneBounds.top - scale * (screenBounds.top + screenBounds.height / 2 - sceneBounds.top),
+    };
+    renderer.setSize(width, height, false);
+    shot.camera.aspect = width / height;
+    shot.camera.zoom = Math.min(1.12, Math.max(.49, shot.camera.aspect * .87));
+    shot.camera.updateProjectionMatrix();
+    render(true);
+    schedule();
+  }
+
+  function schedule() {
+    if (!frame && started && visible && !document.hidden && !motion.matches && elapsed < duration) frame = requestAnimationFrame(tick);
+  }
+
+  function tick(now) {
+    frame = 0;
+    if (!visible || document.hidden || motion.matches) return;
+    if (lastTick !== null) elapsed = Math.min(duration, elapsed + playbackRate * Math.min(.064, (now - lastTick) / 1000));
+    lastTick = now;
+    render();
+    schedule();
+  }
+
+  function observeVisibility() {
+    const top = header.offsetHeight, bottom = dock.offsetHeight;
+    aiStage.style.setProperty("--ai-work-reserved", `${top + bottom + 2}px`);
+    visibilityObserver?.disconnect();
+    visible = false;
+    visibilityObserver = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      started ||= entry.intersectionRatio >= 1;
+      updatePlayback();
+    }, { rootMargin: `-${top}px 0px -${bottom}px`, threshold: [0, 1] });
+    visibilityObserver.observe(aiStage);
+  }
+
+  new ResizeObserver(resize).observe(canvas);
+  const bars = new ResizeObserver(observeVisibility);
+  bars.observe(header);
+  bars.observe(dock);
+  function updatePlayback() {
+    aiStage.classList.toggle("is-active", started && visible && !document.hidden && !motion.matches);
+    lastTick = null;
+    schedule();
+  }
+
+  document.addEventListener("visibilitychange", updatePlayback);
+  motion.addEventListener("change", updatePlayback);
+  setup.hidden = false;
+  aiStage.classList.add("is-ready");
+  resize();
+}
+
+if (aiStage && assembly) {
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    observer.disconnect();
+    try { startAiWork(); } catch { /* Keep the static AI screenshot available without WebGL. */ }
+  }, { rootMargin: "250px 0px" });
+  observer.observe(aiStage);
+}
+if (assembly) {
+  try { startAssembly(); } catch { assemblyFailed(); }
+}
+
+const canvas = box.querySelector("canvas");
+const nav = document.getElementById("productNav");
+const buttons = SHOTS.map(({ title }) => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = title;
+  button.setAttribute("aria-controls", box.id);
+  nav.appendChild(button);
+  return button;
+});
+const motion = matchMedia("(prefers-reduced-motion: reduce)");
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+renderer.setClearColor(0, 0);
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+const scenes = SHOTS.map(shot => build(shot.id, renderer));
+scenes.forEach(shot => shot.scene.userData.theme(true));
+
+let active = 0, elapsed = 0, seen = false, frame = 0, last = null, playing = true;
+
+function render() {
+  const shot = scenes[active];
+  const progress = elapsed / SHOTS[active].dur;
+  buttons[active].style.setProperty("--product-progress", motion.matches ? "0%" : `${progress * 100}%`);
+  shot.update(motion.matches ? .43 : progress);
+  renderer.render(shot.scene, shot.camera);
+}
+
+function select(index) {
+  active = index;
+  elapsed = 0;
+  last = null;
+  updateButtons();
+  canvas.setAttribute("aria-label", `${SHOTS[index].title} 3D 모델`);
+  render();
+}
+
+function tick(now) {
+  frame = 0;
+  if (!playing || !seen || document.hidden || motion.matches) return;
+  if (last !== null) elapsed += Math.min(.08, (now - last) / 1000);
+  last = now;
+  if (elapsed >= SHOTS[active].dur) select((active + 1) % SHOTS.length);
+  else render();
+  schedule();
+}
+
+function schedule() {
+  if (!frame && playing && seen && !document.hidden && !motion.matches) frame = requestAnimationFrame(tick);
+}
+
+function updateButtons() {
+  buttons.forEach((button, index) => {
+    const selected = index === active;
+    button.setAttribute("aria-pressed", String(selected));
+    if (selected && !motion.matches) {
+      const action = playing ? "일시정지" : "재생 계속";
+      button.setAttribute("aria-label", `${SHOTS[index].title} ${action}`);
+    } else {
+      button.removeAttribute("aria-label");
+    }
+  });
+}
+
+new ResizeObserver(() => {
+  const { clientWidth: width, clientHeight: height } = box;
+  if (!width || !height) return;
+  renderer.setSize(width, height, false);
+  for (const shot of scenes) {
+    shot.camera.aspect = width / height;
+    shot.camera.zoom = Math.min(.84, shot.camera.aspect * .64);
+    shot.camera.updateProjectionMatrix();
+  }
+  render();
+}).observe(box);
+buttons.forEach((button, index) => button.addEventListener("click", () => {
+  if (index !== active) {
+    select(index);
+  } else if (!motion.matches) {
+    playing = !playing;
+    last = null;
+    updateButtons();
+    schedule();
+  }
+}));
+nav.addEventListener("keydown", event => {
+  const focusedIndex = buttons.indexOf(event.target);
+  if (focusedIndex < 0) return;
+  if (!["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(event.key)) return;
+  event.preventDefault();
+  const step = event.key === "ArrowUp" || event.key === "ArrowLeft" ? -1 : 1;
+  const index = (focusedIndex + step + buttons.length) % buttons.length;
+  buttons[index].focus();
+  select(index);
+});
+new IntersectionObserver(entries => {
+  seen = entries.some(entry => entry.isIntersecting);
+  last = null;
+  schedule();
+}).observe(box);
+document.addEventListener("visibilitychange", () => { last = null; schedule(); });
+motion.addEventListener("change", () => { last = null; updateButtons(); render(); schedule(); });
+select(0);
+box.classList.add("ready");
 }
 })();

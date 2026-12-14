@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/cube-face.gif" width="120" alt="CUBE SPACE 큐브 표정" />
+<img src="assets/readme-cube-face.gif" width="120" alt="CUBE SPACE 큐브 표정" />
 
 # CubeSpace-LandingPage
 
@@ -24,8 +24,7 @@
 | 첫 화면    | 큐브를 옮기면 모니터의 창이 다시 나뉘는 움직이는 그림           |
 | `#why`     | 창 정리가 번거로운 이유와 CUBE SPACE의 답                       |
 | `#demo`    | 시연 영상(YouTube)                                              |
-| `#try`     | 직접 해보기: 큐브를 끌어 옮기면 창 그림이 따라 나뉜다           |
-| `#how`     | 옮기기 · 두드리기 · 돌리기 · 들기 등 큐브 사용법                |
+| `#how`     | 큐브 배치와 창 조작을 보여 주는 3D 기능 데모                      |
 | `#faces`   | 큐브 LED 표정                                                   |
 | `#app`     | PC 앱 화면과 기능                                               |
 | `#inside`  | 하드웨어 수치와 부품                                            |
@@ -40,7 +39,6 @@
 | 페이지에서                | 원본                                                                                                        |
 | ------------------------- | ----------------------------------------------------------------------------------------------------------- |
 | 첫 화면의 창 나누기       | [CubeSpace-Application](https://github.com/CubeSpace-Inha/CubeSpace-Application) `packages/protocol/src/split.ts` |
-| 해보기(`#try`)의 창 나누기 | [CubeSpace-LayoutSimulator](https://github.com/CubeSpace-Inha/CubeSpace-LayoutSimulator) `PadForm.cs` `ComputeGrid` |
 | 큐브 표정 · 색            | [CubeSpace-Firmware](https://github.com/CubeSpace-Inha/CubeSpace-Firmware) `host_test/look_expected.h` · `test_look.cpp` |
 | 색 · 글꼴                 | Application `tokens.css`, [Pretendard](https://github.com/orioncactus/pretendard)(CDN)                      |
 | `assets/app/*.jpg`         | 앱 화면 캡처(지금 · 프리셋 · AI 창 · 설정, 밝은 판 · 어두운 판)                                       |
