@@ -401,8 +401,9 @@
     .work-scroll { background: #08090c; color: #f4f5fa; }
     .work-scroll-ready { height: 320svh; }
     .work-stage { position: sticky; top: 0; display: grid; place-items: center; min-height: 100svh; overflow: hidden; isolation: isolate;
+      --work-space-width: min(94vw, 1040px, 135svh);
       background: radial-gradient(ellipse at 50% 43%, #151a29 0%, #0b0d14 36%, #08090c 72%); }
-    .work-space { position: relative; display: grid; place-items: center; width: min(94vw, 1040px, 135svh); aspect-ratio: 3/2; perspective: 1000px; container-type: inline-size; }
+    .work-space { position: relative; display: grid; place-items: center; width: var(--work-space-width); aspect-ratio: 3/2; perspective: 1000px; container-type: inline-size; }
     .work-monitor { position: absolute; inset: 0; transform-origin: 50% 30.015%; }
     .work-desk, .work-monitor-photo { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
     /* 두 레이어는 같은 사진을 사용한다. 책상이 어두워져도 모니터 위치와 재질이 이어진다. */
@@ -480,6 +481,11 @@
     #workTitle { font-size: clamp(25px, 4.5vw, 56px); line-height: 1.08; letter-spacing: -.045em; text-wrap: balance; }
     .work-ending p { margin: .65em 0 0; color: #e5e7f0; font-size: clamp(13px, 1.7vw, 20px); text-wrap: balance; }
     .work-scroll-ready .work-ending { opacity: 0; }
+    @media (max-width: 767px) {
+      /* Keep the text close to the monitor's initial top and final stand. */
+      .work-scroll-ready .work-question { top: auto; bottom: calc(50% + var(--work-space-width) * .147 + 24px); }
+      .work-scroll-ready .work-ending { top: calc(44% + var(--work-space-width) * .22 + 24px); bottom: auto; }
+    }
     .work-story, .closing-section { background: #08090c; }
     .work-story { color: #f4f5fa; }
     .closing-section { --page: #08090c; --ink: #f4f5fa; --muted: #c5c9d6; --faint: #a7adbd;
@@ -536,8 +542,6 @@
       }
     }
     @keyframes ai-process-pulse { to { opacity: .32; } }
-    .ai-work-status { position: absolute; z-index: 1; left: 50%; top: 86%; transform: translateX(-50%); opacity: 0;
-      padding: 4px 12px; border-radius: 999px; background: #202d39; color: #e3f8fc; font-size: clamp(11px, 1.3vw, 14px); }
     .ai-workflow figcaption { margin-top: 14px; color: var(--muted); font-size: 14px; }
     .ai-comparison { margin-top: clamp(16px, calc(6vw - 20px), 44px); padding-top: 44px; border-top: 1px solid var(--line); }
     .ai-comparison h3 { font-size: clamp(21px, 2.4vw, 28px); }
@@ -564,10 +568,11 @@
       #look .head h2 { font-size: min(27px, 5.8vw); }
     }
     .assembly-intro { margin: .65em auto 0; color: #c5c9d6; font-size: clamp(14px, 1.7vw, 20px); text-wrap: balance; }
+    .assembly-scroll { --assembly-setup-width: min(94vw, 1040px, 125svh); }
     .assembly-scroll.ready { height: 250svh; }
     .assembly-stage { position: sticky; top: 52px; display: grid; place-items: center; height: calc(100svh - 52px);
       background: radial-gradient(ellipse at 50% 48%, #172032, #08090c 68%); overflow: hidden; }
-    .assembly-setup { position: relative; width: min(94vw, 1040px, 125svh); aspect-ratio: 3/2; }
+    .assembly-setup { position: relative; width: var(--assembly-setup-width, min(94vw, 1040px, 125svh)); aspect-ratio: 3/2; }
     .assembly-platform { position: absolute; left: 9%; top: 52%; width: 82%; height: 31%;
       clip-path: polygon(9% 0, 91% 0, 100% 100%, 0 100%);
       background: linear-gradient(114deg, transparent 13%, #eff6ff08 36%, #eff6ff0c 42%, transparent 59%); }
@@ -648,6 +653,14 @@
     .assembly-carousel-toggle { width: 44px; height: 44px; border-radius: 50%; font-size: 14px; }
     .assembly-more { position: relative; z-index: 5; display: flex; width: fit-content; margin: clamp(-58px, -5vw, -34px) auto clamp(36px, 7vw, 90px); }
     .assembly-scroll.feature-open + .assembly-more { margin-top: 12px; }
+    @media (max-width: 767px) {
+      .assembly-heading { padding-bottom: 8px; }
+      .assembly-scroll { --assembly-intro-height: min(calc(100svh - 52px), calc(var(--assembly-setup-width) * 2 / 3 + 24px)); }
+      .assembly-scroll:not(.feature-open, .failed) .assembly-stage { height: var(--assembly-intro-height); }
+    }
+    @media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+      .assembly-scroll.ready:not(.feature-open) { height: calc(150svh + var(--assembly-intro-height)); }
+    }
     @media (max-width: 720px) {
       .assembly-scroll.feature-open .assembly-stage { --card-width: 82vw; --card-gap: 8px; }
     }
@@ -1010,7 +1023,6 @@
                 <div class="work-screen"></div>
               </div>
               <canvas></canvas>
-              <span class="ai-work-status">작업 중</span>
             </div>
           </div>
           <figcaption>왼쪽과 오른쪽 큐브에서 서로 다른 AI 작업을 실행하는 예시입니다.</figcaption>

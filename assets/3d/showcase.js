@@ -715,7 +715,6 @@ function startAiWork() {
   const fallbackProcesses = [...aiStage.querySelectorAll(".ai-work-fallback .ai-process")];
   const screen = setup.querySelector(".work-screen");
   const canvas = setup.querySelector("canvas");
-  const status = setup.querySelector(".ai-work-status");
   const header = document.querySelector("body > header");
   const dock = document.querySelector("body > .dock");
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -772,8 +771,6 @@ function startAiWork() {
     const sceneTime = Math.min(elapsed, AI_ZOOM_END);
     if (!forceScene && sceneTime === lastSceneTime) return;
     lastSceneTime = sceneTime;
-    const statusStart = AI_TAP_STARTS[0] + AI_STATUS_DELAY;
-    status.style.opacity = seg(elapsed, statusStart, statusStart + .22) * (1 - push);
     setup.style.setProperty("--monitor-crop", `${49.5 - 6.65 * seg(elapsed, AI_ZOOM_END - .62, AI_ZOOM_END)}%`);
     setup.style.transform = `translate(${zoom.x * push}px, ${zoom.y * push}px) scale(${1 + (zoom.scale - 1) * push})`;
     shot.update(sceneTime);
