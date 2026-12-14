@@ -317,7 +317,7 @@
     footer .wrap { display: flex; flex-direction: column; gap: 6px; }
     footer a { color: var(--muted); text-decoration: none; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; }
     @media (max-width: 767px) {
-      footer { padding-bottom: calc(100px + env(safe-area-inset-bottom)); }
+      footer { padding-block: 18px calc(88px + env(safe-area-inset-bottom)); }
     }
 
     /* 휴대폰 아래 고정 단추 */
@@ -345,6 +345,7 @@
     .monitor, .vwrap, .shotwrap { position: relative; }
     .vwrap, .shotwrap { margin-top: 56px; }
     .perch { position: absolute; top: 0; right: 7%; z-index: 3; transform: translateY(-84%); line-height: 0; }
+    .perch .cubie { --s: var(--perch-size, 64px); }
     /* 말풍선과 함께 서 있는 큐브 */
     .say { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
     .bubble { position: relative; padding: 8px 14px; border-radius: 16px; background: var(--tile); font-size: 14px; font-weight: 600; line-height: 1.4; box-shadow: 0 6px 18px -10px rgba(0,0,0,.35); }
@@ -484,7 +485,7 @@
     @media (max-width: 767px) {
       /* Keep the text close to the monitor's initial top and final stand. */
       .work-scroll-ready .work-question { top: auto; bottom: calc(50% + var(--work-space-width) * .147 + 24px); }
-      .work-scroll-ready .work-ending { top: calc(44% + var(--work-space-width) * .22 + 24px); bottom: auto; }
+      .work-scroll-ready .work-ending { top: calc(50% - 6svh + var(--work-space-width) * .22 + 24px); bottom: auto; }
     }
     .work-story, .closing-section { background: #08090c; }
     .work-story { color: #f4f5fa; }
@@ -558,6 +559,36 @@
     .work-problems .head { max-width: none; }
     .work-problems .pains li { border: 1px solid #ffffff10; }
     .work-problems .bubble { color: #f4f5fa; }
+    @media (max-width: 767px) {
+      .hero { padding-block: 24px 12px; }
+      .family, .head { margin-bottom: 20px; }
+      .lead { margin-top: 8px; }
+      .hero .lead { margin-top: 12px; }
+      .hero .cta { margin-top: 18px; }
+      .made { margin-top: 10px; }
+      .band { padding-block: 26px; }
+      .work-problems { padding-block: 20px 24px; }
+      .pains li, .node { padding: 16px; }
+      .say { margin-bottom: 12px; }
+      .vwrap, .shotwrap { margin-top: 34px; --perch-size: 38px; }
+      .seg { margin-bottom: 12px; }
+      .cap { margin-top: 12px; }
+      #faces .head, #ai-work .head { margin-bottom: 24px; }
+      .faces { row-gap: 18px; }
+      .led8 { margin-bottom: 10px; }
+      #ai-work .wrap { padding-top: 16px; }
+      .ai-comparison { margin-top: 16px; padding-top: 20px; }
+      .ai-comparison dl { margin-top: 14px; row-gap: 12px; }
+      #inside, #team { padding-top: 22px; }
+      .people { margin-block: 20px 24px; gap: 16px 12px; }
+      .person { gap: 8px; }
+      .person img { width: clamp(72px, 21vw, 92px); height: auto; aspect-ratio: 1; }
+    }
+    @media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+      .work-scroll { --work-stage-height: min(100svh, calc(min(94vw, 135svh) * 2 / 3 + 126px)); }
+      .work-scroll-ready { height: calc(var(--work-stage-height) + 128svh); }
+      .work-stage { top: 52px; min-height: var(--work-stage-height); }
+    }
 
     .assembly { display: flow-root; text-align: center; }
     .assembly-heading { padding: clamp(26px, 5vw, 70px) 0 clamp(20px, 4vw, 48px); }
@@ -654,17 +685,22 @@
     .assembly-more { position: relative; z-index: 5; display: flex; width: fit-content; margin: clamp(-58px, -5vw, -34px) auto clamp(36px, 7vw, 90px); }
     .assembly-scroll.feature-open + .assembly-more { margin-top: 12px; }
     @media (max-width: 767px) {
-      .assembly-heading { padding-bottom: 8px; }
+      .assembly-heading { padding-block: 18px 8px; }
       .assembly-scroll { --assembly-intro-height: min(calc(100svh - 52px), calc(var(--assembly-setup-width) * 2 / 3 + 24px)); }
       .assembly-scroll:not(.feature-open, .failed) .assembly-stage { height: var(--assembly-intro-height); }
+      .assembly-more { margin-bottom: 24px; }
+      .assembly-scroll.ready.feature-open { height: auto; }
+      .assembly-scroll.feature-open .assembly-stage { --card-bottom: 76px; --feature-copy-height: auto;
+        height: min(calc(100svh - 52px), calc(var(--card-width) * .6 + 226px)); }
+      .assembly-scroll.feature-open .assembly-slide, .assembly-scroll.feature-open .assembly-preview:not([hidden]) { padding-block: 16px; }
     }
     @media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
-      .assembly-scroll.ready:not(.feature-open) { height: calc(150svh + var(--assembly-intro-height)); }
+      .assembly-scroll.ready:not(.feature-open) { height: calc(125svh + var(--assembly-intro-height)); }
     }
     @media (max-width: 720px) {
       .assembly-scroll.feature-open .assembly-stage { --card-width: 82vw; --card-gap: 8px; }
     }
-    @media (prefers-reduced-motion: reduce) {
+    @media (min-width: 768px) and (prefers-reduced-motion: reduce) {
       .assembly-scroll.feature-open .assembly-stage { height: calc(100svh - 52px); }
     }
     .assembly-scroll.failed .assembly-setup { display: none; }
@@ -685,6 +721,9 @@
       .work-monitor { opacity: 1 !important; transform: translateY(13.32cqw) scale(1.5) !important; }
       .work-window, .work-question, .work-ending { opacity: 1 !important; transform: none !important; }
       .work-question, .work-ending { position: static; }
+    }
+    @media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+      .work-stage { padding-block: 24px; }
     }
 
   </style>
@@ -910,7 +949,7 @@
             <p class="lead">패드 위 큐브의 움직임에 따라 실제 PC 화면의 창이 바로 반응하는 모습을 확인해 보세요.</p>
           </div>
           <div class="vwrap">
-          <span class="perch" aria-hidden="true"><span class="cubie" data-c="P" style="--s:64px"></span></span>
+          <span class="perch" aria-hidden="true"><span class="cubie" data-c="P"></span></span>
           <div class="video" id="video">
             <div class="soon">
               <img src="assets/cube-face.gif" alt="" />
@@ -958,7 +997,7 @@
             data-cap="<b>설정</b>에서는 창을 넘기는 간격, 놓아서 묶기, 큐브를 들었을 때 최소화할지 닫을지,<br>창이 2 · 3 · 4개일 때 나누는 모양을 정합니다.">설정</button>
         </div>
         <div class="shotwrap">
-        <span class="perch" aria-hidden="true"><span class="cubie" data-c="b" style="--s:64px; --r:-6deg"></span></span>
+        <span class="perch" aria-hidden="true"><span class="cubie" data-c="b" style="--r:-6deg"></span></span>
         <div class="shot"><img id="appShot" src="assets/app/home-light.jpg" alt="CUBE SPACE 앱 홈 화면" width="2880" height="1600" /></div>
         </div>
         <p class="cap" id="appCap" aria-live="polite"></p>
