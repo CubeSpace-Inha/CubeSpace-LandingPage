@@ -23,14 +23,11 @@
 | ---------- | --------------------------------------------------------------- |
 | 첫 화면    | 큐브를 옮기면 모니터의 창이 다시 나뉘는 움직이는 그림           |
 | `#why`     | 창 정리가 번거로운 이유와 CUBE SPACE의 답                       |
-| `#demo`    | 시연 영상(YouTube)                                              |
 | `#how`     | 큐브 배치와 창 조작을 보여 주는 3D 기능 데모                      |
 | `#faces`   | 큐브 LED 표정                                                   |
 | `#app`     | PC 앱 화면과 기능                                               |
 | `#inside`  | 하드웨어 수치와 부품                                            |
 | `#team`    | 레포 링크                                                       |
-
-휴대폰에서는 화면 아래에 "시연 영상 · 해보기" 버튼이 늘 떠 있다.
 
 ## 🔗 다른 레포에서 가져온 것
 
@@ -58,17 +55,7 @@ CubeSpace-LandingPage/
 python3 -m http.server 8000
 ```
 
-브라우저에서 http://localhost:8000 을 연다. `index.html`을 바로 열어도 되지만, YouTube 영상은 `file://`에서 막힐 수 있다.
-
-## 🎬 시연 영상 바꾸기
-
-`index.html`의 `YOUTUBE_ID`를 영상 ID로 바꾼다. 영상 주소 `https://youtu.be/XXXXXXXXXXX`에서 `XXXXXXXXXXX` 부분이다.
-
-```js
-const YOUTUBE_ID = "XXXXXXXXXXX";
-```
-
-`""`로 비우면 영상 자리에 "시연 영상 준비 중"이 보인다.
+브라우저에서 http://localhost:8000 을 연다. `index.html`을 바로 열어도 된다.
 
 ## ☁️ 배포
 

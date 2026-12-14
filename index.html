@@ -103,8 +103,7 @@
     .hero { padding: 48px 0 56px; text-align: center; --ink: #f4f5fa; --muted: #c5c9d6; --faint: #a7adbd; color: var(--ink); }
     h1 { font-size: 40px; line-height: 1.1; letter-spacing: -0.035em; font-weight: 700; }
     .hero .lead { max-width: 620px; margin: 16px auto 0; text-wrap: balance; }
-    .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 26px; }
-    .made { margin-top: 14px; color: var(--faint); font-size: 13px; }
+    .made { margin-top: 26px; color: var(--faint); font-size: 13px; }
     .hero .desk { max-width: 1000px; margin: 72px auto 0; }
 
     /* 책상: 모니터 + 패드(그리는 코드는 아래 스크립트가 만든다) */
@@ -193,15 +192,11 @@
     .answer b { display: block; color: var(--ink); font-size: 17px; }
     .answer p span { display: block; margin-top: 2px; }
 
-    /* 영상 */
-    #demo, #faces { --muted: #c5c9d6; }
+    /* 큐브 표정 */
+    #faces { --muted: #c5c9d6; }
     #faces { padding-top: clamp(24px, 3.8vw, 48px); }
-    #demo .head, #faces .head { max-width: 760px; margin-inline: auto; text-align: center; }
+    #faces .head { max-width: 760px; margin-inline: auto; text-align: center; }
     #faces .head { margin-bottom: clamp(48px, 5vw, 72px); }
-    .video { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 18px; background: var(--hw); box-shadow: 0 0 0 1px var(--hw-rim), var(--deep); }
-    .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-    .video .soon { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; gap: 10px; color: rgba(255,255,255,.7); }
-    .video .soon img { width: 64px; margin: 0 auto; }
 
     /* 직접 해보기 */
     .play { display: grid; gap: 28px; }
@@ -321,10 +316,6 @@
     }
 
     /* 휴대폰 아래 고정 단추 */
-    .dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: flex; gap: 10px; padding: 10px var(--gut) calc(10px + env(safe-area-inset-bottom));
-      background: rgba(8, 9, 12, .88); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-top: 1px solid #303037; }
-    .dock a { flex: 1; }
-    .dock a.ghost { flex: 0 0 auto; }
 
     /* 큐브 캐릭터: 실제 큐브처럼 검정 몸에 8×8 LED. 눈 그림은 펌웨어(cube_fw/eyes.h)의 눈과 같다. 눈은 마우스를 따라보고, 누르면 하트 눈으로 뛴다 */
     .cubie { --s: 56px; display: inline-grid; flex: none; grid-template-columns: repeat(8, 1fr); gap: calc(var(--s) * .035); width: var(--s); height: var(--s); padding: calc(var(--s) * .12); border-radius: 24%; background: #16181c; vertical-align: middle;
@@ -342,8 +333,8 @@
     .family .cubie:nth-child(2) { --s: 88px; animation-delay: -1.1s; }
     .family .cubie:nth-child(3) { --r: 8deg; animation-delay: -2s; }
     /* 모니터 · 영상 · 앱 화면 위에 걸터앉은 큐브 */
-    .monitor, .vwrap, .shotwrap { position: relative; }
-    .vwrap, .shotwrap { margin-top: 56px; }
+    .monitor, .shotwrap { position: relative; }
+    .shotwrap { margin-top: 56px; }
     .perch { position: absolute; top: 0; right: 7%; z-index: 3; transform: translateY(-84%); line-height: 0; }
     .perch .cubie { --s: var(--perch-size, 64px); }
     /* 말풍선과 함께 서 있는 큐브 */
@@ -355,7 +346,6 @@
     @media (min-width: 768px) {
       :root { --gut: 32px; }
       body { font-size: 17px; }
-      .dock { display: none; }
       .band { padding: 96px 0; }
       h2 { font-size: 40px; }
       .lead { font-size: 19px; }
@@ -564,13 +554,12 @@
       .family, .head { margin-bottom: 20px; }
       .lead { margin-top: 8px; }
       .hero .lead { margin-top: 12px; }
-      .hero .cta { margin-top: 18px; }
-      .made { margin-top: 10px; }
+      .made { margin-top: 18px; }
       .band { padding-block: 26px; }
       .work-problems { padding-block: 20px 24px; }
       .pains li, .node { padding: 16px; }
       .say { margin-bottom: 12px; }
-      .vwrap, .shotwrap { margin-top: 34px; --perch-size: 38px; }
+      .shotwrap { margin-top: 34px; --perch-size: 38px; }
       .seg { margin-bottom: 12px; }
       .cap { margin-top: 12px; }
       #faces .head, #ai-work .head { margin-bottom: 24px; }
@@ -591,7 +580,7 @@
     .assembly { display: flow-root; text-align: center; }
     .assembly-heading { padding: clamp(26px, 5vw, 70px) 0 clamp(20px, 4vw, 48px); }
     .assembly:has(.feature-open) { background: #1d1d1f; }
-    .assembly h2, #look .head h2, #demo .head h2 { font-size: clamp(27px, 4.4vw, 58px); line-height: 1.12; letter-spacing: -.045em; text-wrap: balance; }
+    .assembly h2, #look .head h2 { font-size: clamp(27px, 4.4vw, 58px); line-height: 1.12; letter-spacing: -.045em; text-wrap: balance; }
     #look .head h2 { white-space: nowrap; }
     @media (max-width: 450px) {
       #look .head h2 { font-size: min(27px, 5.8vw); }
@@ -724,14 +713,13 @@
   </style>
 </head>
 <body>
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="ghp" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/><path id="play" d="M4 2.5v11l9-5.5z"/></defs></svg>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="ghp" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></defs></svg>
 
   <header>
     <div class="wrap">
       <a class="brand" href="#"><img src="assets/readme-cube-face.gif" alt="" />CUBE SPACE</a>
       <nav aria-label="페이지">
         <a href="#how">사용법</a>
-        <a href="#demo">시연 영상</a>
         <a href="#app">앱</a>
         <a href="#team">팀</a>
       </nav>
@@ -746,9 +734,6 @@
         <div class="family" aria-hidden="true"><span class="cubie" data-c="Y"></span><span class="cubie" data-c="G"></span><span class="cubie" data-c="T"></span></div>
         <h1>큐브로 만드는<br />나만의 작업 공간.</h1>
         <p class="lead">큐브에 자주 쓰는 창과 AI 프리셋을 담아 보세요.<br />패드 위에 큐브를 놓고 옮기며 내 방식대로 작업 공간을 구성할 수 있어요.</p>
-        <div class="cta">
-          <a class="btn primary" href="#demo"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><use href="#play"/></svg>시연 영상 보기</a>
-        </div>
         <p class="made">인하대학교 CubeSpace 팀</p>
       </div>
 
@@ -936,25 +921,6 @@
         </div>
       </section>
 
-      <!-- 영상 -->
-      <section id="demo" class="band">
-        <div class="wrap">
-          <div class="head">
-            <h2>상상이 아닌, 눈앞의 현실.</h2>
-            <p class="lead">패드 위 큐브의 움직임에 따라 실제 PC 화면의 창이 바로 반응하는 모습을 확인해 보세요.</p>
-          </div>
-          <div class="vwrap">
-          <span class="perch" aria-hidden="true"><span class="cubie" data-c="P"></span></span>
-          <div class="video" id="video">
-            <div class="soon">
-              <img src="assets/cube-face.gif" alt="" />
-              <strong>시연 영상 준비 중</strong>
-              <span>곧 공개됩니다</span>
-            </div>
-          </div>
-          </div>
-        </div>
-      </section>
       <!-- 큐브 표정 -->
       <section id="faces" class="band">
         <div class="wrap">
@@ -1148,10 +1114,6 @@
       </div>
     </section>
   </main>
-
-  <div class="dock">
-    <a class="btn primary" href="#demo"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><use href="#play"/></svg>시연 영상</a>
-  </div>
 
   <footer class="closing-section">
     <div class="wrap">
