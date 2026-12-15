@@ -485,7 +485,8 @@
     #inside, #team { padding-top: clamp(24px, 3.5vw, 44px); }
     #ai-work { padding-top: 0; }
     #ai-work .wrap { padding-top: clamp(32px, 5vw, 64px); }
-    #ai-work .head { max-width: 800px; margin-bottom: clamp(48px, 5vw, 72px); }
+    #ai-work .head { max-width: 800px; margin-bottom: clamp(16px, 2vw, 24px); }
+    .ai-work-notice { margin: 0 0 clamp(28px, 4vw, 56px); color: var(--muted); font-size: 14px; text-align: center; }
     #ai-work h2 { font-size: clamp(32px, 4.4vw, 54px); line-height: 1.12; }
     .ai-workflow { margin: 0; }
     .ai-work-stage { position: relative; display: grid; place-items: center; aspect-ratio: 18 / 11; overflow: hidden;
@@ -562,7 +563,7 @@
       .shotwrap { margin-top: 34px; --perch-size: 38px; }
       .seg { margin-bottom: 12px; }
       .cap { margin-top: 12px; }
-      #faces .head, #ai-work .head { margin-bottom: 24px; }
+      #faces .head { margin-bottom: 24px; }
       .faces { row-gap: 18px; }
       .led8 { margin-bottom: 10px; }
       #ai-work .wrap { padding-top: 16px; }
@@ -986,6 +987,7 @@
           <h2 id="aiWorkTitle">창을 담던 큐브에, 이제 AI 작업까지.</h2>
           <p class="lead">자주 쓰는 AI 프리셋을 큐브에 담아 보세요.<br>패드 위 큐브를 두 번 두드리면 AI 창이 열리고, 작업 중에는 큐브 둘레의 LED가 돌아갑니다.</p>
         </div>
+        <p class="ai-work-notice">아래에 애니메이션이 재생됩니다.</p>
         <figure class="ai-workflow">
           <div class="ai-work-stage">
             <div class="ai-work-fallback">

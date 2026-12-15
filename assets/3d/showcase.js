@@ -812,7 +812,7 @@ function startAiWork() {
   }
 
   function observeVisibility() {
-    const top = header.offsetHeight, bottom = dock.offsetHeight;
+    const top = header.offsetHeight, bottom = dock?.offsetHeight ?? 0;
     aiStage.style.setProperty("--ai-work-reserved", `${top + bottom + 2}px`);
     visibilityObserver?.disconnect();
     visible = false;
@@ -827,7 +827,7 @@ function startAiWork() {
   new ResizeObserver(resize).observe(canvas);
   const bars = new ResizeObserver(observeVisibility);
   bars.observe(header);
-  bars.observe(dock);
+  if (dock) bars.observe(dock);
   function updatePlayback() {
     aiStage.classList.toggle("is-active", started && visible && !document.hidden && !motion.matches);
     lastTick = null;
