@@ -103,7 +103,8 @@
     .hero { padding: 48px 0 56px; text-align: center; --ink: #f4f5fa; --muted: #c5c9d6; --faint: #a7adbd; color: var(--ink); }
     h1 { font-size: 40px; line-height: 1.1; letter-spacing: -0.035em; font-weight: 700; }
     .hero .lead { max-width: 620px; margin: 16px auto 0; text-wrap: balance; }
-    .made { margin-top: 26px; color: var(--faint); font-size: 13px; }
+    .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 26px; }
+    .made { margin-top: 14px; color: var(--faint); font-size: 13px; }
     .hero .desk { max-width: 1000px; margin: 72px auto 0; }
 
     /* 책상: 모니터 + 패드(그리는 코드는 아래 스크립트가 만든다) */
@@ -192,11 +193,23 @@
     .answer b { display: block; color: var(--ink); font-size: 17px; }
     .answer p span { display: block; margin-top: 2px; }
 
-    /* 큐브 표정 */
-    #faces { --muted: #c5c9d6; }
+    /* 영상 */
+    #demo, #faces { --muted: #c5c9d6; }
     #faces { padding-top: clamp(24px, 3.8vw, 48px); }
-    #faces .head { max-width: 760px; margin-inline: auto; text-align: center; }
+    #demo .head, #faces .head { max-width: 760px; margin-inline: auto; text-align: center; }
     #faces .head { margin-bottom: clamp(48px, 5vw, 72px); }
+    .video { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 18px; background: var(--hw); box-shadow: 0 0 0 1px var(--hw-rim), var(--deep); }
+    .video video { display: block; width: 100%; height: 100%; background: #000; }
+    .video-bookmarks { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; }
+    .video-bookmarks .btn { padding: 8px 14px; color: #f4f5fa; transition: background-color .24s ease, color .24s ease, box-shadow .24s ease, transform .2s var(--ease); }
+    .video-bookmarks .btn[aria-current="true"] { background: #fff; color: #121212; }
+    .video-bookmarks .btn[aria-current="true"] time { color: inherit; }
+    .video-bookmark-card { margin: 16px 0 0; text-align: center; }
+    .video-bookmark-card:not(:empty) { padding: 16px 20px; border: 2px solid #a3a3a3; border-radius: 16px; background: #fff; }
+    .video-bookmark-card strong { display: block; color: #121212; }
+    .video-bookmark-card p { margin: 4px 0 0; color: #242424; white-space: nowrap; overflow-x: auto; }
+    .video-bookmarks time { color: var(--muted); font-variant-numeric: tabular-nums; transition: color .24s ease; }
+    @media (prefers-reduced-motion: reduce) { .video-bookmarks time { transition: none; } }
 
     /* 직접 해보기 */
     .play { display: grid; gap: 28px; }
@@ -316,6 +329,10 @@
     }
 
     /* 휴대폰 아래 고정 단추 */
+    .dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: flex; gap: 10px; padding: 10px var(--gut) calc(10px + env(safe-area-inset-bottom));
+      background: rgba(8, 9, 12, .88); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-top: 1px solid #303037; }
+    .dock a { flex: 1; }
+    .dock a.ghost { flex: 0 0 auto; }
 
     /* 큐브 캐릭터: 실제 큐브처럼 검정 몸에 8×8 LED. 눈 그림은 펌웨어(cube_fw/eyes.h)의 눈과 같다. 눈은 마우스를 따라보고, 누르면 하트 눈으로 뛴다 */
     .cubie { --s: 56px; display: inline-grid; flex: none; grid-template-columns: repeat(8, 1fr); gap: calc(var(--s) * .035); width: var(--s); height: var(--s); padding: calc(var(--s) * .12); border-radius: 24%; background: #16181c; vertical-align: middle;
@@ -333,8 +350,8 @@
     .family .cubie:nth-child(2) { --s: 88px; animation-delay: -1.1s; }
     .family .cubie:nth-child(3) { --r: 8deg; animation-delay: -2s; }
     /* 모니터 · 영상 · 앱 화면 위에 걸터앉은 큐브 */
-    .monitor, .shotwrap { position: relative; }
-    .shotwrap { margin-top: 56px; }
+    .monitor, .vwrap, .shotwrap { position: relative; }
+    .vwrap, .shotwrap { margin-top: 56px; }
     .perch { position: absolute; top: 0; right: 7%; z-index: 3; transform: translateY(-84%); line-height: 0; }
     .perch .cubie { --s: var(--perch-size, 64px); }
     /* 말풍선과 함께 서 있는 큐브 */
@@ -346,6 +363,7 @@
     @media (min-width: 768px) {
       :root { --gut: 32px; }
       body { font-size: 17px; }
+      .dock { display: none; }
       .band { padding: 96px 0; }
       h2 { font-size: 40px; }
       .lead { font-size: 19px; }
@@ -555,12 +573,13 @@
       .family, .head { margin-bottom: 20px; }
       .lead { margin-top: 8px; }
       .hero .lead { margin-top: 12px; }
-      .made { margin-top: 18px; }
+      .hero .cta { margin-top: 18px; }
+      .made { margin-top: 10px; }
       .band { padding-block: 26px; }
       .work-problems { padding-block: 20px 24px; }
       .pains li, .node { padding: 16px; }
       .say { margin-bottom: 12px; }
-      .shotwrap { margin-top: 34px; --perch-size: 38px; }
+      .vwrap, .shotwrap { margin-top: 34px; --perch-size: 38px; }
       .seg { margin-bottom: 12px; }
       .cap { margin-top: 12px; }
       #faces .head { margin-bottom: 24px; }
@@ -581,7 +600,7 @@
     .assembly { display: flow-root; text-align: center; }
     .assembly-heading { padding: clamp(26px, 5vw, 70px) 0 clamp(20px, 4vw, 48px); }
     .assembly:has(.feature-open) { background: #1d1d1f; }
-    .assembly h2, #look .head h2 { font-size: clamp(27px, 4.4vw, 58px); line-height: 1.12; letter-spacing: -.045em; text-wrap: balance; }
+    .assembly h2, #look .head h2, #demo .head h2 { font-size: clamp(27px, 4.4vw, 58px); line-height: 1.12; letter-spacing: -.045em; text-wrap: balance; }
     #look .head h2 { white-space: nowrap; }
     @media (max-width: 450px) {
       #look .head h2 { font-size: min(27px, 5.8vw); }
@@ -714,13 +733,14 @@
   </style>
 </head>
 <body>
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="ghp" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></defs></svg>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="ghp" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/><path id="play" d="M4 2.5v11l9-5.5z"/></defs></svg>
 
   <header>
     <div class="wrap">
       <a class="brand" href="#"><img src="assets/readme-cube-face.gif" alt="" />CUBE SPACE</a>
       <nav aria-label="페이지">
         <a href="#how">사용법</a>
+        <a href="#demo">시연 영상</a>
         <a href="#app">앱</a>
         <a href="#team">팀</a>
       </nav>
@@ -735,6 +755,9 @@
         <div class="family" aria-hidden="true"><span class="cubie" data-c="Y"></span><span class="cubie" data-c="G"></span><span class="cubie" data-c="T"></span></div>
         <h1>큐브로 만드는<br />나만의 작업 공간.</h1>
         <p class="lead">큐브에 자주 쓰는 창과 AI 프리셋을 담아 보세요.<br />패드 위에 큐브를 놓고 옮기며 내 방식대로 작업 공간을 구성할 수 있어요.</p>
+        <div class="cta">
+          <a class="btn primary" href="#demo"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><use href="#play"/></svg>시연 영상 보기</a>
+        </div>
         <p class="made">인하대학교 CubeSpace 팀</p>
       </div>
 
@@ -922,6 +945,34 @@
         </div>
       </section>
 
+      <!-- 영상 -->
+      <section id="demo" class="band">
+        <div class="wrap">
+          <div class="head">
+            <h2>상상이 아닌, 눈앞의 현실.</h2>
+            <p class="lead">패드 위 큐브의 움직임에 따라 실제 PC 화면의 창이 바로 반응하는 모습을 확인해 보세요.</p>
+          </div>
+          <div class="vwrap">
+            <span class="perch" aria-hidden="true"><span class="cubie" data-c="P"></span></span>
+            <div class="video" id="video">
+              <video controls playsinline preload="metadata" aria-label="CUBE SPACE 시연 영상">
+                <source src="assets/demo.mp4" type="video/mp4" />
+                <a href="assets/demo.mp4">시연 영상 다운로드</a>
+              </video>
+            </div>
+            <ul class="video-bookmarks" aria-label="시연 영상 장면 북마크">
+              <li><button class="btn ghost" type="button" data-time="0" data-description="깜빡이는 창 위에 큐브를 두면 창이 배정됩니다."><time datetime="PT0S">0:00</time> 배정</button></li>
+              <li><button class="btn ghost" type="button" data-time="5" data-description="큐브를 패드에 올리면 연결된 창이 화면에 열려요."><time datetime="PT5S">0:05</time> 창 띄우기</button></li>
+              <li><button class="btn ghost" type="button" data-time="15.5" data-description="큐브를 돌려 창 목록을 열고, 원하는 창에서 원래 방향으로 돌려 선택해요."><time datetime="PT15.5S">0:15.5</time> 창 변환</button></li>
+              <li><button class="btn ghost" type="button" data-time="22" data-description="패드 위에서 큐브를 좌우로 옮기면 위치에 맞춰 창 너비가 달라져요."><time datetime="PT22S">0:22</time> 창 크기 조절</button></li>
+              <li><button class="btn ghost" type="button" data-time="28.5" data-description="큐브를 2번 터치하면 AI 모드로 전환할 수 있어요."><time datetime="PT28.5S">0:28.5</time> AI 모드 전환</button></li>
+              <li><button class="btn ghost" type="button" data-time="34" data-description="AI 모드에서 큐브를 돌려 실행할 프리셋을 바꿔요."><time datetime="PT34S">0:34</time> 프리셋 바꾸기</button></li>
+              <li><button class="btn ghost" type="button" data-time="40.5" data-description="실제 프롬프트를 입력하면 AI가 실행되고, 작업 중의 질문은 큐브 터치를 통해 답할 수 있어요."><time datetime="PT40.5S">0:40.5</time> AI 실행</button></li>
+            </ul>
+            <div class="video-bookmark-card" aria-live="polite" aria-atomic="true"></div>
+          </div>
+        </div>
+      </section>
       <!-- 큐브 표정 -->
       <section id="faces" class="band">
         <div class="wrap">
@@ -1116,6 +1167,10 @@
       </div>
     </section>
   </main>
+
+  <div class="dock">
+    <a class="btn primary" href="#demo"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><use href="#play"/></svg>시연 영상</a>
+  </div>
 
   <footer class="closing-section">
     <div class="wrap">
@@ -1319,5 +1374,36 @@
     }
   </script>
   <script src="assets/3d/showcase.js" defer></script>
+  <script>
+    const demoVideo = document.querySelector('#video video');
+    const demoBookmarks = document.querySelectorAll('.video-bookmarks button');
+    const demoBookmarkCard = document.querySelector('.video-bookmark-card');
+    const reduceDemoMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    let demoCardAnimation;
+    demoBookmarks.forEach((bookmark) => {
+      bookmark.addEventListener('click', () => {
+        demoBookmarks.forEach((button) => button.removeAttribute('aria-current'));
+        bookmark.setAttribute('aria-current', 'true');
+        const title = document.createElement('strong');
+        title.textContent = bookmark.querySelector('time').nextSibling.textContent.trim();
+        const description = document.createElement('p');
+        description.textContent = bookmark.dataset.description;
+        demoCardAnimation?.cancel();
+        const firstSelection = !demoBookmarkCard.hasChildNodes();
+        const content = document.createElement('div');
+        content.append(title, description);
+        demoBookmarkCard.replaceChildren(content);
+        if (!reduceDemoMotion.matches) {
+          const animatedElement = firstSelection ? demoBookmarkCard : content;
+          demoCardAnimation = animatedElement.animate(
+            [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'translateY(0)' }],
+            { duration: 240, easing: 'ease-out' }
+          );
+        }
+        demoVideo.currentTime = Number(bookmark.dataset.time);
+        demoVideo.play().catch(() => {});
+      });
+    });
+  </script>
 </body>
 </html>
