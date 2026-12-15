@@ -1379,30 +1379,43 @@
   <script src="assets/3d/showcase.js" defer></script>
   <script>
     const demoVideo = document.querySelector('#video video');
-    const demoBookmarks = document.querySelectorAll('.video-bookmarks button');
+    const demoBookmarks = [...document.querySelectorAll('.video-bookmarks button')];
     const demoBookmarkCard = document.querySelector('.video-bookmark-card');
     const reduceDemoMotion = matchMedia('(prefers-reduced-motion: reduce)');
     let demoCardAnimation;
+    let activeDemoBookmark;
+    function showDemoBookmark(bookmark) {
+      if (activeDemoBookmark === bookmark) return;
+      activeDemoBookmark?.removeAttribute('aria-current');
+      activeDemoBookmark = bookmark;
+      bookmark.setAttribute('aria-current', 'true');
+      const title = document.createElement('strong');
+      title.textContent = bookmark.querySelector('time').nextSibling.textContent.trim();
+      const description = document.createElement('p');
+      description.textContent = bookmark.dataset.description;
+      demoCardAnimation?.cancel();
+      const firstSelection = !demoBookmarkCard.hasChildNodes();
+      const content = document.createElement('div');
+      content.append(title, description);
+      demoBookmarkCard.replaceChildren(content);
+      if (!reduceDemoMotion.matches) {
+        const animatedElement = firstSelection ? demoBookmarkCard : content;
+        demoCardAnimation = animatedElement.animate(
+          [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'translateY(0)' }],
+          { duration: 240, easing: 'ease-out' }
+        );
+      }
+    }
+
+    demoVideo.addEventListener('timeupdate', () => {
+      if (!activeDemoBookmark) return;
+      const bookmark = demoBookmarks.findLast((button) => Number(button.dataset.time) <= demoVideo.currentTime);
+      if (bookmark) showDemoBookmark(bookmark);
+    });
+
     demoBookmarks.forEach((bookmark) => {
       bookmark.addEventListener('click', () => {
-        demoBookmarks.forEach((button) => button.removeAttribute('aria-current'));
-        bookmark.setAttribute('aria-current', 'true');
-        const title = document.createElement('strong');
-        title.textContent = bookmark.querySelector('time').nextSibling.textContent.trim();
-        const description = document.createElement('p');
-        description.textContent = bookmark.dataset.description;
-        demoCardAnimation?.cancel();
-        const firstSelection = !demoBookmarkCard.hasChildNodes();
-        const content = document.createElement('div');
-        content.append(title, description);
-        demoBookmarkCard.replaceChildren(content);
-        if (!reduceDemoMotion.matches) {
-          const animatedElement = firstSelection ? demoBookmarkCard : content;
-          demoCardAnimation = animatedElement.animate(
-            [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'translateY(0)' }],
-            { duration: 240, easing: 'ease-out' }
-          );
-        }
+        showDemoBookmark(bookmark);
         demoVideo.currentTime = Number(bookmark.dataset.time);
         demoVideo.play().catch(() => {});
       });
