@@ -208,6 +208,9 @@
     .video-bookmark-card:not(:empty) { padding: 16px 20px; border: 2px solid #a3a3a3; border-radius: 16px; background: #fff; }
     .video-bookmark-card strong { display: block; color: #121212; }
     .video-bookmark-card p { margin: 4px 0 0; color: #242424; white-space: nowrap; overflow-x: auto; }
+    @media (max-width: 767px) {
+      .video-bookmark-card p { white-space: normal; overflow-x: visible; word-break: keep-all; overflow-wrap: anywhere; }
+    }
     .video-bookmarks time { color: var(--muted); font-variant-numeric: tabular-nums; transition: color .24s ease; }
     @media (prefers-reduced-motion: reduce) { .video-bookmarks time { transition: none; } }
 
